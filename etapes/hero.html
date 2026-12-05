@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless — hero (étape 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Geist:wght@300;400;500&display=swap">
+<style>
+  :root {
+    --encre: #121212; --papier: #F4F2EE; --craie: #E6E2DA; --pierre: #6B6660; --vermillon: #D2401C;
+    --police: "Inter Tight", system-ui, sans-serif;
+    --maxw: 1200px; --gutter: clamp(20px, 5vw, 56px);
+  }
+  html.b { --police: "Geist", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papier); color: var(--encre); font: 400 17px/1.6 var(--police); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: calc(var(--maxw) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+
+  .header { border-bottom: 1px solid var(--craie); }
+  .header__in { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 24px; }
+  .header__logo img { height: 20px; display: block; }
+  .header__nav { display: flex; gap: 36px; font-size: 15px; color: var(--pierre); }
+  .header__nav a:hover { color: var(--encre); }
+  .btn { display: inline-flex; align-items: center; background: var(--encre); color: var(--papier); font-size: 15px; font-weight: 500; padding: 15px 24px; border-radius: 6px; transition: background-color .25s; }
+  .btn:hover { background: #2b2927; }
+  .btn--sm { padding: 11px 18px; font-size: 14px; }
+
+  .hero { padding: clamp(120px, 16vw, 200px) 0 clamp(120px, 14vw, 180px); }
+  .eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--pierre); display: flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--vermillon); }
+  h1 { margin: 28px 0 0; font-weight: 300; font-size: clamp(46px, 6.6vw, 92px); line-height: 1.02; letter-spacing: -.035em; max-width: none; }
+  @media (max-width: 700px) { .br { display: none; } }
+  .lead { margin: 32px 0 0; max-width: 30em; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.55; color: var(--pierre); font-weight: 300; }
+  .actions { display: flex; align-items: center; gap: 28px; margin-top: 44px; flex-wrap: wrap; }
+  .note { font-size: 14px; color: var(--pierre); }
+  .note strong { color: var(--encre); font-weight: 500; }
+
+  .proof { border-top: 1px solid var(--craie); }
+  .proof__in { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: var(--pierre); }
+  .proof__in ul { display: flex; gap: 48px; margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
+  .proof__in strong { color: var(--encre); font-weight: 500; }
+
+  .variante { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; background: var(--encre); color: var(--papier); border-radius: 999px; padding: 6px; display: flex; gap: 4px; font: 500 13px/1 system-ui; box-shadow: 0 8px 30px rgba(0,0,0,.18); z-index: 10; }
+  .variante a { padding: 10px 16px; border-radius: 999px; opacity: .6; }
+  .variante a.on { background: var(--papier); color: var(--encre); opacity: 1; }
+
+  @media (max-width: 800px) { .header__nav { display: none; } .proof__in ul { gap: 18px 32px; } }
+</style>
+<script>if (location.search.includes('b')) document.documentElement.classList.add('b')</script>
+</head>
+<body>
+<header class="header">
+  <div class="wrap header__in">
+    <a class="header__logo" href="#"><img src="../assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="120" height="20"></a>
+    <nav class="header__nav"><a href="#">Comment ça marche</a><a href="#">Partenaires</a><a href="#">FAQ</a></nav>
+    <a class="btn btn--sm" href="../reserver.html">Réserver un appel</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Agence d'affiliation pour business high-ticket</p>
+      <h1>Vos «&nbsp;pas&nbsp;le&nbsp;budget&nbsp;» <br class="br">rapportent aussi.</h1>
+      <p class="lead">Nos setters vendent une offre low-ticket à vos leads sans budget, sous votre nom. Vous gardez 65&nbsp;% de chaque vente.</p>
+      <div class="actions">
+        <a class="btn" href="../reserver.html">Réserver un appel</a>
+        <span class="note"><strong>0&nbsp;€</strong> pour démarrer.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div class="wrap proof__in">
+      <ul>
+        <li><strong>+150&nbsp;000&nbsp;€</strong> générés</li>
+        <li><strong>800</strong> ventes</li>
+        <li><strong>3</strong> partenaires</li>
+      </ul>
+      <span>Partenaire officiel <strong>Base44</strong></span>
+    </div>
+  </section>
+</main>
+
+<nav class="variante" aria-label="Choix de la typo">
+  <a href="?a" class="va">A · Inter Tight</a>
+  <a href="?b" class="vb">B · Geist</a>
+</nav>
+<script>document.querySelector(location.search.includes('b') ? '.vb' : '.va').classList.add('on')</script>
+</body>
+</html>
