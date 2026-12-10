@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless · hero C (façon Ramp)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root { --encre:#121212; --pierre:#6B6660; --vermillon:#D2401C; --trait:#E7E4DF; --fond:#F5F4F1; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--encre); font:400 16px/1.5 "Inter Tight",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1340px; margin:0 auto; padding:0 clamp(20px,4vw,48px); }
+  .bandeau { background:var(--encre); color:#fff; text-align:center; font-size:14px; padding:10px; }
+  .bandeau u { text-underline-offset:3px; }
+  header { border-bottom:1px solid #F0EEEA; }
+  .head { display:flex; align-items:center; gap:44px; height:64px; }
+  .head img { height:21px; display:block; }
+  nav { display:flex; gap:30px; font-size:15px; font-weight:500; }
+  .droite { margin-left:auto; display:flex; gap:10px; align-items:center; }
+  .btn { display:inline-flex; align-items:center; height:38px; padding:0 16px; border-radius:4px; font-size:15px; font-weight:500; }
+  .btn--flash { background:var(--vermillon); color:#fff; }
+  .btn--noir { background:var(--encre); color:#fff; }
+  .btn--lg { height:52px; padding:0 22px; font-size:17px; }
+  .hero { position:relative; padding:72px 0 0; background-image:radial-gradient(#D9D5CF 1px,transparent 1px); background-size:16px 16px; }
+  .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.6) 45%,rgba(255,255,255,0) 100%); }
+  .hero > .wrap { position:relative; }
+  .compteur { display:flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:#555; }
+  .compteur b { font-family:"JetBrains Mono",monospace; font-weight:500; letter-spacing:0; background:#EFEDE9; border-radius:3px; padding:3px 7px; color:var(--encre); font-size:12px; }
+  h1 { margin:22px 0 0; font-size:clamp(48px,6.4vw,84px); line-height:1; letter-spacing:-.035em; font-weight:500; max-width:15ch; }
+  .sous { margin:20px 0 0; font-size:21px; color:#5b5751; max-width:30em; }
+  .actions { margin-top:32px; display:flex; gap:10px; flex-wrap:wrap; }
+  .actions .btn--blanc { background:#fff; border:1px solid #DAD6D0; }
+  .panneau { position:relative; margin-top:56px; height:430px; background:var(--fond); border:1px solid var(--trait); border-bottom:0; border-radius:6px 6px 0 0; overflow:hidden; }
+  .carte { position:absolute; background:#fff; border:1px solid #E2DED8; box-shadow:0 10px 30px -12px rgba(0,0,0,.18); padding:16px 18px; width:250px; font-size:14px; }
+  .carte::before,.carte::after { content:""; position:absolute; width:5px; height:5px; background:var(--encre); }
+  .carte::before { top:-3px; left:-3px; } .carte::after { bottom:-3px; right:-3px; }
+  .carte small { display:block; font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:#777; }
+  .carte p { margin:10px 0 0; }
+  .carte strong { display:block; margin-top:8px; font-size:28px; letter-spacing:-.02em; font-weight:500; }
+  .barre { height:6px; background:#EEE; border-radius:3px; margin-top:12px; overflow:hidden; }
+  .barre i { display:block; height:100%; width:65%; background:var(--vermillon); }
+  .c1 { left:12%; top:56px; transform:rotate(-2deg); }
+  .c2 { left:36%; top:150px; }
+  .c3 { left:59%; top:70px; transform:rotate(2deg); }
+  .c4 { left:76%; top:200px; width:230px; background:var(--encre); color:#fff; border-color:var(--encre); }
+  .c4 small { color:rgba(255,255,255,.6); }
+  .c4::before,.c4::after { background:var(--vermillon); }
+  svg.fil { position:absolute; inset:0; width:100%; height:100%; }
+  .ticker { border-top:1px solid var(--trait); background:#fff; display:flex; gap:28px; align-items:center; overflow:hidden; white-space:nowrap; padding:14px 0; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:#555; }
+  .ticker b { font-family:"JetBrains Mono",monospace; font-weight:500; letter-spacing:0; background:#F2F0EC; padding:3px 7px; border-radius:3px; color:var(--encre); margin-left:8px; }
+  .ticker span + span { border-left:1px solid var(--trait); padding-left:28px; }
+  @media (max-width:900px){ nav,.droite .btn--flash{display:none} .panneau{height:520px} .carte{width:220px} .c1{left:6%} .c2{left:30%;top:170px} .c3{left:8%;top:290px} .c4{left:40%;top:380px} }
+</style>
+</head>
+<body>
+<div class="bandeau">Loseless est partenaire officiel de Base44. <u>Voir le cas Gaspard Grosjean</u></div>
+<header><div class="wrap head">
+  <a href="#"><img src="../../assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="126" height="21"></a>
+  <nav><a href="#">Comment ça marche</a><a href="#">Le modèle</a><a href="#">FAQ</a></nav>
+  <div class="droite"><a class="btn btn--noir" href="#">Réserver un appel</a></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="compteur">Chiffre d'affaires généré pour nos partenaires : <b>+150 000 €</b></p>
+  <h1>Vos «&nbsp;pas le budget&nbsp;» rapportent aussi.</h1>
+  <p class="sous">Nos setters leur vendent une offre low-ticket, sous votre nom. Vous touchez 65&nbsp;% de chaque vente.</p>
+  <div class="actions"><a class="btn btn--flash btn--lg" href="#">Réserver un appel</a><a class="btn btn--blanc btn--lg" href="#">Comment ça marche</a></div>
+  <div class="panneau">
+    <svg class="fil" viewBox="0 0 1000 430" preserveAspectRatio="none" aria-hidden="true"><path d="M240 150 C 330 150, 330 230, 400 230 M600 230 C 640 230, 620 150, 640 150 M800 170 C 830 220, 800 260, 820 270" fill="none" stroke="#B9B3AB" stroke-width="1.5" stroke-dasharray="5 6"/></svg>
+    <div class="carte c1"><small>Appel de vente · 14:02</small><p>«&nbsp;Pas le budget pour l'accompagnement.&nbsp;»</p></div>
+    <div class="carte c2"><small>Setter Loseless · rappel</small><p>Présente votre offre low-ticket, sous votre nom.</p></div>
+    <div class="carte c3"><small>Vente conclue</small><strong>Offre low-ticket</strong></div>
+    <div class="carte c4"><small>Votre part</small><strong>65&nbsp;%</strong><div class="barre"><i></i></div></div>
+  </div>
+</div>
+<div class="ticker"><div class="wrap" style="display:flex;gap:28px">
+  <span>Ventes conclues<b>800</b></span><span>Chiffre d'affaires<b>+150 000 €</b></span><span>Business partenaires<b>3</b></span><span>Votre part<b>65 %</b></span><span>Partenaire officiel<b>Base44</b></span>
+</div></div>
+</section>
+</main>
+</body>
+</html>

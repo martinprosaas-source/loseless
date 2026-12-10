@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless · hero A (éditorial)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+<style>
+  :root { --encre:#121212; --pierre:#6B6660; --vermillon:#D2401C; --trait:#E6E2DA; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--encre); font:400 16px/1.5 "Inter",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 clamp(20px,4vw,40px); }
+  header { border-bottom:1px solid var(--trait); }
+  .head { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:80px; }
+  .head img { height:22px; display:block; }
+  nav { display:flex; gap:34px; font-size:15px; color:#555; }
+  nav a:hover { color:var(--encre); }
+  .btn { display:inline-flex; align-items:center; height:50px; padding:0 24px; background:var(--encre); color:#fff; font-size:15px; font-weight:500; }
+  .btn:hover { background:#333; }
+  .head .btn { justify-self:end; }
+  .hero { padding:clamp(80px,12vw,140px) 0 clamp(90px,11vw,130px); border-bottom:1px solid var(--trait); }
+  h1 { margin:0; font-family:"Source Serif 4",Georgia,serif; font-weight:400; font-size:clamp(48px,6.6vw,88px); line-height:1.02; letter-spacing:-.025em; max-width:19ch; }
+  h1 em { font-style:normal; color:var(--vermillon); }
+  .accroche { margin:34px 0 0; font-size:20px; }
+  .texte { margin:22px 0 0; max-width:36em; font-size:19px; line-height:1.5; color:var(--pierre); }
+  .actions { margin-top:40px; display:flex; align-items:center; gap:28px; }
+  .lien { font-size:15px; border-bottom:1px solid currentColor; padding-bottom:2px; }
+  .petit { margin:20px 0 0; font-size:14px; color:var(--pierre); }
+  .chiffres { display:grid; grid-template-columns:repeat(4,1fr); }
+  .chiffres li { list-style:none; padding:30px 0; border-right:1px solid var(--trait); padding-left:28px; }
+  .chiffres li:first-child { padding-left:0; }
+  .chiffres li:last-child { border-right:0; }
+  .chiffres ul { margin:0; padding:0; display:contents; }
+  .chiffres strong { display:block; font-family:"Source Serif 4",Georgia,serif; font-weight:400; font-size:36px; letter-spacing:-.02em; }
+  .chiffres span { font-size:14px; color:var(--pierre); }
+  @media (max-width:860px){ nav{display:none} .head{grid-template-columns:1fr auto} .chiffres{grid-template-columns:1fr 1fr} .chiffres li{padding-left:0;border-right:0;border-bottom:1px solid var(--trait)} }
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <a href="#"><img src="../../assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="132" height="22"></a>
+  <nav><a href="#">Comment ça marche</a><a href="#">Le modèle</a><a href="#">FAQ</a></nav>
+  <a class="btn" href="#">Réserver un appel</a>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <h1>Vos «&nbsp;pas le budget&nbsp;» rapportent <em>aussi.</em></h1>
+    <p class="accroche">Agence d'affiliation pour business high-ticket.</p>
+    <p class="texte">Nos setters leur vendent une offre low-ticket, sous votre nom. Vous touchez 65&nbsp;% de chaque vente.</p>
+    <div class="actions"><a class="btn" href="#">Réserver un appel</a><a class="lien" href="#">Comment ça marche</a></div>
+    <p class="petit">Partenaire officiel de Base44.</p>
+  </div></section>
+  <section class="wrap chiffres"><ul>
+    <li><strong>+150&nbsp;000&nbsp;€</strong><span>de chiffre d'affaires généré pour nos partenaires</span></li>
+    <li><strong>800</strong><span>ventes low-ticket conclues par nos setters</span></li>
+    <li><strong>3</strong><span>business high-ticket partenaires</span></li>
+    <li><strong>65&nbsp;%</strong><span>de chaque vente pour vous</span></li>
+  </ul></section>
+</main>
+</body>
+</html>
