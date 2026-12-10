@@ -86,13 +86,13 @@
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .qui { display: flex; align-items: center; gap: 9px; }
   .av { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 600; color: #fff; flex: none; }
-  .raison { color: var(--gris); font-size: 13px; }
+  .raison { color: var(--gris); font-size: 13px; white-space: normal; }
   .statut { font-size: 12px; padding: 3px 8px; border-radius: 999px; font-weight: 500; }
   .statut--ok { background: #E6F4EC; color: #2E7D4F; }
   .statut--appel { background: #FBE9E3; color: var(--vermillon); }
 
   /* Carte flottante */
-  .bas { display: grid; grid-template-columns: 1fr 250px; gap: 16px; align-items: start; margin-top: 16px; }
+  .bas { display: grid; grid-template-columns: minmax(0,1fr) 250px; gap: 16px; align-items: start; margin-top: 16px; }
   .bas table { margin-top: 0; }
   .flottant { background: #fff; border: 1px solid var(--trait); border-radius: 12px; box-shadow: 0 14px 40px -14px rgba(40,25,10,.22); padding: 14px; font-size: 13px; }
   .flottant__haut { display: flex; align-items: center; gap: 8px; font-weight: 600; }
@@ -191,7 +191,7 @@
               <div class="flottant">
             <div class="flottant__haut"><span class="av" style="background:#6B6660">RM</span>Romain, setter<span>il y a 2 min</span></div>
             <p class="bulle">Camille n'avait pas 3&nbsp;000&nbsp;€. Je lui ai présenté l'offre à 390&nbsp;€ : vendu.</p>
-            <p class="bulle bulle--vous">Parfait, et si elle progresse ?</p>
+            <p class="bulle bulle--vous">Parfait, et si elle progresse&nbsp;?</p>
             <p class="bulle">Elle est notée pour votre accompagnement dans 3 mois.</p>
             <div class="flottant__bas"><span>Votre part</span><strong>+253,50&nbsp;€</strong></div>
           </div>

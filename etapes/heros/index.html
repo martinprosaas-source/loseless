@@ -15,7 +15,7 @@ figcaption b{font-size:18px}
 figcaption span{display:block;color:#6B6660;font-size:14px;margin-top:2px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
 </style></head><body>
-<header><h1>Ton haut de page, dans les 6 styles</h1><p>Mêmes textes partout (ceux du site actuel), mêmes couleurs et même logo. Clique sur un aperçu pour l'ouvrir en grand. Dis-moi la lettre.</p></header>
+<header><h1>Ton haut de page, dans les 6 styles (+ 3 mélanges)</h1><p>Mêmes textes partout (ceux du site actuel), mêmes couleurs et même logo. Clique sur un aperçu pour l'ouvrir en grand. Dis-moi la lettre.</p></header>
 <div class="grid">
 <figure><div class="cadre"><iframe src="a.html" loading="lazy" tabindex="-1"></iframe><a href="a.html" target="_blank"></a></div><figcaption><b>A · Éditorial (Affiliate Consulting)</b><span>Blanc, grand titre à empattements, peu d'éléments, bouton noir carré.</span></figcaption></figure>
 <figure><div class="cadre"><iframe src="b.html" loading="lazy" tabindex="-1"></iframe><a href="b.html" target="_blank"></a></div><figcaption><b>B · SaaS propre (Attio)</b><span>Titre centré gras, deux boutons, aperçu de l'espace partenaire dessous.</span></figcaption></figure>
@@ -23,6 +23,10 @@ figcaption span{display:block;color:#6B6660;font-size:14px;margin-top:2px}
 <figure><div class="cadre"><iframe src="d.html" loading="lazy" tabindex="-1"></iframe><a href="d.html" target="_blank"></a></div><figcaption><b>D · Sombre premium (Linear)</b><span>Noir, titre blanc à gauche, interface en grand avec la discussion du setter.</span></figcaption></figure>
 <figure><div class="cadre"><iframe src="e.html" loading="lazy" tabindex="-1"></iframe><a href="e.html" target="_blank"></a></div><figcaption><b>E · Ambiance (Mercury)</b><span>Fond plein écran chaud, titre centré, ton film qui tourne en dessous.</span></figcaption></figure>
 <figure><div class="cadre"><iframe src="f.html" loading="lazy" tabindex="-1"></iframe><a href="f.html" target="_blank"></a></div><figcaption><b>F · Fun et graphique (Gumroad)</b><span>Noir, pièces au symbole Loseless, boutons francs, cartes « rattrapage / porte d'entrée ».</span></figcaption></figure>
+<h2 style="grid-column:1/-1;margin:24px 0 -8px;font-size:24px;letter-spacing:-.02em">Les mélanges de B, E et F</h2>
+<figure><div class="cadre"><iframe src="g.html" loading="lazy" tabindex="-1"></iframe><a href="g.html" target="_blank"></a></div><figcaption><b>G · Ambiance E + contenu B</b><span>Fond chaud et sombre de E, le titre, la preuve et l'aperçu de l'espace de B.</span></figcaption></figure>
+<figure><div class="cadre"><iframe src="h.html" loading="lazy" tabindex="-1"></iframe><a href="h.html" target="_blank"></a></div><figcaption><b>H · Univers F + aperçu B</b><span>Noir, pièces et boutons francs de F, avec l'aperçu de l'espace de B.</span></figcaption></figure>
+<figure><div class="cadre"><iframe src="i.html" loading="lazy" tabindex="-1"></iframe><a href="i.html" target="_blank"></a></div><figcaption><b>I · B clair + pièces F + film E</b><span>La base claire de B, les pièces et boutons de F, ton film dans une fenêtre.</span></figcaption></figure>
 </div>
 <script>
 function ajuste(){document.querySelectorAll('.cadre').forEach(function(c){c.querySelector('iframe').style.transform='scale('+(c.clientWidth/1440)+')'})}
