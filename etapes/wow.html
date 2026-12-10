@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless · prototype animé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+  :root { --encre:#0C0B0A; --papier:#F4F2EE; --vermillon:#D2401C; --flash:#FF6B47; --gris:rgba(244,242,238,.55); --trait:rgba(244,242,238,.1); --g:clamp(20px,4vw,40px); }
+  * { box-sizing:border-box; }
+  html.lenis { height:auto; } .lenis.lenis-smooth { scroll-behavior:auto; }
+  body { margin:0; background:var(--encre); color:var(--papier); font:400 16px/1.5 "Inter",system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .grain { position:fixed; inset:0; z-index:50; pointer-events:none; opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* Header */
+  .head { position:fixed; top:0; left:0; right:0; z-index:40; display:flex; align-items:center; gap:40px; padding:0 var(--g); height:72px; transition:background .3s, border-color .3s; border-bottom:1px solid transparent; }
+  .head.plein { background:rgba(12,11,10,.72); backdrop-filter:blur(14px); border-color:var(--trait); }
+  .head img { height:22px; display:block; }
+  .head nav { display:flex; gap:30px; font-size:15px; color:var(--gris); }
+  .head nav a:hover { color:var(--papier); }
+  .btn { display:inline-flex; align-items:center; gap:10px; height:44px; padding:0 20px; border-radius:999px; font-size:15px; font-weight:500; white-space:nowrap; transition:transform .25s, background .25s, box-shadow .25s; }
+  .btn--feu { background:var(--vermillon); color:#fff; box-shadow:0 0 0 0 rgba(210,64,28,.0), 0 10px 30px -10px rgba(210,64,28,.8); }
+  .btn--feu:hover { transform:translateY(-2px); box-shadow:0 0 0 6px rgba(210,64,28,.18), 0 16px 40px -10px rgba(210,64,28,.9); }
+  .btn--verre { background:rgba(244,242,238,.07); border:1px solid rgba(244,242,238,.16); }
+  .btn--verre:hover { background:rgba(244,242,238,.12); }
+  .btn--lg { height:54px; padding:0 26px; font-size:16px; }
+  .head .btn { margin-left:auto; height:40px; }
+
+  /* Intro */
+  .intro { position:relative; height:100vh; height:100svh; min-height:680px; overflow:hidden; display:grid; place-items:center; }
+  .halo { position:absolute; inset:-20%; background:
+      radial-gradient(40% 35% at 50% 62%, rgba(210,64,28,.32), rgba(210,64,28,0) 70%),
+      radial-gradient(50% 40% at 50% 110%, rgba(255,107,71,.35), rgba(255,107,71,0) 70%); filter:blur(10px); }
+  .spot { position:absolute; inset:0; pointer-events:none; background:radial-gradient(420px circle at var(--x,50%) var(--y,40%), rgba(244,242,238,.07), transparent 60%); }
+  .chips { position:absolute; inset:0; }
+  .chip { position:absolute; display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 14px; border-radius:999px; border:1px solid rgba(244,242,238,.12); background:rgba(244,242,238,.03); font-size:14px; color:rgba(244,242,238,.42); white-space:nowrap; opacity:0; transition:border-color .5s, background .5s, color .5s; will-change:transform; }
+  .chip .v { display:inline-flex; align-items:center; gap:6px; max-width:0; overflow:hidden; color:#FFB49E; font-weight:600; transition:max-width .6s cubic-bezier(.22,1,.36,1); }
+  .chip .v::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--flash); box-shadow:0 0 10px var(--flash); flex:none; }
+  .chip.vendu { border-color:rgba(255,107,71,.55); background:rgba(210,64,28,.14); color:var(--papier); }
+  .chip.vendu .v { max-width:90px; }
+  .centre { position:relative; z-index:2; text-align:center; padding:0 var(--g); max-width:1100px; }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; margin:0; font-size:14px; color:var(--gris); }
+  .eyebrow i { width:7px; height:7px; border-radius:50%; background:var(--flash); box-shadow:0 0 12px var(--flash); animation:pouls 2s infinite; }
+  @keyframes pouls { 50% { opacity:.35; } }
+  h1 { margin:22px 0 0; font-size:clamp(46px,6.6vw,100px); line-height:.98; letter-spacing:-.05em; font-weight:650; }
+  h1 .ligne { display:block; overflow:hidden; padding-bottom:.06em; white-space:nowrap; }
+  h1 .mot { display:inline-block; }
+  h1 em { font-style:normal; background:linear-gradient(100deg,#FFB49E 0%,var(--flash) 45%,var(--vermillon) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sous { margin:26px auto 0; max-width:30em; font-size:clamp(17px,1.5vw,20px); color:var(--gris); }
+  .actions { margin-top:34px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .compteurs { margin-top:48px; display:flex; justify-content:center; gap:clamp(28px,6vw,80px); }
+  .compteurs div { text-align:center; }
+  .compteurs strong { display:block; font-size:clamp(26px,2.6vw,36px); font-weight:600; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+  .compteurs span { font-size:13px; color:var(--gris); }
+  .defile { position:absolute; bottom:26px; left:50%; transform:translateX(-50%); z-index:2; font-size:12px; color:var(--gris); display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .defile b { width:1px; height:34px; background:linear-gradient(var(--papier),transparent); animation:descend 1.8s infinite; transform-origin:top; }
+  @keyframes descend { 0%{transform:scaleY(0)} 60%{transform:scaleY(1)} 100%{transform:scaleY(1);opacity:0} }
+
+  /* Produit */
+  .produit { position:relative; padding:40px var(--g) 140px; perspective:1600px; }
+  .produit__titre { text-align:center; margin:0 auto 56px; max-width:20ch; font-size:clamp(32px,4vw,56px); line-height:1.05; letter-spacing:-.04em; font-weight:600; }
+  .produit__titre span { color:var(--gris); }
+  .ecran { max-width:1160px; margin:0 auto; transform-origin:50% 0; transform:rotateX(28deg) scale(.9); border-radius:18px; padding:10px; background:rgba(244,242,238,.06); border:1px solid rgba(244,242,238,.14); box-shadow:0 60px 140px -40px rgba(210,64,28,.45), 0 0 0 1px rgba(0,0,0,.4); position:relative; }
+  .ecran::before { content:""; position:absolute; inset:-1px; border-radius:18px; padding:1px; background:linear-gradient(180deg,rgba(255,180,158,.5),transparent 40%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+  .app { display:grid; grid-template-columns:210px 1fr; background:#FBFAF8; color:#121212; border-radius:10px; overflow:hidden; font-size:13.5px; min-height:520px; }
+  .side { background:#F5F3EF; border-right:1px solid #E9E6E0; padding:16px 10px; }
+  .ws { display:flex; align-items:center; gap:9px; padding:4px 8px 16px; font-weight:600; }
+  .ws img { width:22px; }
+  .it { display:flex; align-items:center; gap:9px; padding:7px 8px; border-radius:7px; color:#4a4640; }
+  .it.on { background:#fff; color:#121212; font-weight:500; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .it em { margin-left:auto; font-style:normal; font-size:12px; color:#8A857E; font-variant-numeric:tabular-nums; }
+  .it i { width:8px; height:8px; border-radius:2px; background:#C9C3BA; }
+  .main { padding:20px 24px; min-width:0; }
+  .main__top { display:flex; align-items:center; gap:10px; }
+  .main__top h3 { margin:0; font-size:16px; font-weight:600; }
+  .live { margin-left:auto; display:inline-flex; align-items:center; gap:7px; font-size:12px; color:#2E7D4F; font-weight:500; }
+  .live::before { content:""; width:7px; height:7px; border-radius:50%; background:#34A26A; box-shadow:0 0 0 3px rgba(52,162,106,.2); animation:pouls 1.6s infinite; }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr) 1.2fr; gap:10px; margin-top:16px; }
+  .kpi { border:1px solid #E9E6E0; background:#fff; border-radius:10px; padding:13px 15px; }
+  .kpi p { margin:0; font-size:12px; color:#8A857E; }
+  .kpi strong { display:block; margin-top:4px; font-size:23px; letter-spacing:-.02em; font-weight:600; font-variant-numeric:tabular-nums; }
+  .kpi--vous { background:#121212; border-color:#121212; color:#fff; position:relative; overflow:hidden; }
+  .kpi--vous p { color:rgba(255,255,255,.6); }
+  .kpi--vous::after { content:""; position:absolute; inset:0; background:radial-gradient(80% 120% at 100% 0%, rgba(210,64,28,.45), transparent 60%); }
+  .kpi--vous > * { position:relative; z-index:1; }
+  .kpi.flash { animation:flash .9s; }
+  @keyframes flash { 30% { transform:scale(1.03); box-shadow:0 0 0 6px rgba(210,64,28,.2); } }
+  .liste { margin-top:16px; border:1px solid #E9E6E0; border-radius:10px; background:#fff; overflow:hidden; }
+  .liste__tete, .lead { display:grid; grid-template-columns:1.1fr 1.6fr .8fr .7fr; align-items:center; gap:12px; padding:0 16px; }
+  .liste__tete { height:38px; font-size:12px; color:#8A857E; border-bottom:1px solid #F0EDE8; }
+  .lead { height:52px; border-bottom:1px solid #F4F2EE; }
+  .lead:last-child { border-bottom:0; }
+  .qui { display:flex; align-items:center; gap:9px; font-weight:500; }
+  .av { width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:10.5px; font-weight:600; color:#fff; flex:none; }
+  .raison { color:#8A857E; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .statut { justify-self:start; font-size:12px; padding:3px 9px; border-radius:999px; font-weight:500; background:#FDF1E7; color:#B45A12; transition:background .4s, color .4s; }
+  .statut.ok { background:#E6F4EC; color:#2E7D4F; }
+  .part { text-align:right; font-weight:600; font-variant-numeric:tabular-nums; color:#C9C3BA; transition:color .4s; }
+  .part.ok { color:var(--vermillon); }
+  .toast { position:absolute; right:-36px; top:250px; z-index:3; width:290px; background:rgba(22,20,19,.92); backdrop-filter:blur(12px); border:1px solid rgba(244,242,238,.14); border-radius:14px; padding:14px 16px; color:var(--papier); box-shadow:0 24px 60px -16px rgba(0,0,0,.7); opacity:0; transform:translateX(30px); }
+  .toast small { display:flex; align-items:center; gap:7px; font-size:12px; color:var(--gris); }
+  .toast small::before { content:""; width:7px; height:7px; border-radius:50%; background:#34A26A; }
+  .toast p { margin:8px 0 0; font-size:14px; line-height:1.45; }
+  .toast b { color:#FFB49E; font-weight:600; }
+
+  /* Manifeste */
+  .manifeste { position:relative; min-height:100vh; display:grid; place-items:center; padding:120px var(--g); }
+  .manifeste p { margin:0; max-width:22ch; font-size:clamp(36px,5.4vw,80px); line-height:1.06; letter-spacing:-.045em; font-weight:600; text-align:center; }
+  .manifeste .m { color:rgba(244,242,238,.14); }
+  .manifeste small { display:block; margin-top:28px; text-align:center; font-size:13px; color:rgba(244,242,238,.35); }
+  .manifeste small a { text-decoration:underline; text-underline-offset:3px; }
+
+  /* Fin */
+  .fin { position:relative; padding:120px var(--g) 160px; text-align:center; overflow:hidden; }
+  .fin .anneau { width:min(34vw,220px); margin:0 auto 40px; display:block; filter:drop-shadow(0 30px 80px rgba(210,64,28,.45)); }
+  .fin h2 { margin:0 auto; max-width:18ch; font-size:clamp(34px,4.4vw,64px); line-height:1.04; letter-spacing:-.04em; font-weight:600; }
+  .fin .actions { margin-top:36px; }
+
+  @media (max-width:900px) {
+    h1 .ligne { white-space:normal; }
+    .head nav { display:none; }
+    .app { grid-template-columns:1fr; min-height:0; }
+    .side { display:none; }
+    .kpis { grid-template-columns:1fr 1fr; }
+    .liste__tete, .lead { grid-template-columns:1.2fr .9fr .7fr; }
+    .raison, .liste__tete .r { display:none; }
+    .toast { right:8px; top:auto; bottom:-40px; width:250px; }
+    .compteurs { gap:22px; }
+    .chip { font-size:12px; height:30px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .chip { opacity:.8 !important; } .ecran { transform:none !important; } }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="head" id="head">
+  <a href="#"><img src="../assets/logo/loseless-logo-horizontal-papier.svg" alt="Loseless" width="132" height="22"></a>
+  <nav><a href="#">Comment ça marche</a><a href="#">Le modèle</a><a href="#">FAQ</a></nav>
+  <a class="btn btn--feu" href="#">Réserver un appel</a>
+</header>
+
+<main>
+  <section class="intro" id="intro">
+    <div class="halo"></div>
+    <div class="chips" id="chips"></div>
+    <div class="spot" id="spot"></div>
+    <div class="centre">
+      <p class="eyebrow rv"><i></i>Agence d'affiliation pour business high-ticket</p>
+      <h1 id="titre"><span class="ligne"><span class="mot">Vos</span> <span class="mot">«&nbsp;pas</span> <span class="mot">le</span> <span class="mot">budget&nbsp;»</span></span><span class="ligne"><span class="mot">rapportent</span> <span class="mot"><em>aussi.</em></span></span></h1>
+      <p class="sous rv">Nos setters leur vendent une offre low-ticket, sous votre nom. Vous touchez 65&nbsp;% de chaque vente.</p>
+      <div class="actions rv"><a class="btn btn--feu btn--lg" href="#">Réserver un appel <span>→</span></a><a class="btn btn--verre btn--lg" href="#">Comment ça marche</a></div>
+      <div class="compteurs rv">
+        <div><strong data-to="150000" data-fmt="eur">0 €</strong><span>générés pour nos partenaires</span></div>
+        <div><strong data-to="800">0</strong><span>ventes conclues</span></div>
+        <div><strong>Base44</strong><span>partenaire officiel</span></div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section class="produit" id="produit">
+    <h2 class="produit__titre">Chaque «&nbsp;non&nbsp;» devient une vente. <span>En direct, sous vos yeux.</span></h2>
+    <div class="ecran" id="ecran">
+      <div class="app">
+        <aside class="side">
+          <div class="ws"><img src="../favicon.svg" alt="">Votre espace</div>
+          <a class="it"><i></i>Accueil</a>
+          <a class="it on"><i style="background:#D2401C"></i>Ventes<em id="nbSide">42</em></a>
+          <a class="it"><i></i>Setters</a>
+          <a class="it"><i></i>Appels</a>
+          <a class="it"><i></i>Versements</a>
+        </aside>
+        <div class="main">
+          <div class="main__top"><h3>Leads «&nbsp;pas le budget&nbsp;»</h3><span class="live">En direct</span></div>
+          <div class="kpis">
+            <div class="kpi"><p>Rappelés</p><strong id="kRap">312</strong></div>
+            <div class="kpi" id="kpiVentes"><p>Ventes</p><strong id="kVen">42</strong></div>
+            <div class="kpi"><p>Taux de rattrapage</p><strong id="kTx">13,5 %</strong></div>
+            <div class="kpi kpi--vous" id="kpiVous"><p>Pour vous (65 %)</p><strong id="kVous">6 565 €</strong></div>
+          </div>
+          <div class="liste">
+            <div class="liste__tete"><span>Lead</span><span class="r">Raison au premier appel</span><span>Statut</span><span style="text-align:right">Votre part</span></div>
+            <div id="leads"></div>
+          </div>
+        </div>
+      </div>
+      <div class="toast" id="toast"><small>Romain, setter · à l'instant</small><p id="toastTxt"></p></div>
+    </div>
+  </section>
+
+  <section class="manifeste" id="manifeste">
+    <div>
+      <p id="manif">80&nbsp;% des leads repartent sans rien acheter. Ils ont dit «&nbsp;pas le budget&nbsp;». Nous, on les rappelle.</p>
+      <small>Taux de closing moyen de 20&nbsp;%, tous secteurs. Source : <a href="https://blog.hubspot.com/sales/average-close-rate" target="_blank" rel="noopener">HubSpot, 2024</a>.</small>
+    </div>
+  </section>
+
+  <section class="fin">
+    <svg class="anneau" id="anneau" viewBox="4 4 92 92" aria-hidden="true"><defs><mask id="coupe"><rect width="100" height="100" fill="#fff"/><circle cx="76.9" cy="23.1" r="16" fill="#000"/></mask></defs><circle id="cercle" transform="rotate(-45 50 50)" cx="50" cy="50" r="38" fill="none" stroke="#F4F2EE" stroke-width="16" mask="url(#coupe)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle id="point" cx="76.9" cy="23.1" r="13" fill="#D2401C"/></svg>
+    <h2>Un appel suffit pour savoir si Loseless est fait pour votre business.</h2>
+    <div class="actions"><a class="btn btn--feu btn--lg" href="#">Réserver un appel <span>→</span></a></div>
+  </section>
+</main>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script>
+(function () {
+  gsap.registerPlugin(ScrollTrigger);
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fmtEur = function (n) { return Math.round(n).toLocaleString('fr-FR').replace(/ |\s/g, ' ') + ' €'; };
+  var fmtNb = function (n) { return Math.round(n).toLocaleString('fr-FR').replace(/ |\s/g, ' '); };
+
+  // Défilement doux
+  if (!calme && window.Lenis) {
+    var lenis = new Lenis({ lerp: .1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  var head = document.getElementById('head');
+  addEventListener('scroll', function () { head.classList.toggle('plein', scrollY > 40); }, { passive: true });
+
+  // Objections autour du titre
+  // [texte, côté, x %, y %]
+  var places = [
+    ['« Pas le budget »','l',4,13],['« Je dois réfléchir »','l',22,9],['« Trop cher pour moi »','r',4,13],['« Pas maintenant »','r',23,9],
+    ['« Trop cher »','l',1.5,33],['« Pas le budget »','l',3,49],['« Plus tard »','l',1.5,65],
+    ['« Je réfléchis »','r',1.5,33],['« Pas maintenant »','r',3,49],['« Pas le budget »','r',1.5,65],
+    ['« Je dois en parler à ma femme »','l',3,84],['« Pas les moyens »','l',17,93],['« Je reviens vers vous »','r',3,84],['« Pas le budget pour 3 000 € »','r',15,93]
+  ];
+  var chips = document.getElementById('chips');
+  var etroit = innerWidth < 900;
+  places.forEach(function (p, i) {
+    if (etroit && (p[3] > 25 && p[3] < 80)) return;
+    var c = document.createElement('span');
+    c.className = 'chip';
+    c.innerHTML = '<span class="t">' + p[0] + '</span><span class="v">Vendu</span>';
+    c.style[p[1] === 'l' ? 'left' : 'right'] = p[2] + '%'; c.style.top = p[3] + '%';
+    chips.appendChild(c);
+  });
+  var chipEls = gsap.utils.toArray('.chip');
+
+  // Lumière qui suit la souris
+  var spot = document.getElementById('spot');
+  addEventListener('pointermove', function (e) { spot.style.setProperty('--x', e.clientX + 'px'); spot.style.setProperty('--y', e.clientY + 'px'); });
+
+  // Compteurs
+  function compte(el, delai) {
+    var to = +el.dataset.to; if (!to) return;
+    var o = { v: 0 };
+    gsap.to(o, { v: to, duration: 2.2, delay: delai, ease: 'power3.out', onUpdate: function () { el.textContent = el.dataset.fmt === 'eur' ? '+' + fmtEur(o.v) : fmtNb(o.v); } });
+  }
+
+  if (calme) {
+    gsap.set('.rv, .mot', { opacity: 1 });
+    document.querySelectorAll('[data-to]').forEach(function (el) { el.textContent = el.dataset.fmt === 'eur' ? '+' + fmtEur(+el.dataset.to) : fmtNb(+el.dataset.to); });
+  } else {
+    var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    tl.fromTo(chipEls, { opacity: 0, scale: .85, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 1, stagger: { each: .05, from: 'random' } }, 0)
+      .from('.mot', { yPercent: 110, duration: 1.2, stagger: .07 }, .35)
+      .from('.rv', { opacity: 0, y: 18, duration: 1, stagger: .1 }, .9)
+      .add(function () { document.querySelectorAll('[data-to]').forEach(function (el) { compte(el, 0); }); }, 1.2);
+    // Les objections se transforment en ventes, une par une
+    var ordre = gsap.utils.shuffle(chipEls.slice());
+    ordre.forEach(function (c, i) { tl.add(function () { c.classList.add('vendu'); }, 1.6 + i * .16); });
+    // Flottement
+    chipEls.forEach(function (c) { gsap.to(c, { y: '+=' + gsap.utils.random(-10, 10), x: '+=' + gsap.utils.random(-8, 8), duration: gsap.utils.random(3, 5), yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 1 }); });
+    // Parallaxe à la sortie de l'intro
+    gsap.to('.centre', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('#chips', { scale: 1.25, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: true } });
+
+    // L'écran se redresse
+    gsap.fromTo('#ecran', { rotateX: 28, scale: .88, y: 60 }, { rotateX: 0, scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: '#produit', start: 'top 85%', end: 'top 10%', scrub: true } });
+    gsap.from('.produit__titre', { opacity: 0, y: 30, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#produit', start: 'top 80%' } });
+
+    // Manifeste : les mots s'allument au défilement
+    var manif = document.getElementById('manif');
+    manif.innerHTML = manif.innerHTML.split(' ').map(function (w) { return '<span class="m">' + w + '</span>'; }).join(' ');
+    gsap.to('#manif .m', { color: '#F4F2EE', stagger: .1, ease: 'none', scrollTrigger: { trigger: '#manifeste', start: 'top 70%', end: 'center 45%', scrub: true } });
+    gsap.utils.toArray('#manif .m').forEach(function (m) { if (/rappelle|budget/.test(m.textContent)) m.dataset.feu = 1; });
+    gsap.to('#manif .m[data-feu]', { color: '#FF6B47', ease: 'none', scrollTrigger: { trigger: '#manifeste', start: 'center 50%', end: 'center 35%', scrub: true } });
+
+    // Anneau final qui se dessine
+    gsap.to('#cercle', { attr: { 'stroke-dashoffset': 0 }, ease: 'none', scrollTrigger: { trigger: '.fin', start: 'top 85%', end: 'top 30%', scrub: true } });
+    gsap.from('#point', { scale: 0, transformOrigin: '76.9px 23.1px', ease: 'back.out(3)', duration: .8, scrollTrigger: { trigger: '.fin', start: 'top 35%' } });
+    gsap.from('.fin h2, .fin .actions', { opacity: 0, y: 30, stagger: .12, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.fin', start: 'top 45%' } });
+  }
+
+  // Ventes en direct dans l'espace
+  var gens = [['Camille M.','CM','#D2401C','« Pas le budget pour 3 000 € »'],['Yanis B.','YB','#6B6660','« Je dois en parler à ma femme »'],['Léa T.','LT','#121212','« Pas le budget en ce moment »'],['Nathan K.','NK','#A08A6C','« Trop cher pour moi »'],['Sarah D.','SD','#D2401C','« Pas maintenant »'],['Hugo V.','HV','#6B6660','« Je reviens vers vous »'],['Inès K.','IK','#A08A6C','« Je n\'ai pas les moyens »'],['Thomas R.','TR','#121212','« Peut-être plus tard »']];
+  var parts = [253.5, 31.85, 253.5, 31.85, 128.7];
+  var leads = document.getElementById('leads');
+  var ventes = 42, vous = 6565, rap = 312, k = 0;
+  function ligne(p, vendu, part) {
+    var d = document.createElement('div'); d.className = 'lead';
+    d.innerHTML = '<span class="qui"><span class="av" style="background:' + p[2] + '">' + p[1] + '</span>' + p[0] + '</span><span class="raison">' + p[3] + '</span><span class="statut' + (vendu ? ' ok' : '') + '">' + (vendu ? 'Vendu' : 'En appel') + '</span><span class="part' + (vendu ? ' ok' : '') + '">' + (vendu ? '+' + part.toFixed(2).replace('.', ',') + ' €' : '—') + '</span>';
+    return d;
+  }
+  for (var i = 0; i < 5; i++) leads.appendChild(ligne(gens[(i + 3) % gens.length], true, parts[i]));
+  var toast = document.getElementById('toast'), toastTxt = document.getElementById('toastTxt');
+  function tic() {
+    var p = gens[k % gens.length], part = parts[k % parts.length]; k++;
+    var d = ligne(p, false, part);
+    leads.insertBefore(d, leads.firstChild);
+    rap++; document.getElementById('kRap').textContent = fmtNb(rap);
+    gsap.from(d, { height: 0, opacity: 0, duration: .6, ease: 'power3.out' });
+    if (leads.children.length > 5) { var der = leads.lastChild; gsap.to(der, { height: 0, opacity: 0, duration: .5, onComplete: function () { der.remove(); } }); }
+    setTimeout(function () {
+      d.querySelector('.statut').classList.add('ok'); d.querySelector('.statut').textContent = 'Vendu';
+      var pe = d.querySelector('.part'); pe.classList.add('ok'); pe.textContent = '+' + part.toFixed(2).replace('.', ',') + ' €';
+      ventes++; document.getElementById('kVen').textContent = ventes; document.getElementById('nbSide').textContent = ventes;
+      document.getElementById('kTx').textContent = (ventes / rap * 100).toFixed(1).replace('.', ',') + ' %';
+      var o = { v: vous }; vous += part;
+      gsap.to(o, { v: vous, duration: 1, ease: 'power2.out', onUpdate: function () { document.getElementById('kVous').textContent = fmtEur(o.v); } });
+      ['kpiVentes', 'kpiVous'].forEach(function (id) { var el = document.getElementById(id); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
+      toastTxt.innerHTML = p[0].split(' ')[0] + ' avait dit ' + p[3] + '. Offre low-ticket présentée : vendu. <b>+' + part.toFixed(2).replace('.', ',') + ' € pour vous.</b>';
+      gsap.fromTo(toast, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .6, ease: 'power3.out' });
+      gsap.to(toast, { opacity: 0, x: 30, duration: .5, delay: 2.6 });
+    }, 1300);
+  }
+  var lance = false;
+  ScrollTrigger.create({ trigger: '#produit', start: 'top 60%', onEnter: function () { if (lance) return; lance = true; tic(); setInterval(tic, 3600); } });
+})();
+</script>
+</body>
+</html>
