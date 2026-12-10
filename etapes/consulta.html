@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless · façon Consulta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+  :root { --noir:#0A0A0A; --gris:#737373; --gris2:#A3A3A3; --trait:#E5E5E5; --fond:#F4F4F4; --vermillon:#D2401C; --g:clamp(20px,4vw,60px); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:#fff; color:var(--noir); font:400 16px/1.4 "Geist",system-ui,sans-serif; letter-spacing:-.01em; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1440px; margin:0 auto; padding:0 var(--g); }
+  .label { margin:0; font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--gris); }
+  .label--blanc { color:#fff; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:40px; padding:0 18px; background:var(--noir); color:#fff; font-size:14px; font-weight:500; transition:background .2s; }
+  .btn:hover { background:#333; }
+  .btn--blanc { background:#fff; color:var(--noir); } .btn--blanc:hover { background:#e9e9e9; }
+  .btn--large { width:100%; height:48px; font-size:15px; }
+  h1, h2 { margin:0; font-weight:500; letter-spacing:-.035em; line-height:1.02; }
+  .titre { font-size:clamp(40px,5vw,72px); }
+  .gris { color:var(--gris); }
+  .mot { display:inline-block; }
+
+  /* Header */
+  .head { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--trait); }
+  .head__in { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:70px; }
+  .head img { height:20px; display:block; }
+  .head nav { display:flex; gap:36px; font-size:15px; font-weight:500; }
+  .head nav a:hover { color:var(--gris); }
+  .head .btn { justify-self:end; }
+  .meta { display:flex; justify-content:space-between; padding-top:16px; }
+
+  /* Hero */
+  .hero h1 { font-size:clamp(46px,7vw,104px); max-width:15ch; padding:clamp(90px,14vh,150px) 0 clamp(90px,14vh,150px); }
+  .hero h1 em { font-style:normal; color:var(--vermillon); }
+  .intro { display:grid; grid-template-columns:1fr 340px; border-top:1px solid var(--trait); }
+  .intro > div { padding:22px 0 40px; }
+  .intro p.txt { margin:14px 0 0; max-width:34em; color:var(--gris); font-size:17px; line-height:1.45; }
+  .intro .cote { border-left:1px solid var(--trait); padding-left:28px; display:flex; flex-direction:column; justify-content:space-between; gap:24px; }
+  .pastille { display:flex; align-items:center; gap:10px; font-size:14px; }
+  .pastille::before { content:""; width:7px; height:7px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 3px rgba(34,197,94,.18); }
+
+  /* Logos */
+  .logos { border-top:1px solid var(--trait); border-bottom:1px solid var(--trait); }
+  .logos__in { display:grid; grid-template-columns:200px repeat(4,1fr); align-items:center; height:110px; }
+  .logos strong { justify-self:center; font-size:20px; font-weight:600; letter-spacing:-.03em; color:#404040; }
+
+  section.bloc { padding:clamp(90px,12vw,150px) 0; }
+  .tete { display:grid; grid-template-columns:1fr 380px; align-items:end; gap:40px; margin-top:22px; }
+  .tete p { margin:0; color:var(--gris); font-size:17px; line-height:1.45; }
+
+  /* Problème */
+  .chiffre { display:grid; grid-template-columns:1fr 1fr; margin-top:70px; border-top:1px solid var(--trait); }
+  .chiffre > div { padding:28px 0 0; }
+  .chiffre > div + div { border-left:1px solid var(--trait); padding-left:32px; }
+  .chiffre strong { display:block; font-size:clamp(80px,11vw,170px); font-weight:500; letter-spacing:-.06em; line-height:.9; }
+  .chiffre p { margin:0; font-size:20px; line-height:1.35; max-width:22em; }
+  .chiffre small { display:block; margin-top:20px; font-size:13px; color:var(--gris); }
+  .chiffre small a { text-decoration:underline; text-underline-offset:3px; }
+
+  /* Étapes */
+  .etapes { display:grid; grid-template-columns:repeat(4,1fr); margin-top:70px; border:1px solid var(--trait); }
+  .etape { padding:28px 30px 34px; min-height:300px; display:flex; flex-direction:column; transition:background .3s; }
+  .etape + .etape { border-left:1px solid var(--trait); }
+  .etape:hover { background:#FAFAFA; }
+  .etape__haut { display:flex; justify-content:space-between; font-size:13px; color:var(--gris); letter-spacing:.06em; }
+  .etape h3 { margin:34px 0 0; font-size:24px; font-weight:500; letter-spacing:-.02em; }
+  .etape p { margin:14px 0 0; font-size:15px; line-height:1.5; color:#404040; }
+  .etape ul { margin:auto 0 0; padding:24px 0 0; list-style:none; border-top:1px solid var(--trait); font-size:14px; line-height:2; }
+
+  /* Deux façons */
+  .facons { display:grid; grid-template-columns:1fr 1fr; margin-top:70px; }
+  .facon { background:var(--fond); padding:30px; min-height:440px; display:flex; flex-direction:column; }
+  .facon + .facon { border-left:1px solid var(--trait); }
+  .facon__haut { display:flex; justify-content:space-between; }
+  .chemin { margin:auto 0 0; padding:0; list-style:none; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .chemin li { background:#fff; border:1px solid var(--trait); padding:10px 14px; font-size:14px; }
+  .chemin li + li::before { content:"→"; margin:0 10px 0 -2px; color:var(--gris2); display:none; }
+  .chemin .fl { color:var(--gris2); border:0; background:none; padding:0; }
+  .chemin .fort { background:var(--noir); color:#fff; border-color:var(--noir); }
+  .facon h3 { margin:60px 0 0; font-size:clamp(26px,2.4vw,36px); font-weight:500; letter-spacing:-.03em; line-height:1.08; max-width:16ch; }
+  .facon p { margin:16px 0 40px; max-width:30em; color:var(--gris); font-size:16px; line-height:1.5; }
+
+  /* Preuve */
+  .preuve { display:grid; grid-template-columns:1.1fr 1fr; margin-top:70px; border-top:1px solid var(--trait); }
+  .preuve__texte { padding:30px 40px 0 0; }
+  .preuve__texte h3 { margin:0; font-size:clamp(30px,3vw,44px); font-weight:500; letter-spacing:-.035em; line-height:1.05; }
+  .preuve__texte p { margin:18px 0 0; color:var(--gris); font-size:17px; line-height:1.5; max-width:30em; }
+  .preuve__chiffres { border-left:1px solid var(--trait); }
+  .preuve__chiffres div { display:flex; justify-content:space-between; align-items:baseline; padding:26px 0 26px 32px; border-bottom:1px solid var(--trait); }
+  .preuve__chiffres strong { font-size:clamp(36px,3.6vw,56px); font-weight:500; letter-spacing:-.045em; font-variant-numeric:tabular-nums; }
+  .preuve__chiffres span { color:var(--gris); font-size:15px; text-align:right; }
+
+  /* Modèle (sombre) */
+  .sombre { background:linear-gradient(180deg,#151515,#0A0A0A); color:#fff; padding:clamp(90px,12vw,150px) 0; }
+  .sombre__haut { display:flex; justify-content:space-between; }
+  .sombre__haut a { font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; }
+  .manifeste { margin:80px auto 0; max-width:1060px; font-size:clamp(32px,4.2vw,62px); font-weight:500; letter-spacing:-.035em; line-height:1.08; }
+  .barre { max-width:1060px; margin:90px auto 0; }
+  .barre__ligne { display:flex; height:64px; }
+  .barre__vous { flex:0 0 65%; background:#fff; color:var(--noir); display:flex; align-items:center; padding:0 22px; font-size:15px; font-weight:500; }
+  .barre__nous { flex:1; background:#2A2A2A; display:flex; align-items:center; padding:0 22px; font-size:15px; color:var(--gris2); }
+  .barre dl { display:grid; grid-template-columns:repeat(3,1fr); margin:0; border-top:1px solid #2A2A2A; margin-top:40px; }
+  .barre dl div { padding:24px 28px 0 0; }
+  .barre dl div + div { border-left:1px solid #2A2A2A; padding-left:28px; }
+  .barre dt { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris2); }
+  .barre dd { margin:12px 0 0; font-size:16px; line-height:1.5; color:#E5E5E5; }
+
+  /* FAQ */
+  .faq { margin-top:70px; border-top:1px solid var(--trait); }
+  .faq details { border-bottom:1px solid var(--trait); }
+  .faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:26px 0; font-size:clamp(19px,1.6vw,24px); font-weight:500; letter-spacing:-.02em; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; font-weight:400; font-size:26px; color:var(--gris); transition:transform .3s; }
+  .faq details[open] summary::after { transform:rotate(45deg); }
+  .faq details p { margin:0 0 28px; max-width:44em; color:var(--gris); font-size:17px; line-height:1.5; }
+
+  /* Contact */
+  .contact { border-top:1px solid var(--trait); padding:28px 0 clamp(80px,10vw,120px); }
+  .contact__in { display:grid; grid-template-columns:1fr 320px; gap:40px; align-items:end; margin-top:90px; }
+  .contact h2 { font-size:clamp(48px,6.4vw,96px); }
+  .contact p { margin:24px 0 0; color:var(--gris); font-size:17px; }
+  .champ { border-bottom:1px solid var(--trait); padding:0 0 18px; margin-bottom:22px; }
+  .champ b { display:block; margin-top:8px; font-size:20px; font-weight:500; }
+
+  /* Footer */
+  footer { background:linear-gradient(180deg,#1A1A1A,#0A0A0A); color:#fff; padding:30px 0 28px; }
+  .cols { display:grid; grid-template-columns:repeat(4,1fr); margin-top:34px; border-top:1px solid #2A2A2A; border-bottom:1px solid #2A2A2A; }
+  .cols div { padding:28px 0 30px; }
+  .cols div + div { border-left:1px solid #2A2A2A; padding-left:40px; }
+  .cols a { display:block; margin-top:14px; color:var(--gris2); font-size:15px; }
+  .cols a:hover { color:#fff; }
+  .geant { display:block; width:100%; height:auto; margin:56px 0 36px; }
+  .bas { display:flex; justify-content:space-between; border-top:1px solid #2A2A2A; padding-top:20px; font-size:13px; color:var(--gris2); }
+
+  @media (max-width:900px) {
+    .head nav { display:none; } .head__in { grid-template-columns:1fr auto; }
+    .intro, .tete, .chiffre, .facons, .preuve, .contact__in { grid-template-columns:1fr; }
+    .intro .cote, .chiffre > div + div, .preuve__chiffres { border-left:0; padding-left:0; }
+    .logos__in { grid-template-columns:1fr 1fr; height:auto; gap:18px; padding:24px 0; } .logos__in .label { grid-column:1/-1; }
+    .etapes { grid-template-columns:1fr; } .etape + .etape { border-left:0; border-top:1px solid var(--trait); } .etape { min-height:0; }
+    .facon + .facon { border-left:0; border-top:1px solid var(--trait); }
+    .preuve__chiffres div { padding-left:0; }
+    .barre dl, .cols { grid-template-columns:1fr; } .barre dl div + div, .cols div + div { border-left:0; padding-left:0; }
+    .meta .label:last-child { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="head"><div class="wrap head__in">
+  <a href="#"><img src="../assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="120" height="20"></a>
+  <nav><a href="#methode">Comment ça marche</a><a href="#modele">Le modèle</a><a href="#preuve">La preuve</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#contact">Réserver un appel</a>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap meta"><p class="label">Agence d'affiliation pour business high-ticket</p><p class="label">Partenaire officiel Base44</p></div>
+    <div class="wrap"><h1 class="flou">Vos «&nbsp;pas le budget&nbsp;» rapportent <em>aussi.</em></h1></div>
+    <div class="wrap intro">
+      <div><p class="label">En quelques mots</p><p class="txt">Nos setters leur vendent une offre low-ticket, sous votre nom. Vous touchez 65&nbsp;% de chaque vente. Zéro coût d'entrée : on gagne seulement si vous gagnez.</p></div>
+      <div class="cote"><p class="pastille">3 business high-ticket partenaires</p><a class="btn btn--large" href="#contact">Réserver un appel →</a></div>
+    </div>
+  </section>
+
+  <div class="logos"><div class="wrap logos__in"><p class="label">Déjà en place chez</p><strong>Gaspard Grosjean</strong><strong>Mexed</strong><strong>Anthony Sirius</strong><strong>Base44</strong></div></div>
+
+  <section class="bloc">
+    <div class="wrap">
+      <p class="label">01 — Le problème</p>
+      <div class="tete"><h2 class="titre flou">Un «&nbsp;pas le budget&nbsp;» n'est pas un non.</h2><p>Vous avez payé pour les faire venir : publicité, contenu, temps de closing. Quand ils disent «&nbsp;pas le budget&nbsp;», tout cet investissement repart avec eux. Le mois suivant, ils achètent moins cher, chez quelqu'un d'autre.</p></div>
+      <div class="chiffre">
+        <div><strong data-compte="80" data-suffixe="&nbsp;%">80&nbsp;%</strong></div>
+        <div><p>des leads en appel de vente repartent sans rien acheter. Et le prix est l'une des premières raisons de refus.</p><small>Taux de closing moyen de 20&nbsp;%, tous secteurs confondus. Source : <a href="https://blog.hubspot.com/sales/average-close-rate" target="_blank" rel="noopener">HubSpot, 2024</a>.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="methode" style="padding-top:0">
+    <div class="wrap">
+      <p class="label">02 — Comment ça marche</p>
+      <div class="tete"><h2 class="titre flou">On installe.<br><span class="gris">Vous encaissez.</span></h2><p>Quatre étapes, une seule équipe. On s'occupe de tout, vous validez avant chaque lancement.</p></div>
+      <div class="etapes">
+        <article class="etape"><div class="etape__haut"><span>01</span><span>↗</span></div><h3>Cadrage</h3><p>On étudie votre audience et votre offre, puis on construit votre offre low-ticket. Vous validez tout.</p><ul><li>La page</li><li>La vidéo</li><li>L'outil et le workshop</li></ul></article>
+        <article class="etape"><div class="etape__haut"><span>02</span><span>↗</span></div><h3>Branchement</h3><p>On se branche sur votre formulaire, ou vos pubs envoient directement vers la page.</p><ul><li>Votre formulaire</li><li>Vos pubs</li><li>La provenance de chaque lead</li></ul></article>
+        <article class="etape"><div class="etape__haut"><span>03</span><span>↗</span></div><h3>Lancement</h3><p>Nos setters, recrutés, formés et managés par nous, appellent chaque lead et concluent les ventes.</p><ul><li>Recrutement</li><li>Formation</li><li>Management</li></ul></article>
+        <article class="etape"><div class="etape__haut"><span>04</span><span>↗</span></div><h3>Suivi</h3><p>On suit les résultats avec vous. Les acheteurs prêts pour votre accompagnement vous sont renvoyés.</p><ul><li>Résultats partagés</li><li>Acheteurs qualifiés</li><li>Upsell high-ticket</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" style="padding-top:0">
+    <div class="wrap">
+      <p class="label">03 — Deux façons</p>
+      <div class="tete"><h2 class="titre flou">Derrière votre offre.<br><span class="gris">Ou devant.</span></h2><p>Vous gardez votre funnel tel quel, ou l'offre low-ticket en devient l'entrée. Les deux mènent à votre high-ticket.</p></div>
+      <div class="facons">
+        <article class="facon"><div class="facon__haut"><p class="label">En rattrapage</p><span>↗</span></div><h3>Rien ne change dans votre funnel.</h3><p>Votre offre principale reste en place. Les leads qui n'ont pas le budget sont redirigés vers votre offre low-ticket, et nos setters les rappellent.</p>
+          <ol class="chemin"><li>Votre formulaire</li><li class="fl">→</li><li>« Pas le budget »</li><li class="fl">→</li><li class="fort">Offre low-ticket</li><li class="fl">→</li><li>Upsell high-ticket</li></ol></article>
+        <article class="facon"><div class="facon__haut"><p class="label">En porte d'entrée</p><span>↗</span></div><h3>Le premier achat de vos clients.</h3><p>Votre offre low-ticket devient l'entrée de votre funnel. Vos pubs et votre VSL envoient vers elle, et les meilleurs acheteurs montent vers votre high-ticket.</p>
+          <ol class="chemin"><li>Pubs, VSL</li><li class="fl">→</li><li class="fort">Offre low-ticket</li><li class="fl">→</li><li>Workshop 7 jours</li><li class="fl">→</li><li>Upsell high-ticket</li></ol></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="preuve" style="padding-top:0">
+    <div class="wrap">
+      <p class="label">04 — La preuve</p>
+      <div class="preuve">
+        <div class="preuve__texte"><h3 class="flou">Déjà en place chez Gaspard Grosjean.</h3><p>Fondateur d'ECOM BOSS, l'un des plus gros infopreneurs e-commerce français. Plus de 70&nbsp;000 abonnés sur Instagram.</p></div>
+        <div class="preuve__chiffres">
+          <div><strong data-compte="400" data-prefixe="+">+400</strong><span>ventes low-ticket</span></div>
+          <div><strong data-compte="100000" data-suffixe="&nbsp;€">100&nbsp;000&nbsp;€</strong><span>de chiffre d'affaires généré</span></div>
+          <div><strong>0</strong><span>setter recruté de son côté</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sombre" id="modele">
+    <div class="wrap">
+      <div class="sombre__haut"><p class="label label--blanc">05 — Le modèle</p><a href="#contact">Réserver un appel →</a></div>
+      <p class="manifeste" id="manifeste">Zéro coût d'entrée. On gagne seulement si vous gagnez. L'offre est vendue sous votre nom, vous validez tout avant le lancement. Si elle ne vend pas, on ne gagne rien, et vous ne perdez rien.</p>
+      <div class="barre">
+        <div class="barre__ligne" role="img" aria-label="Sur chaque vente : 65 % pour vous, 35 % pour Loseless et les setters."><span class="barre__vous" id="barreVous">65&nbsp;% pour vous</span><span class="barre__nous">35&nbsp;%</span></div>
+        <dl>
+          <div><dt>Ce qu'on prend en charge</dt><dd>L'offre, la page, la vidéo, le recrutement et le management des setters, et le suivi.</dd></div>
+          <div><dt>Votre image</dt><dd>L'offre est vendue sous votre nom. Vous validez tout avant le lancement.</dd></div>
+          <div><dt>Si l'offre ne vend pas</dt><dd>On ne gagne rien, et vous ne perdez rien.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="faq">
+    <div class="wrap">
+      <p class="label">06 — FAQ</p>
+      <div class="tete"><h2 class="titre flou">Vos questions,<br><span class="gris">sans détour.</span></h2><p></p></div>
+      <div class="faq">
+        <details open><summary>Ça cannibalise mon high-ticket ?</summary><p>Non. Seuls les leads sous votre seuil de budget sont redirigés. Ceux qui peuvent se payer votre accompagnement continuent vers votre équipe, comme aujourd'hui.</p></details>
+        <details><summary>Qu'est-ce que je dois faire, moi ?</summary><p>Presque rien. Vous validez l'offre, la page et le discours des setters avant le lancement. Ensuite, une story avec le lien suffit pour accélérer.</p></details>
+        <details><summary>Qui sont les setters ?</summary><p>Des setters formés par nous, qui appellent vos leads et concluent les ventes. Ils sont payés à la commission : ils ne gagnent que s'ils vendent.</p></details>
+        <details><summary>Qu'est-ce que reçoit l'acheteur ?</summary><p>Un workshop de 7 jours, un outil qu'il construit lui-même, un coach IA sur WhatsApp et un espace membre avec les vidéos de votre méthode.</p></details>
+        <details><summary>Pour quels business ça marche ?</summary><p>Les business high-ticket qui font plus de 10&nbsp;000&nbsp;€ de chiffre d'affaires par mois. En dessous, le volume de leads ne suffit pas pour que ce soit rentable pour vous.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="meta" style="padding:0"><p class="label">Réserver un appel</p><p class="label">Zéro coût d'entrée</p></div>
+      <div class="contact__in">
+        <div><h2 class="flou">Fermez la boucle.</h2><p>Un appel suffit pour savoir si Loseless est fait pour votre business.</p></div>
+        <div><div class="champ"><p class="label">Pour qui</p><b>Business high-ticket +10&nbsp;000&nbsp;€/mois</b></div><div class="champ"><p class="label">Durée</p><b>Un appel</b></div><a class="btn btn--large" href="../reserver.html">Réserver un appel →</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="meta" style="padding:0"><p class="label label--blanc">Loseless — agence d'affiliation</p><p class="label label--blanc">Partenaire officiel Base44</p></div>
+    <div class="cols">
+      <div><p class="label label--blanc">Le service</p><a href="#methode">Comment ça marche</a><a href="#modele">Le modèle</a><a href="#preuve">La preuve</a></div>
+      <div><p class="label label--blanc">Questions</p><a href="#faq">FAQ</a></div>
+      <div><p class="label label--blanc">Nous parler</p><a href="../reserver.html">Réserver un appel</a></div>
+      <div><p class="label label--blanc">Partenaire</p><a href="#">Base44</a></div>
+    </div>
+    <img class="geant" src="../assets/logo/loseless-logo-horizontal-papier.svg" alt="Loseless">
+    <div class="bas"><span>© Loseless 2026. Tous droits réservés.</span><span>On gagne seulement si vous gagnez.</span></div>
+  </div>
+</footer>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  // Découpe en mots en gardant les balises (em, span, br)
+  function decoupe(el) {
+    (function parcours(n) {
+      Array.from(n.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.textContent.split(/([ \n\t]+)/).forEach(function (m) {
+            if (!m) return;
+            if (/^[ \n\t]+$/.test(m)) { frag.appendChild(document.createTextNode(m)); return; }
+            var s = document.createElement('span'); s.className = 'mot'; s.textContent = m; frag.appendChild(s);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') parcours(c);
+      });
+    })(el);
+    return el.querySelectorAll('.mot');
+  }
+  // Titres : les mots passent du flou au net
+  document.querySelectorAll('.flou').forEach(function (el, i) {
+    var mots = decoupe(el);
+    gsap.fromTo(mots, { opacity: 0, filter: 'blur(12px)', y: 10 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 1.1, ease: 'power3.out', stagger: .06,
+      scrollTrigger: i === 0 ? null : { trigger: el, start: 'top 85%' }, delay: i === 0 ? .15 : 0 });
+  });
+  gsap.from('.intro > div, .meta .label', { opacity: 0, y: 12, duration: 1, ease: 'power3.out', stagger: .08, delay: .6 });
+  // Manifeste : flou → net au défilement, ligne par ligne
+  var m = decoupe(document.getElementById('manifeste'));
+  gsap.fromTo(m, { opacity: .15, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', ease: 'none', stagger: .1,
+    scrollTrigger: { trigger: '#manifeste', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  // Barre 65 %
+  gsap.from('#barreVous', { flexBasis: '0%', duration: 1.4, ease: 'power3.inOut', scrollTrigger: { trigger: '.barre', start: 'top 80%' } });
+  // Compteurs
+  document.querySelectorAll('[data-compte]').forEach(function (el) {
+    var fin = +el.dataset.compte, o = { v: 0 }, pre = el.dataset.prefixe || '', suf = (el.dataset.suffixe || '').replace('&nbsp;', ' ');
+    ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: function () {
+      gsap.to(o, { v: fin, duration: 1.8, ease: 'power3.out', onUpdate: function () { el.textContent = pre + Math.round(o.v).toLocaleString('fr-FR').replace(/ |\s/g, ' ') + suf; } });
+    } });
+  });
+  // Blocs : apparition douce
+  gsap.utils.toArray('.etape, .facon, .preuve__chiffres div, .faq details, .chiffre > div').forEach(function (el) {
+    gsap.from(el, { opacity: 0, y: 24, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
+  });
+})();
+</script>
+</body>
+</html>
