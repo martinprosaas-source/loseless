@@ -80,6 +80,34 @@
   .chiffres-hero strong { display:block; font-size:20px; font-weight:600; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
   .chiffres-hero span { font-size:12.5px; color:var(--faible); }
 
+
+  /* Concept animé du héros */
+  .hero > .wrap { position:relative; z-index:1; }
+  .concept { position:absolute; inset:0; pointer-events:none; z-index:0; }
+  .concept svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .concept .base { fill:none; stroke:rgba(255,255,255,.12); stroke-width:1; stroke-dasharray:3 6; opacity:0; }
+  .concept .lumiere { fill:none; stroke:url(#degComete); stroke-width:2; stroke-linecap:round; filter:drop-shadow(0 0 6px rgba(255,106,61,.9)); }
+  .concept .tete { fill:#FFE1D4; filter:drop-shadow(0 0 8px #FF6A3D) drop-shadow(0 0 16px #FF6A3D); opacity:0; }
+  .cc { position:absolute; top:50%; width:262px; padding:15px 16px 16px; border-radius:16px; text-align:left; font-size:13.5px; color:var(--texte);
+    background:linear-gradient(180deg,rgba(32,27,24,.72),rgba(20,17,15,.72)); border:1px solid rgba(255,255,255,.1); backdrop-filter:blur(16px); box-shadow:0 24px 60px -24px rgba(0,0,0,.8); opacity:0; }
+  .cc--avant { left:max(var(--g), calc(50% - 616px)); }
+  .cc--apres { right:max(var(--g), calc(50% - 616px)); border-color:rgba(255,150,110,.38); box-shadow:0 24px 60px -24px rgba(0,0,0,.8), 0 0 70px -18px rgba(255,106,61,.7); }
+  .cc__haut { display:flex; align-items:center; gap:10px; }
+  .cc__haut b { display:block; font-size:14px; font-weight:600; letter-spacing:-.01em; }
+  .cc__haut small { display:block; font-size:12px; color:var(--faible); }
+  .cc .av { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:11px; font-weight:600; color:#fff; flex:none; }
+  .cc__citation { margin:12px 0 0; font-size:15px; line-height:1.35; color:var(--texte); letter-spacing:-.01em; }
+  .cc__etat { display:inline-flex; align-items:center; gap:7px; margin-top:12px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:500; color:var(--doux); background:rgba(255,255,255,.05); border:1px solid var(--trait); transition:color .4s, background .4s, border-color .4s; }
+  .cc__etat::before { content:""; width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.35); transition:background .4s; }
+  .cc__etat.chaud { color:var(--peche); background:rgba(210,64,28,.16); border-color:rgba(255,106,61,.35); }
+  .cc__etat.chaud::before { background:var(--braise); animation:clign 1s infinite; }
+  .cc__logo { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; background:#F6F1EB; flex:none; }
+  .cc__logo img { width:18px; }
+  .cc__ok { margin-left:auto; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:rgba(74,222,128,.14); color:#86EFAC; font-size:12px; }
+  .cc__gain { display:block; margin-top:14px; font-size:34px; line-height:1; font-weight:600; letter-spacing:-.045em; font-variant-numeric:tabular-nums; background:linear-gradient(100deg,#FFE3D6,#FF8A5C 60%,#F05A2C); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .cc__pied { display:block; margin-top:6px; font-size:12.5px; color:var(--faible); }
+  @media (max-width:1180px) { .concept { display:none; } }
+
   /* Horizon */
   .horizon { position:absolute; left:50%; top:auto; bottom:calc(-150vw / 2.4 + clamp(90px,13vh,150px)); width:150%; aspect-ratio:2.4; transform:translateX(-50%); border-radius:50%; pointer-events:none; z-index:-1;
     background:radial-gradient(50% 50% at 50% 50%,rgba(255,106,61,.0) 60%,rgba(255,106,61,.0) 100%); border-top:1px solid rgba(255,170,130,.55); box-shadow:0 -30px 90px -10px rgba(255,106,61,.55), inset 0 40px 80px -20px rgba(255,106,61,.35); mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent); }
@@ -304,6 +332,20 @@
       </div>
     </div>
 
+    <div class="concept" id="concept" aria-hidden="true">
+      <svg><defs><linearGradient id="degComete" gradientUnits="userSpaceOnUse" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FF6A3D" stop-opacity="0"/><stop offset="1" stop-color="#FFD2BF"/></linearGradient></defs>
+        <path class="base" id="filBase"/><path class="lumiere" id="filLumiere"/><circle class="tete" id="filTete" r="3.5"/></svg>
+      <div class="cc cc--avant" id="ccAvant">
+        <div class="cc__haut"><span class="av" id="ccAv">CM</span><div><b id="ccNom">Camille M.</b><small>Appel de vente</small></div></div>
+        <p class="cc__citation" id="ccCit">« Pas le budget pour 3 000 € »</p>
+        <span class="cc__etat" id="ccEtat">Sans achat</span>
+      </div>
+      <div class="cc cc--apres" id="ccApres">
+        <div class="cc__haut"><span class="cc__logo"><img src="../favicon.svg" alt=""></span><div><b>Vendu</b><small id="ccOffre">Offre à 390 € · Camille M.</small></div><span class="cc__ok">✓</span></div>
+        <strong class="cc__gain" id="ccGain">+253,50 €</strong>
+        <span class="cc__pied">pour vous, 65 % de la vente</span>
+      </div>
+    </div>
     <div class="horizon" aria-hidden="true"></div>
   </section>
 
@@ -630,6 +672,56 @@
   gsap.from('#anneau .point', { scale: 0, transformOrigin: '76.87px 23.13px', duration: .8, ease: 'back.out(2.4)', delay: 1.5, scrollTrigger: { trigger: '#anneau', start: 'top 85%' } });
   gsap.from('.geant', { yPercent: 30, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.geant', start: 'top 98%' } });
 
+
+  // ---- Concept : un « pas le budget » devient une vente ----
+  (function () {
+    var concept = $('#concept'); if (getComputedStyle(concept).display === 'none') return;
+    var hero = $('.hero'), A = $('#ccAvant'), B = $('#ccApres'), base = $('#filBase'), lum = $('#filLumiere'), tete = $('#filTete'), deg = $('#degComete');
+    var leads = [
+      ['CM', 'Camille M.', '« Pas le budget pour 3 000 € »', 390, '#D2401C'],
+      ['TG', 'Thomas G.', '« Je dois en parler à ma femme »', 49, '#6B6660'],
+      ['IN', 'Inès N.', '« Trop cher pour moi en ce moment »', 390, '#A08A6C'],
+      ['MB', 'Mehdi B.', '« Pas le budget ce mois-ci »', 197, '#4a4640']
+    ];
+    gsap.set(A, { yPercent: -36 }); gsap.set(B, { yPercent: -6 });
+    var L = 0, seg = 160;
+    function trace() {
+      var h = hero.getBoundingClientRect(), a = A.getBoundingClientRect(), b = B.getBoundingClientRect(), c = $('.chiffres-hero').getBoundingClientRect();
+      var x1 = a.left + a.width / 2 - h.left, y1 = a.bottom - h.top, x2 = b.left + b.width / 2 - h.left, y2 = b.bottom - h.top;
+      var bas = c.bottom - h.top + 34;
+      var d = 'M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + (bas + 40) + ' ' + (x1 + 160) + ' ' + bas + ' ' + (h.width / 2) + ' ' + bas + ' S' + x2 + ' ' + (bas + 40) + ' ' + x2 + ' ' + y2;
+      base.setAttribute('d', d); lum.setAttribute('d', d);
+      L = lum.getTotalLength();
+      deg.setAttribute('x1', x1); deg.setAttribute('x2', x2);
+      lum.style.strokeDasharray = seg + ' ' + (L + seg); lum.style.strokeDashoffset = seg;
+    }
+    addEventListener('resize', trace);
+    var i = 0;
+    function cycle() {
+      var p = leads[i++ % leads.length], gain = p[3] * .65;
+      $('#ccAv').textContent = p[0]; $('#ccAv').style.background = p[4]; $('#ccNom').textContent = p[1]; $('#ccCit').textContent = p[2];
+      $('#ccOffre').textContent = 'Offre à ' + p[3] + ' € · ' + p[1];
+      var etat = $('#ccEtat'); etat.textContent = 'Sans achat'; etat.classList.remove('chaud');
+      trace();
+      var o = { v: 0 }, q = { t: 0 };
+      gsap.timeline({ onComplete: cycle })
+        .fromTo(A, { opacity: 0, y: 16, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .8, ease: 'power3.out' })
+        .to(base, { opacity: 1, duration: .6 }, '<.2')
+        .add(function () { etat.textContent = 'Rappel par un setter'; etat.classList.add('chaud'); }, 1.5)
+        .set(tete, { opacity: 1 }, 1.8)
+        .to(q, { t: 1, duration: 1.6, ease: 'power2.inOut', onUpdate: function () {
+            var l = q.t * (L + seg); lum.style.strokeDashoffset = seg - l;
+            var pt = lum.getPointAtLength(Math.min(l, L)); tete.setAttribute('cx', pt.x); tete.setAttribute('cy', pt.y);
+          } }, 1.8)
+        .to(tete, { opacity: 0, duration: .2 }, 3.3)
+        .fromTo(B, { opacity: 0, y: 16, scale: .96, filter: 'blur(8px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: .8, ease: 'back.out(1.6)' }, 3.25)
+        .to(o, { v: gain, duration: 1, ease: 'power2.out', onUpdate: function () { $('#ccGain').textContent = '+' + o.v.toFixed(2).replace('.', ',') + ' €'; } }, 3.35)
+        .to([A, B], { opacity: 0, y: -10, filter: 'blur(8px)', duration: .6, ease: 'power2.in', stagger: .08 }, 7)
+        .to(base, { opacity: 0, duration: .5 }, 7)
+        .set({}, {}, 7.9);
+    }
+    setTimeout(cycle, 2000);
+  })();
 })();
 </script>
 </body>
