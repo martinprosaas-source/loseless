@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless · Proposition 1 — Imprimerie</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="pied.css">
+<style>
+  :root {
+    --papier:#EFEBE3; --papier2:#E7E2D8; --encre:#17150F; --vermillon:#D2401C;
+    --gris:rgba(23,21,15,.58); --trait:rgba(23,21,15,.16);
+    --g:clamp(18px,4vw,40px); --maxw:1280px;
+    --titre:"Archivo", "Helvetica Neue", Arial, sans-serif;
+    --mono:"JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  html.lenis { height:auto; } .lenis.lenis-smooth { scroll-behavior:auto; }
+  body { margin:0; background:var(--papier); color:var(--encre); font:400 17px/1.55 var(--titre); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  body::after { content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.32; mix-blend-mode:multiply;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .08 0 0 0 0 .06 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:calc(var(--maxw) + 2*var(--g)); margin:0 auto; padding:0 var(--g); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .mono { font-family:var(--mono); font-size:11.5px; font-weight:400; letter-spacing:.16em; text-transform:uppercase; line-height:1.8; }
+  .verm { color:var(--vermillon); }
+
+  /* Boutons : à plat, comme un aplat d'encre */
+  .btn { white-space:nowrap; display:inline-flex; align-items:center; gap:14px; height:52px; padding:0 22px; background:var(--encre); color:var(--papier); font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; transition:background .25s, transform .25s; }
+  .btn:hover { background:var(--vermillon); }
+  .btn span { transition:transform .25s; } .btn:hover span { transform:translateX(4px); }
+  .lien { font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; background-image:linear-gradient(currentColor,currentColor); background-size:100% 1px; background-repeat:no-repeat; background-position:0 100%; padding-bottom:3px; transition:background-size .35s; }
+  .lien:hover { background-size:0% 1px; background-position:100% 100%; }
+
+  /* En-tête */
+  .tete { position:sticky; top:0; z-index:40; background:rgba(239,235,227,.9); backdrop-filter:blur(8px); border-bottom:1px solid var(--trait); }
+  .tete__in { display:flex; align-items:center; gap:40px; height:64px; }
+  .tete img { height:20px; display:block; }
+  .tete nav { display:flex; gap:28px; margin-left:auto; }
+  .tete nav a { opacity:.7; transition:opacity .2s; } .tete nav a:hover { opacity:1; }
+  .tete .btn { height:40px; padding:0 16px; font-size:11px; }
+
+  /* Planches : folio + repères de coupe */
+  .planche { position:relative; padding:clamp(70px,9vw,120px) 0; border-bottom:1px solid var(--trait); }
+  .folio { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; color:var(--gris); padding-bottom:16px; border-bottom:1px solid var(--trait); }
+  .folio span:nth-child(2) { text-align:center; color:var(--encre); }
+  .folio span:last-child { text-align:right; }
+  .coin { position:absolute; width:16px; height:16px; pointer-events:none; }
+  .coin::before, .coin::after { content:""; position:absolute; background:var(--encre); opacity:.55; }
+  .coin::before { width:16px; height:1px; } .coin::after { width:1px; height:16px; }
+  .coin.hg { top:18px; left:18px; } .coin.hd { top:18px; right:18px; } .coin.bg { bottom:18px; left:18px; } .coin.bd { bottom:18px; right:18px; }
+  .coin.hd::before, .coin.bd::before { right:0; } .coin.hd::after, .coin.bd::after { right:0; }
+  .coin.bg::before, .coin.bd::before { bottom:0; } .coin.bg::after, .coin.bd::after { bottom:0; }
+  .h2 { margin:0; font-family:var(--titre); font-weight:900; font-size:clamp(44px,7.4vw,118px); line-height:.9; letter-spacing:-.045em; text-wrap:balance; }
+  .h2 .creux { color:transparent; -webkit-text-stroke:1.5px var(--encre); }
+
+  /* ---------- PL. 00 Couverture ---------- */
+  .hero { padding-top:28px; }
+  .repere { position:absolute; right:var(--g); top:86px; width:34px; height:34px; opacity:.6; }
+  .trame { display:block; width:100%; touch-action:pan-y; cursor:crosshair; }
+  #trameTitre { margin-top:clamp(36px,5vw,64px); }
+  .hero__bas { display:grid; grid-template-columns:1.4fr 1fr; gap:clamp(30px,6vw,90px); margin-top:clamp(40px,5vw,64px); padding-top:28px; border-top:2px solid var(--encre); }
+  .promesse { margin:0; font-size:clamp(22px,2.2vw,30px); line-height:1.25; letter-spacing:-.02em; font-weight:500; max-width:22em; }
+  .promesse b { font-weight:800; }
+  .actions { display:flex; align-items:center; gap:28px; flex-wrap:wrap; margin-top:34px; }
+  .colophon { margin:0; }
+  .colophon div { display:flex; align-items:baseline; gap:10px; padding:9px 0; border-bottom:1px dotted rgba(23,21,15,.4); }
+  .colophon dt { color:var(--gris); }
+  .colophon dd { margin:0 0 0 auto; font-family:var(--titre); font-size:20px; font-weight:800; letter-spacing:-.02em; text-transform:none; color:var(--encre); }
+  .indice { margin-top:14px; color:var(--gris); }
+
+  /* ---------- PL. 01 Problème ---------- */
+  .probleme__titre { margin-top:clamp(40px,5vw,70px); max-width:13ch; }
+  .probleme__grille { display:grid; grid-template-columns:1.35fr 1fr; gap:clamp(30px,5vw,80px); align-items:end; margin-top:clamp(40px,5vw,70px); }
+  .probleme__texte p { margin:0; font-size:19px; line-height:1.5; max-width:26em; }
+  .probleme__texte p + p { margin-top:18px; }
+  .legende { margin-top:22px; color:var(--gris); }
+  .legende a { color:var(--encre); text-decoration:underline; text-underline-offset:3px; }
+  .objections { margin-top:clamp(60px,8vw,110px); }
+  .objections__tete { display:flex; justify-content:space-between; color:var(--gris); padding-bottom:12px; border-bottom:2px solid var(--encre); }
+  .objection { position:relative; display:flex; align-items:center; gap:20px; padding:22px 0; border-bottom:1px solid var(--trait); }
+  .objection .mono { color:var(--gris); width:110px; flex:none; }
+  .objection p { margin:0; font-size:clamp(24px,3.2vw,44px); font-weight:600; letter-spacing:-.03em; line-height:1.1; }
+  .tampon { position:absolute; right:2%; top:50%; padding:6px 16px 4px; border:3px solid var(--vermillon); outline:1px solid var(--vermillon); outline-offset:3px; color:var(--vermillon); font-family:var(--titre); font-weight:900; font-size:clamp(20px,2.4vw,32px); letter-spacing:.12em; filter:url(#encre); opacity:0; transform:translateY(-50%) rotate(-9deg) scale(1.8); mix-blend-mode:multiply; }
+
+  /* ---------- PL. 02 Méthode (horizontal) ---------- */
+  .methode { padding-bottom:0; }
+  .piste-zone { overflow:hidden; }
+  .piste { display:flex; width:max-content; }
+  .panneau { position:relative; width:clamp(300px,34vw,520px); min-height:clamp(480px,66vh,620px); padding:clamp(40px,4vw,60px) clamp(24px,3vw,44px) 50px; border-right:1px solid var(--trait); display:flex; flex-direction:column; }
+  .panneau--intro { width:clamp(340px,44vw,640px); padding-left:0; }
+  .panneau--intro p { margin:28px 0 0; font-size:19px; max-width:22em; }
+  .panneau--intro .mono { margin-top:auto; color:var(--gris); }
+  .num { font-family:var(--titre); font-weight:900; font-size:clamp(120px,13vw,210px); line-height:.8; letter-spacing:-.06em;
+    background:repeating-linear-gradient(-45deg,var(--encre) 0 2px,transparent 2px 7px); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-stroke:1.5px var(--encre); }
+  .panneau h3 { margin:auto 0 0; padding-top:40px; font-size:clamp(30px,2.8vw,42px); font-weight:900; letter-spacing:-.035em; line-height:1; }
+  .panneau p { margin:14px 0 0; font-size:16.5px; line-height:1.5; max-width:24em; }
+  .panneau ul { margin:22px 0 0; padding:14px 0 0; list-style:none; border-top:1px solid var(--trait); }
+  .panneau li::before { content:"— "; color:var(--vermillon); }
+  .avance { height:2px; background:var(--trait); margin-top:0; }
+  .avance i { display:block; height:100%; background:var(--vermillon); transform-origin:0 50%; transform:scaleX(0); }
+
+  /* ---------- PL. 03 Deux façons ---------- */
+  .facons__intro { display:flex; flex-wrap:wrap; align-items:flex-end; gap:20px 60px; margin-top:clamp(40px,5vw,70px); }
+  .facons__intro p { margin:0; font-size:19px; max-width:24em; }
+  .facons { display:grid; grid-template-columns:1fr 1fr; margin-top:clamp(50px,6vw,90px); border-top:2px solid var(--encre); }
+  .facon { padding:30px clamp(0px,3vw,48px) 10px 0; }
+  .facon + .facon { border-left:1px solid var(--trait); padding-left:clamp(20px,3vw,48px); padding-right:0; }
+  .facon .mono:first-child { color:var(--vermillon); }
+  .facon h3 { margin:26px 0 0; font-size:clamp(30px,3vw,46px); font-weight:900; letter-spacing:-.04em; line-height:.98; max-width:14ch; }
+  .facon p { margin:18px 0 0; font-size:17px; max-width:28em; }
+  .chemin { margin:40px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:10px 8px; }
+  .chemin li { padding:8px 10px; border:1px solid var(--encre); }
+  .chemin li.fl { border:0; padding:8px 2px; color:var(--gris); }
+  .chemin li.fort { background:var(--vermillon); border-color:var(--vermillon); color:var(--papier); }
+
+  /* ---------- PL. 04 Preuve ---------- */
+  .preuve__grille { display:grid; grid-template-columns:1fr 1.15fr; gap:clamp(30px,6vw,90px); margin-top:clamp(40px,5vw,70px); }
+  .preuve__grille h2 { font-size:clamp(40px,5.2vw,80px); }
+  .preuve__grille > div > p { margin:28px 0 0; font-size:19px; max-width:24em; }
+  .preuve__grille .mono.gris { color:var(--gris); margin-top:26px; }
+  .releve div { display:flex; align-items:baseline; gap:16px; padding:18px 0; border-bottom:1px dotted rgba(23,21,15,.45); }
+  .releve div:first-child { border-top:2px solid var(--encre); }
+  .releve strong { font-family:var(--titre); font-weight:900; font-size:clamp(52px,7vw,104px); letter-spacing:-.055em; line-height:.9; font-variant-numeric:tabular-nums; }
+  .releve span { margin-left:auto; color:var(--gris); text-align:right; }
+
+  /* ---------- PL. 05 Modèle ---------- */
+  .manifeste { margin:clamp(40px,5vw,70px) 0 0; font-weight:800; font-size:clamp(32px,4.6vw,68px); line-height:1.02; letter-spacing:-.04em; max-width:18em; }
+  .manifeste .mot { display:inline-block; }
+  .partage { margin-top:clamp(60px,7vw,100px); }
+  .partage__legende { display:flex; }
+  .partage__legende span:first-child { flex:0 0 65%; }
+  .partage__barre { display:flex; height:clamp(70px,8vw,110px); margin-top:10px; border:2px solid var(--encre); }
+  .partage__vous { flex:0 0 65%; border-right:2px solid var(--encre); background-image:radial-gradient(circle,var(--vermillon) 2.1px,transparent 2.4px); background-size:7px 7px; transform-origin:0 50%; }
+  .partage__nous { flex:1; background:repeating-linear-gradient(45deg,var(--encre) 0 1px,transparent 1px 7px); opacity:.85; }
+  .partage__chiffres { display:flex; margin-top:10px; }
+  .partage__chiffres b { font-weight:900; font-size:clamp(36px,4vw,56px); letter-spacing:-.05em; }
+  .partage__chiffres b:first-child { flex:0 0 65%; color:var(--vermillon); }
+  .trois { display:grid; grid-template-columns:repeat(3,1fr); margin-top:clamp(50px,6vw,90px); border-top:2px solid var(--encre); }
+  .trois div { padding:22px 28px 0 0; }
+  .trois div + div { border-left:1px solid var(--trait); padding-left:28px; }
+  .trois h3 { margin:0; color:var(--gris); }
+  .trois p { margin:12px 0 0; font-size:19px; line-height:1.4; font-weight:500; letter-spacing:-.01em; }
+
+  /* ---------- PL. 06 FAQ ---------- */
+  .faq { margin-top:clamp(40px,5vw,70px); border-top:2px solid var(--encre); }
+  .faq details { border-bottom:1px solid var(--trait); }
+  .faq summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:90px 1fr 40px; align-items:baseline; padding:26px 0; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary .mono { color:var(--gris); }
+  .faq summary b { font-size:clamp(22px,2.6vw,36px); font-weight:800; letter-spacing:-.03em; line-height:1.1; transition:color .2s; }
+  .faq summary:hover b { color:var(--vermillon); }
+  .faq summary i { font-style:normal; justify-self:end; font-family:var(--mono); font-size:22px; transition:transform .3s; }
+  .faq details[open] summary i { transform:rotate(45deg); color:var(--vermillon); }
+  .faq details p { margin:0 0 30px 90px; max-width:40em; font-size:18px; line-height:1.55; }
+  .faq summary:focus-visible { outline:2px solid var(--vermillon); outline-offset:4px; }
+
+  /* ---------- Fin ---------- */
+  .fin { border-bottom:0; }
+  .fin__titre { margin:clamp(40px,5vw,70px) 0 0; font-weight:900; font-size:clamp(64px,13.5vw,220px); line-height:.84; letter-spacing:-.06em; }
+  .fin__bas { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:clamp(40px,5vw,70px); padding-top:26px; border-top:2px solid var(--encre); align-items:end; }
+  .fin__bas p { margin:0; font-size:clamp(20px,2vw,26px); line-height:1.3; font-weight:500; letter-spacing:-.02em; max-width:20em; }
+  .fiche div { display:flex; padding:10px 0; border-bottom:1px dotted rgba(23,21,15,.4); }
+  .fiche span:last-child { margin-left:auto; color:var(--encre); text-align:right; }
+  .fiche span:first-child { color:var(--gris); }
+  .fin .btn { margin-top:24px; width:100%; justify-content:space-between; height:60px; }
+  .anneau { width:clamp(70px,9vw,130px); display:inline-block; vertical-align:-.04em; margin-left:.06em; overflow:visible; }
+  .anneau .trace { fill:none; stroke:var(--encre); stroke-width:16; }
+  .anneau .point { fill:var(--vermillon); }
+
+  @media (max-width:900px) {
+    .tete nav { display:none; } .tete .btn { margin-left:auto; padding:0 12px; letter-spacing:.1em; } .tete .btn span { display:none; }
+    .indice { display:none; }
+    .hero__bas, .probleme__grille, .facons, .preuve__grille, .fin__bas { grid-template-columns:1fr; }
+    .facon + .facon { border-left:0; border-top:1px solid var(--trait); padding-left:0; }
+    .piste { flex-direction:column; width:auto; }
+    .panneau, .panneau--intro { width:auto; min-height:0; padding:36px 0; border-right:0; border-bottom:1px solid var(--trait); }
+    .panneau h3 { margin-top:24px; padding-top:0; }
+    .panneau--intro .mono { display:none; }
+    .avance { display:none; }
+    .trois { grid-template-columns:1fr; } .trois div + div { border-left:0; padding-left:0; }
+    .objection .mono { display:none; }
+    .objection { flex-direction:column; align-items:flex-start; gap:12px; }
+    .tampon { position:static; display:inline-block; transform:rotate(-9deg) scale(1.8); font-size:18px; margin-left:4px; }
+    .faq summary { grid-template-columns:1fr 30px; } .faq summary .mono { display:none; }
+    .faq details p { margin-left:0; }
+    .folio span:nth-child(2) { display:none; } .folio { grid-template-columns:1fr 1fr; }
+    .repere { display:none; }
+    .coin { display:none; }
+  }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .tampon { opacity:1; transform:translateY(-50%) rotate(-9deg); } }
+  @media (prefers-reduced-motion:reduce) and (max-width:900px) { .tampon { transform:rotate(-9deg); } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="encre"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
+</svg>
+
+<header class="tete"><div class="wrap tete__in">
+  <a href="#"><img src="../../assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="118" height="20"></a>
+  <nav class="mono"><a href="#methode">Comment ça marche</a><a href="#modele">Le modèle</a><a href="#preuve">La preuve</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#contact">Réserver un appel <span>→</span></a>
+</div></header>
+
+<main>
+  <!-- PL. 00 -->
+  <section class="planche hero">
+    <div class="wrap">
+      <div class="folio mono"><span>Agence d'affiliation pour business high-ticket</span><span>Pl. 00</span><span>Partenaire officiel Base44</span></div>
+      <h1 class="sr">Vos «&nbsp;pas le budget&nbsp;» rapportent aussi.</h1>
+      <canvas class="trame" id="trameTitre" aria-hidden="true"></canvas>
+      <div class="hero__bas">
+        <div>
+          <p class="promesse">Nos setters leur vendent une offre low-ticket, sous votre nom. <b>Vous touchez 65&nbsp;% de chaque vente.</b></p>
+          <div class="actions"><a class="btn" href="#contact">Réserver un appel <span>→</span></a><a class="lien" href="#methode">Comment ça marche ↓</a></div>
+        </div>
+        <div>
+          <dl class="colophon mono">
+            <div><dt>Générés</dt><dd>+150&nbsp;000&nbsp;€</dd></div>
+            <div><dt>Ventes conclues</dt><dd>800</dd></div>
+            <div><dt>Business partenaires</dt><dd>3</dd></div>
+            <div><dt>Partenaire officiel</dt><dd>Base44</dd></div>
+          </dl>
+          <p class="indice mono">↖ Passez la souris sur le titre</p>
+        </div>
+      </div>
+    </div>
+    <svg class="repere" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#17150F"/><path d="M20 0v40M0 20h40" stroke="#17150F"/></svg>
+  </section>
+
+  <!-- PL. 01 -->
+  <section class="planche">
+    <div class="wrap">
+      <div class="folio mono"><span>Pl. 01</span><span>Le problème</span><span>01 / 06</span></div>
+      <h2 class="h2 probleme__titre">Un «&nbsp;pas le budget&nbsp;» <span class="creux">n'est pas un&nbsp;non.</span></h2>
+      <div class="probleme__grille">
+        <div class="cadre80"><canvas class="trame" id="trame80" aria-hidden="true"></canvas></div>
+        <div class="probleme__texte">
+          <p class="sr">80&nbsp;%</p>
+          <p><b>des leads en appel de vente repartent sans rien acheter.</b> Et le prix est l'une des premières raisons de refus.</p>
+          <p>Vous avez payé pour les faire venir : publicité, contenu, temps de closing. Quand ils disent «&nbsp;pas le budget&nbsp;», tout cet investissement repart avec eux. Le mois suivant, ils achètent moins cher, chez quelqu'un d'autre.</p>
+          <p class="legende mono">Taux de closing moyen de 20&nbsp;%, tous secteurs confondus. Source&nbsp;: <a href="https://blog.hubspot.com/sales/average-close-rate" target="_blank" rel="noopener">HubSpot, 2024</a>.</p>
+        </div>
+      </div>
+      <div class="objections">
+        <div class="objections__tete mono"><span>Ce que vos leads disent</span><span>Ce que nos setters en font (exemples)</span></div>
+        <div class="objection"><span class="mono">Lead</span><p>«&nbsp;Pas le budget pour 3&nbsp;000&nbsp;€&nbsp;»</p><span class="tampon">Vendu</span></div>
+        <div class="objection"><span class="mono">Lead</span><p>«&nbsp;Je dois en parler à ma femme&nbsp;»</p><span class="tampon">Vendu</span></div>
+        <div class="objection"><span class="mono">Lead</span><p>«&nbsp;Trop cher pour moi&nbsp;»</p><span class="tampon">Vendu</span></div>
+        <div class="objection"><span class="mono">Lead</span><p>«&nbsp;Pas le budget en ce moment&nbsp;»</p><span class="tampon">Vendu</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PL. 02 -->
+  <section class="planche methode" id="methode">
+    <div class="wrap">
+      <div class="folio mono"><span>Pl. 02</span><span>Comment ça marche</span><span>02 / 06</span></div>
+      <div class="piste-zone">
+        <div class="piste" id="piste">
+          <div class="panneau panneau--intro">
+            <h2 class="h2">On installe. <span class="creux">Vous encaissez.</span></h2>
+            <p>Quatre étapes, une seule équipe. On s'occupe de tout, vous validez avant chaque lancement.</p>
+            <p class="mono">Faites défiler →</p>
+          </div>
+          <article class="panneau"><span class="num">01</span><h3>Cadrage</h3><p>On étudie votre audience et votre offre, puis on construit votre offre low-ticket. Vous validez tout.</p><ul class="mono"><li>La page</li><li>La vidéo</li><li>L'outil et le workshop</li></ul></article>
+          <article class="panneau"><span class="num">02</span><h3>Branchement</h3><p>On se branche sur votre formulaire, ou vos pubs envoient directement vers la page.</p><ul class="mono"><li>Votre formulaire</li><li>Vos pubs</li><li>La provenance de chaque lead</li></ul></article>
+          <article class="panneau"><span class="num">03</span><h3>Lancement</h3><p>Nos setters, recrutés, formés et managés par nous, appellent chaque lead et concluent les ventes.</p><ul class="mono"><li>Recrutement</li><li>Formation</li><li>Management</li></ul></article>
+          <article class="panneau"><span class="num">04</span><h3>Suivi</h3><p>On suit les résultats avec vous. Les acheteurs prêts pour votre accompagnement vous sont renvoyés.</p><ul class="mono"><li>Résultats partagés</li><li>Acheteurs qualifiés</li><li>Upsell high-ticket</li></ul></article>
+        </div>
+      </div>
+    </div>
+    <div class="avance"><i id="avance"></i></div>
+  </section>
+
+  <!-- PL. 03 -->
+  <section class="planche">
+    <div class="wrap">
+      <div class="folio mono"><span>Pl. 03</span><span>Deux façons</span><span>03 / 06</span></div>
+      <div class="facons__intro"><h2 class="h2">Derrière votre offre. <span class="creux">Ou devant.</span></h2><p>Vous gardez votre funnel tel quel, ou l'offre low-ticket en devient l'entrée. Les deux mènent à votre high-ticket.</p></div>
+      <div class="facons">
+        <article class="facon">
+          <p class="mono">A — En rattrapage</p>
+          <h3>Rien ne change dans votre funnel.</h3>
+          <p>Votre offre principale reste en place. Les leads qui n'ont pas le budget sont redirigés vers votre offre low-ticket, et nos setters les rappellent.</p>
+          <ol class="chemin mono"><li>Votre formulaire</li><li class="fl">→</li><li>«&nbsp;Pas le budget&nbsp;»</li><li class="fl">→</li><li class="fort">Offre low-ticket</li><li class="fl">→</li><li>Upsell high-ticket</li></ol>
+        </article>
+        <article class="facon">
+          <p class="mono">B — En porte d'entrée</p>
+          <h3>Le premier achat de vos clients.</h3>
+          <p>Votre offre low-ticket devient l'entrée de votre funnel. Vos pubs et votre VSL envoient vers elle, et les meilleurs acheteurs montent vers votre high-ticket.</p>
+          <ol class="chemin mono"><li>Pubs, VSL</li><li class="fl">→</li><li class="fort">Offre low-ticket</li><li class="fl">→</li><li>Workshop 7 jours</li><li class="fl">→</li><li>Upsell high-ticket</li></ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PL. 04 -->
+  <section class="planche" id="preuve">
+    <div class="wrap">
+      <div class="folio mono"><span>Pl. 04</span><span>La preuve</span><span>04 / 06</span></div>
+      <div class="preuve__grille">
+        <div>
+          <h2 class="h2">Déjà en place chez Gaspard Grosjean.</h2>
+          <p>Fondateur d'ECOM BOSS, l'un des plus gros infopreneurs e-commerce français. Plus de 70&nbsp;000 abonnés sur Instagram.</p>
+          <p class="mono gris">Cas client · ECOM BOSS</p>
+        </div>
+        <div class="releve">
+          <div><strong data-compte="400" data-prefixe="+">+400</strong><span class="mono">Ventes low-ticket</span></div>
+          <div><strong data-compte="100000" data-suffixe=" €">100&nbsp;000&nbsp;€</strong><span class="mono">De chiffre d'affaires généré</span></div>
+          <div><strong>0</strong><span class="mono">Setter recruté de son côté</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PL. 05 -->
+  <section class="planche" id="modele">
+    <div class="wrap">
+      <div class="folio mono"><span>Pl. 05</span><span>Le modèle</span><span>05 / 06</span></div>
+      <p class="manifeste" id="manifeste">Zéro coût d'entrée. <span class="verm">On gagne seulement si vous gagnez.</span> L'offre est vendue sous votre nom, vous validez tout avant le lancement.</p>
+      <div class="partage" role="img" aria-label="Sur chaque vente : 65 % pour vous, 35 % pour Loseless et les setters.">
+        <div class="partage__legende mono"><span>Pour vous</span><span>Loseless et les setters</span></div>
+        <div class="partage__barre"><div class="partage__vous" id="partVous"></div><div class="partage__nous"></div></div>
+        <div class="partage__chiffres"><b>65&nbsp;%</b><b>35&nbsp;%</b></div>
+      </div>
+      <div class="trois">
+        <div><h3 class="mono">Ce qu'on prend en charge</h3><p>L'offre, la page, la vidéo, le recrutement et le management des setters, et le suivi.</p></div>
+        <div><h3 class="mono">Votre image</h3><p>L'offre est vendue sous votre nom. Vous validez tout avant le lancement.</p></div>
+        <div><h3 class="mono">Si l'offre ne vend pas</h3><p>On ne gagne rien, et vous ne perdez rien.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PL. 06 -->
+  <section class="planche" id="faq">
+    <div class="wrap">
+      <div class="folio mono"><span>Pl. 06</span><span>FAQ</span><span>06 / 06</span></div>
+      <h2 class="h2" style="margin-top:clamp(40px,5vw,70px)">Vos questions, <span class="creux">sans détour.</span></h2>
+      <div class="faq">
+        <details open><summary><span class="mono">Q.01</span><b>Ça cannibalise mon high-ticket&nbsp;?</b><i>+</i></summary><p>Non. Seuls les leads sous votre seuil de budget sont redirigés. Ceux qui peuvent se payer votre accompagnement continuent vers votre équipe, comme aujourd'hui.</p></details>
+        <details><summary><span class="mono">Q.02</span><b>Qu'est-ce que je dois faire, moi&nbsp;?</b><i>+</i></summary><p>Presque rien. Vous validez l'offre, la page et le discours des setters avant le lancement. Ensuite, une story avec le lien suffit pour accélérer.</p></details>
+        <details><summary><span class="mono">Q.03</span><b>Qui sont les setters&nbsp;?</b><i>+</i></summary><p>Des setters formés par nous, qui appellent vos leads et concluent les ventes. Ils sont payés à la commission&nbsp;: ils ne gagnent que s'ils vendent.</p></details>
+        <details><summary><span class="mono">Q.04</span><b>Qu'est-ce que reçoit l'acheteur&nbsp;?</b><i>+</i></summary><p>Un workshop de 7 jours, un outil qu'il construit lui-même, un coach IA sur WhatsApp et un espace membre avec les vidéos de votre méthode.</p></details>
+        <details><summary><span class="mono">Q.05</span><b>Pour quels business ça marche&nbsp;?</b><i>+</i></summary><p>Les business high-ticket qui font plus de 10&nbsp;000&nbsp;€ de chiffre d'affaires par mois. En dessous, le volume de leads ne suffit pas pour que ce soit rentable pour vous.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fin -->
+  <section class="planche fin" id="contact">
+    <div class="wrap">
+      <div class="folio mono"><span>Dernière planche</span><span>Réserver un appel</span><span>Zéro coût d'entrée</span></div>
+      <h2 class="fin__titre">Fermez la <span class="verm">boucle.</span><svg class="anneau" id="anneau" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="encoche" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle cx="76.87" cy="23.13" r="16" fill="#000"/></mask></defs><g mask="url(#encoche)"><circle class="trace" cx="50" cy="50" r="38" transform="rotate(-45 50 50)"/></g><circle class="point" cx="76.87" cy="23.13" r="13"/></svg></h2>
+      <div class="fin__bas">
+        <p>Un appel suffit pour savoir si Loseless est fait pour votre business.</p>
+        <div>
+          <div class="fiche mono"><div><span>Pour qui</span><span>Business high-ticket +10&nbsp;000&nbsp;€/mois</span></div><div><span>Durée</span><span>Un appel</span></div></div>
+          <a class="btn" href="../../reserver.html">Réserver un appel <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="hwf" id="pied" data-fond="#0D0B0A"></footer>
+
+<script src="../../vendor/gsap.min.js"></script>
+<script src="../../vendor/ScrollTrigger.min.js"></script>
+<script src="../../vendor/lenis.min.js"></script>
+<script>
+(function () {
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.from((r || document).querySelectorAll(s)); };
+
+  // Repères de coupe aux coins de chaque planche
+  $$('.planche').forEach(function (p) { ['hg', 'hd', 'bg', 'bd'].forEach(function (c) { var i = document.createElement('i'); i.className = 'coin ' + c; i.setAttribute('aria-hidden', 'true'); p.appendChild(i); }); });
+
+  // ---------- Trame : du texte imprimé en points ----------
+  // Chaque point est dimensionné selon la part de la lettre qui couvre sa case (rayon √c),
+  // la souris écarte les points sur ressorts (ils chauffent vers le vermillon), un clic envoie une onde.
+  var ENCRE = [23, 21, 15], VERM = [210, 64, 28], CHAUD_E = [210, 64, 28], CHAUD_V = [245, 140, 95];
+  function Trame(canvas, cfg) {
+    var ctx = canvas.getContext('2d'), w = 0, h = 0, dpr = 1, pts = new Float32Array(0), n = 0;
+    var px = -1e5, py = -1e5, raf = 0, visible = true, eveil = true, onde = { x: 0, y: 0, t: -1 }, revele = !cfg.attendre || calme;
+    function mise() {
+      w = Math.max(1, Math.round(canvas.parentElement.clientWidth * (cfg.largeur || 1)));
+      var lignes = cfg.lignes(w), police = cfg.graisse + ' 100px ' + cfg.famille;
+      var m0 = document.createElement('canvas').getContext('2d'); m0.font = police;
+      var plusLarge = 0; lignes.forEach(function (l) { var lw = 0; l.forEach(function (r) { lw += m0.measureText(r[0]).width; }); plusLarge = Math.max(plusLarge, lw); });
+      var taille = w * (cfg.remplit || 1) / plusLarge * 100, pas = taille * (cfg.interligne || .92);
+      h = Math.ceil(pas * (lignes.length - 1) + taille * 1.02);
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      var m = document.createElement('canvas'); m.width = w; m.height = h;
+      var mc = m.getContext('2d', { willReadFrequently: true });
+      mc.font = cfg.graisse + ' ' + taille + 'px ' + cfg.famille; mc.textBaseline = 'alphabetic';
+      lignes.forEach(function (l, i) { var x = 0, y = taille * .8 + i * pas; l.forEach(function (r) { mc.fillStyle = r[1] ? '#f00' : '#000'; mc.fillText(r[0], x, y); x += mc.measureText(r[0]).width; }); });
+      var img = mc.getImageData(0, 0, w, h).data, gap = w < 600 ? 4 : (cfg.gap || 6), cols = Math.ceil(w / gap), rows = Math.ceil(h / gap), tmp = [];
+      for (var gy = 0; gy < rows; gy++) for (var gx = 0; gx < cols; gx++) {
+        var somme = 0, rouge = 0;
+        for (var sy = 0; sy < 3; sy++) for (var sx = 0; sx < 3; sx++) {
+          var X = Math.min(w - 1, Math.floor(gx * gap + (sx + .5) * gap / 3)), Y = Math.min(h - 1, Math.floor(gy * gap + (sy + .5) * gap / 3)), k = (Y * w + X) * 4;
+          somme += img[k + 3]; if (img[k + 3] > 40 && img[k] > 120) rouge++;
+        }
+        var cov = somme / (9 * 255); if (cov < .06) continue;
+        var hx = gx * gap + gap / 2, hy = gy * gap + gap / 2;
+        tmp.push(hx, hy, 0, 0, hx, hy, Math.sqrt(Math.min(1, cov)) * gap * .56, rouge > 2 ? 1 : 0);
+      }
+      pts = new Float32Array(tmp); n = tmp.length / 8;
+      if (revele && !calme && !mise.fait) disperse();
+      mise.fait = true; eveil = true;
+    }
+    function disperse() { for (var i = 0; i < n; i++) { var j = i * 8; pts[j] = pts[j + 4] + (Math.random() - .5) * 60; pts[j + 1] = pts[j + 5] + (Math.random() - .3) * 70; } }
+    function dessine(t) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      if (!revele) { eveil = false; return; }
+      var r = calme ? 0 : (cfg.rayon || 80), age = onde.t < 0 ? 1e9 : t - onde.t, rr = age * .9, bouge = false;
+      for (var i = 0; i < n; i++) {
+        var j = i * 8, x = pts[j], y = pts[j + 1], vx = pts[j + 2], vy = pts[j + 3], hx = pts[j + 4], hy = pts[j + 5];
+        if (!calme) {
+          if (age < 900) { var ddx = hx - onde.x, ddy = hy - onde.y, dd = Math.sqrt(ddx * ddx + ddy * ddy) + .001, bande = 1 - Math.min(1, Math.abs(dd - rr) / 26); if (bande > 0) { var f0 = bande * 3.2 * (1 - age / 900); vx += ddx / dd * f0; vy += ddy / dd * f0; } }
+          var dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
+          if (r > 0 && d2 < r * r) { var d = Math.sqrt(d2) + .001, f = (1 - d / r) * 2.6; vx += dx / d * f; vy += dy / d * f; }
+          vx = (vx + (hx - x) * .05) * .84; vy = (vy + (hy - y) * .05) * .84; x += vx; y += vy;
+          if (Math.abs(vx) + Math.abs(vy) > .02 || Math.abs(x - hx) + Math.abs(y - hy) > .05) bouge = true; else { x = hx; y = hy; vx = 0; vy = 0; }
+          pts[j] = x; pts[j + 1] = y; pts[j + 2] = vx; pts[j + 3] = vy;
+        }
+        var acc = pts[j + 7], b = acc ? VERM : ENCRE, c2 = acc ? CHAUD_V : CHAUD_E, k = Math.min(1, Math.hypot(x - hx, y - hy) / 28);
+        ctx.fillStyle = 'rgb(' + Math.round(b[0] + (c2[0] - b[0]) * k) + ',' + Math.round(b[1] + (c2[1] - b[1]) * k) + ',' + Math.round(b[2] + (c2[2] - b[2]) * k) + ')';
+        ctx.beginPath(); ctx.arc(x, y, pts[j + 6], 0, 6.2832); ctx.fill();
+      }
+      eveil = bouge || age < 900 || px > -1e4;
+    }
+    function boucle(t) { raf = 0; if (!visible) return; dessine(t); if (eveil) raf = requestAnimationFrame(boucle); }
+    function reveil() { eveil = true; if (!raf && visible) raf = requestAnimationFrame(boucle); }
+    function local(e) { var b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+    canvas.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var p = local(e); px = p[0]; py = p[1]; reveil(); });
+    canvas.addEventListener('pointerleave', function () { px = py = -1e5; reveil(); });
+    canvas.addEventListener('pointerdown', function (e) { if (calme) return; var p = local(e); onde = { x: p[0], y: p[1], t: performance.now() }; reveil(); });
+    var dernierW = 0;
+    new ResizeObserver(function () { requestAnimationFrame(function () { var nw = canvas.parentElement.clientWidth; if (nw === dernierW) return; dernierW = nw; mise(); reveil(); }); }).observe(canvas.parentElement);
+    new IntersectionObserver(function (en) {
+      visible = en[0] ? en[0].isIntersecting : true;
+      if (visible && !revele) { revele = true; if (!calme) disperse(); }
+      if (visible) reveil();
+    }, { threshold: cfg.attendre ? .35 : 0 }).observe(canvas);
+    return { mise: mise, reveil: reveil };
+  }
+
+  var famille = '"Archivo", "Helvetica Neue", Arial, sans-serif', NB = ' ';
+  function lance() {
+    Trame($('#trameTitre'), { famille: famille, graisse: 900, interligne: .9, gap: 6, rayon: 90,
+      lignes: function (w) {
+        return w < 640
+          ? [[['Vos «' + NB + 'pas le', 0]], [['budget' + NB + '»', 0]], [['rapportent', 0]], [['aussi.', 1]]]
+          : [[['Vos «' + NB + 'pas le budget' + NB + '»', 0]], [['rapportent ', 0], ['aussi.', 1]]];
+      } });
+    Trame($('#trame80'), { famille: famille, graisse: 900, interligne: .9, gap: 7, rayon: 110, attendre: true, remplit: .98,
+      lignes: function () { return [[['80', 0], [NB + '%', 1]]]; } });
+  }
+  var pol = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 100px "Archivo"'), document.fonts.ready]) : Promise.resolve();
+  pol.then(lance, lance);
+
+  if (calme || !window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (window.Lenis) {
+    var lenis = new Lenis({ lerp: .1 }); window.__lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function (e) { var c = a.getAttribute('href'); if (c.length > 1 && $(c)) { e.preventDefault(); lenis.scrollTo(c, { offset: -64 }); } }); });
+  }
+
+  // Entrée de la couverture
+  gsap.from('.hero .folio, .hero__bas > div', { opacity: 0, y: 14, duration: 1, ease: 'power3.out', stagger: .1, delay: .5 });
+
+  // Titres : montée sèche, ligne par ligne
+  $$('.h2, .fin__titre').forEach(function (el) {
+    gsap.from(el, { opacity: 0, y: 40, duration: 1.1, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+  });
+  $$('.folio').forEach(function (el) { gsap.from(el, { opacity: 0, duration: .8, scrollTrigger: { trigger: el, start: 'top 92%' } }); });
+
+  // Tampons « VENDU »
+  $$('.objection').forEach(function (o, i) {
+    var t = $('.tampon', o);
+    ScrollTrigger.create({ trigger: o, start: 'top 72%', once: true, onEnter: function () {
+      gsap.to(t, { opacity: .92, scale: 1, rotation: -9, yPercent: innerWidth > 900 ? -50 : 0, y: 0, duration: .35, ease: 'power4.in', delay: .15 });
+      gsap.fromTo(o, { x: 0 }, { x: 3, duration: .05, repeat: 3, yoyo: true, delay: .48, clearProps: 'x' });
+    } });
+  });
+
+  // Méthode : défilement horizontal épinglé (grand écran)
+  var mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', function () {
+    var piste = $('#piste'), zone = $('.piste-zone');
+    var distance = function () { return Math.max(0, piste.scrollWidth - zone.clientWidth); };
+    gsap.to(piste, { x: function () { return -distance(); }, ease: 'none',
+      scrollTrigger: { trigger: '#methode', start: 'top top+=64', end: function () { return '+=' + distance(); }, pin: true, scrub: .6, invalidateOnRefresh: true,
+        onUpdate: function (s) { gsap.set('#avance', { scaleX: s.progress }); } } });
+  });
+
+  // Compteurs
+  $$('[data-compte]').forEach(function (el) {
+    var fin = +el.dataset.compte, o = { v: 0 }, pre = el.dataset.prefixe || '', suf = (el.dataset.suffixe || '').replace(' ', ' ');
+    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: function () {
+      gsap.to(o, { v: fin, duration: 1.8, ease: 'power3.out', onUpdate: function () { el.textContent = pre + Math.round(o.v).toLocaleString('fr-FR').replace(/\s/g, ' ') + suf; } });
+    } });
+  });
+
+  // Manifeste : l'encre se pose mot par mot
+  (function () {
+    var el = $('#manifeste');
+    (function parcours(n) {
+      Array.from(n.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) { var f = document.createDocumentFragment(); c.textContent.split(/([ \n\t]+)/).forEach(function (m) { if (!m) return; if (/^[ \n\t]+$/.test(m)) { f.appendChild(document.createTextNode(m)); return; } var s = document.createElement('span'); s.className = 'mot'; s.textContent = m; f.appendChild(s); }); c.replaceWith(f); }
+        else if (c.nodeType === 1) parcours(c);
+      });
+    })(el);
+    gsap.fromTo($$('.mot', el), { opacity: .12 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 50%', scrub: true } });
+  })();
+
+  // Barre 65 / 35 : la trame s'imprime
+  gsap.from('#partVous', { scaleX: 0, duration: 1.4, ease: 'power3.inOut', scrollTrigger: { trigger: '.partage', start: 'top 82%' } });
+
+  // Anneau final
+  var tr = $('#anneau .trace'), C = 2 * Math.PI * 38;
+  gsap.fromTo(tr, { strokeDasharray: C, strokeDashoffset: C }, { strokeDashoffset: 0, duration: 1.6, ease: 'power3.inOut', scrollTrigger: { trigger: '.fin__titre', start: 'top 80%' } });
+  gsap.from('#anneau .point', { scale: 0, transformOrigin: '76.87px 23.13px', duration: .7, ease: 'back.out(2.4)', delay: 1.3, scrollTrigger: { trigger: '.fin__titre', start: 'top 80%' } });
+})();
+</script>
+<script src="pied.js"></script>
+</body>
+</html>
