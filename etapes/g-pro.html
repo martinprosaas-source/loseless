@@ -268,14 +268,26 @@
   .final .boutons { margin-top:38px; }
   .final small { display:block; margin-top:22px; font-size:13px; color:var(--faible); }
 
-  /* Footer */
-  footer { position:relative; padding:56px 0 30px; border-top:1px solid var(--trait); overflow:hidden; }
-  .cols { display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:30px; }
-  .cols p { margin:0; font-size:13px; color:var(--faible); }
-  .cols .marque p { margin-top:16px; max-width:22em; font-size:15px; line-height:1.5; color:var(--doux); }
-  .cols a { display:block; margin-top:12px; font-size:14.5px; color:var(--doux); transition:color .2s; } .cols a:hover { color:var(--texte); }
-  .geant { display:block; width:100%; height:auto; margin:90px 0 0; opacity:.95; mask-image:linear-gradient(180deg,#000 35%,transparent 100%); -webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 100%); }
-  .pied { display:flex; justify-content:space-between; gap:20px; margin-top:-2vw; padding-top:20px; border-top:1px solid var(--trait); font-size:13px; color:var(--faible); position:relative; }
+  /* Footer : logo tramé en points (d'après Halftone Wordmark Footer) */
+  .hwf { position:relative; width:100%; height:calc(250px + 15vw); overflow:hidden; isolation:isolate; background:var(--nuit); color:var(--texte); border-top:1px solid var(--trait); --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace; }
+  .hwf canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .hwf-top { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr)); gap:24px; max-width:calc(var(--maxw) + 2*var(--g)); margin:0 auto; padding:clamp(28px,3.6vw,48px) var(--g) 0;
+    font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; line-height:1.9; pointer-events:none; }
+  .hwf-top a, .hwf-up { pointer-events:auto; }
+  .hwf-brand strong { display:block; font-weight:500; }
+  .hwf-brand span { opacity:.45; }
+  .hwf-col h3 { margin:0 0 4px; font:inherit; opacity:.4; font-weight:500; }
+  .hwf-col ul { list-style:none; margin:0; padding:0; }
+  .hwf-col a, .hwf-up { color:inherit; text-decoration:none; opacity:.78; background:none; border:0; padding:0; font:inherit; letter-spacing:inherit; text-transform:inherit; cursor:pointer;
+    background-image:linear-gradient(currentColor,currentColor); background-size:0% 1px; background-repeat:no-repeat; background-position:0 100%; transition:opacity .25s, background-size .35s cubic-bezier(.2,.7,.1,1); }
+  .hwf-col a:hover, .hwf-up:hover { opacity:1; background-size:100% 1px; }
+  .hwf-col a:focus-visible, .hwf-up:focus-visible { outline:1px solid currentColor; outline-offset:3px; opacity:1; }
+  .hwf-rule { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:16px; max-width:calc(var(--maxw)); margin:clamp(20px,2.6vw,32px) auto 0; padding-top:14px;
+    border-top:1px solid rgba(246,241,235,.12); font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; pointer-events:none; }
+  .hwf-rule span { opacity:.45; }
+  @media (max-width:1264px) { .hwf-rule { margin-left:var(--g); margin-right:var(--g); } }
+  .hwf-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  @media (max-width:720px) { .hwf { height:calc(440px + 15vw); } .hwf-top { grid-template-columns:1fr 1fr; row-gap:18px; } .hwf-brand { grid-column:1/-1; } .hwf-rule span { display:none; } }
 
   @media (max-width:980px) {
     .head nav, .head__cta .btn--verre { display:none; }
@@ -284,7 +296,6 @@
     .preuve__gauche { border-right:0; border-bottom:1px solid var(--trait); }
     .trois { grid-template-columns:1fr; }
     .faq-grille .gauche { position:static; }
-    .cols { grid-template-columns:1fr 1fr; }
     .logos__in { grid-template-columns:1fr; height:auto; gap:16px; padding:24px 0; }
   }
   @media (max-width:640px) {
@@ -527,17 +538,16 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="cols">
-      <div class="marque"><img src="../assets/logo/loseless-logo-horizontal-papier.svg" alt="Loseless" width="120" height="20" style="height:20px;width:auto"><p>Agence d'affiliation pour business high-ticket. On gagne seulement si vous gagnez.</p></div>
-      <div><p>Le service</p><a href="#methode">Comment ça marche</a><a href="#modele">Le modèle</a><a href="#preuve">La preuve</a></div>
-      <div><p>Questions</p><a href="#faq">FAQ</a><a href="../reserver.html">Réserver un appel</a></div>
-      <div><p>Partenaire</p><a href="#">Base44</a></div>
-    </div>
-    <img class="geant" src="../assets/logo/loseless-logo-horizontal-papier.svg" alt="">
-    <div class="pied"><span>© Loseless 2026. Tous droits réservés.</span><span>Partenaire officiel Base44</span></div>
+<footer class="hwf" id="pied">
+  <canvas aria-hidden="true"></canvas>
+  <span class="hwf-sr">Loseless</span>
+  <div class="hwf-top">
+    <div class="hwf-brand"><strong>Loseless, agence d'affiliation</strong><span>© 2026 · Pour business high-ticket</span></div>
+    <nav class="hwf-col" aria-label="Le service"><h3>Le service</h3><ul><li><a href="#methode">Comment ça marche</a></li><li><a href="#modele">Le modèle</a></li><li><a href="#preuve">La preuve</a></li></ul></nav>
+    <nav class="hwf-col" aria-label="Questions"><h3>Questions</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="../reserver.html">Réserver un appel</a></li></ul></nav>
+    <nav class="hwf-col" aria-label="Partenaire"><h3>Partenaire</h3><ul><li><a href="#">Base44</a></li></ul></nav>
   </div>
+  <div class="hwf-rule"><span>On gagne seulement si vous gagnez.</span><button type="button" class="hwf-up" id="hautDePage">Retour en haut ↑</button></div>
 </footer>
 
 <script src="../vendor/gsap.min.js"></script>
@@ -583,7 +593,7 @@
   gsap.registerPlugin(ScrollTrigger);
 
   if (window.Lenis) {
-    var lenis = new Lenis({ lerp: .1 });
+    var lenis = new Lenis({ lerp: .1 }); window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -659,7 +669,6 @@
   var tr = $('#anneau .trace'), C = 2 * Math.PI * 38;
   gsap.fromTo(tr, { strokeDasharray: C, strokeDashoffset: C }, { strokeDashoffset: 0, duration: 1.8, ease: 'power3.inOut', scrollTrigger: { trigger: '#anneau', start: 'top 85%' } });
   gsap.from('#anneau .point', { scale: 0, transformOrigin: '76.87px 23.13px', duration: .8, ease: 'back.out(2.4)', delay: 1.5, scrollTrigger: { trigger: '#anneau', start: 'top 85%' } });
-  gsap.from('.geant', { yPercent: 30, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.geant', start: 'top 98%' } });
 
 
   // ---- Concept : un « pas le budget » devient une vente ----
@@ -709,6 +718,98 @@
     }
     setTimeout(cycle, 2000);
   })();
+})();
+</script>
+
+<script>
+// Pied de page : le logo Loseless imprimé en trame de points.
+// Chaque point est dimensionné selon la part de la lettre qui couvre sa case ;
+// la souris écarte les points (ressorts) qui chauffent vers l'orange, un clic envoie une onde.
+(function () {
+  var root = document.getElementById('pied'), canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d');
+  var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FOND = '#0D0B0A', ENCRE = [246, 241, 235], ACCENT = [210, 64, 28], CHAUD = [255, 106, 61];
+  var GAP = 6, RAYON = 90, CROP = .2, GRAIN = .5;
+  var w = 0, h = 0, dpr = 1, px = -1e5, py = -1e5, raf = 0, visible = true, eveil = true, onde = { x: 0, y: 0, t: -1 };
+  var points = new Float32Array(0), n = 0, grain = null, logo = new Image(), pret = false;
+  logo.src = '../assets/logo/loseless-logo-horizontal-papier.svg';
+
+  function rayonPoint(c, gap) { c = c < 0 ? 0 : c > 1 ? 1 : c; return Math.sqrt(c) * gap * .56; }
+  function pas(x, y, vx, vy, hx, hy, px, py, r) {
+    var dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
+    if (r > 0 && d2 < r * r) { var d = Math.sqrt(d2) + .001, f = (1 - d / r) * 2.6; vx += dx / d * f; vy += dy / d * f; }
+    vx = (vx + (hx - x) * .05) * .84; vy = (vy + (hy - y) * .05) * .84;
+    return [x + vx, y + vy, vx, vy];
+  }
+
+  function mise() {
+    if (!pret) return;
+    var rect = root.getBoundingClientRect();
+    w = Math.max(1, Math.round(rect.width)); h = Math.max(1, Math.round(rect.height));
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    var m = document.createElement('canvas'); m.width = w; m.height = h;
+    var mc = m.getContext('2d', { willReadFrequently: true });
+    var lw = w * .96, lh = lw * 724 / 4293;
+    mc.drawImage(logo, (w - lw) / 2, h + lh * CROP - lh, lw, lh);
+    var img = mc.getImageData(0, 0, w, h).data;
+    var gap = GAP, cols = Math.ceil(w / gap), rows = Math.ceil(h / gap), tmp = [];
+    for (var gy = 0; gy < rows; gy++) for (var gx = 0; gx < cols; gx++) {
+      var somme = 0, rouge = 0;
+      for (var sy = 0; sy < 3; sy++) for (var sx = 0; sx < 3; sx++) {
+        var x = Math.min(w - 1, Math.floor(gx * gap + (sx + .5) * gap / 3)), y = Math.min(h - 1, Math.floor(gy * gap + (sy + .5) * gap / 3));
+        var k = (y * w + x) * 4, a = img[k + 3]; somme += a;
+        if (a > 40 && img[k] - img[k + 2] > 80) rouge++;
+      }
+      var cov = somme / (9 * 255); if (cov < .06) continue;
+      var hx = gx * gap + gap / 2, hy = gy * gap + gap / 2;
+      tmp.push(hx, hy, 0, 0, hx, hy, rayonPoint(cov, gap), rouge > 2 ? 1 : 0);
+    }
+    points = new Float32Array(tmp); n = tmp.length / 8;
+    grain = document.createElement('canvas'); grain.width = grain.height = 256;
+    var g = grain.getContext('2d'), id = g.createImageData(256, 256);
+    for (var i = 0; i < id.data.length; i += 4) { var v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = Math.random() < .5 ? 0 : 255; }
+    g.putImageData(id, 0, 0);
+    eveil = true;
+  }
+
+  function dessine(t) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = FOND; ctx.fillRect(0, 0, w, h);
+    var r = reduit ? 0 : RAYON, age = onde.t < 0 ? 1e9 : t - onde.t, rr = age * .9, bouge = false;
+    for (var i = 0; i < n; i++) {
+      var j = i * 8, x = points[j], y = points[j + 1], vx = points[j + 2], vy = points[j + 3], hx = points[j + 4], hy = points[j + 5];
+      if (!reduit) {
+        if (age < 900) {
+          var dx = hx - onde.x, dy = hy - onde.y, d = Math.sqrt(dx * dx + dy * dy) + .001, bande = 1 - Math.min(1, Math.abs(d - rr) / 26);
+          if (bande > 0) { var f = bande * 3.2 * (1 - age / 900); vx += dx / d * f; vy += dy / d * f; }
+        }
+        var s = pas(x, y, vx, vy, hx, hy, px, py, r); x = s[0]; y = s[1]; vx = s[2]; vy = s[3];
+        if (Math.abs(vx) + Math.abs(vy) > .02 || Math.abs(x - hx) + Math.abs(y - hy) > .05) bouge = true; else { x = hx; y = hy; vx = 0; vy = 0; }
+        points[j] = x; points[j + 1] = y; points[j + 2] = vx; points[j + 3] = vy;
+      }
+      var base = points[j + 7] ? ACCENT : ENCRE, c = Math.min(1, Math.hypot(x - hx, y - hy) / 28);
+      ctx.fillStyle = 'rgb(' + Math.round(base[0] + (CHAUD[0] - base[0]) * c) + ',' + Math.round(base[1] + (CHAUD[1] - base[1]) * c) + ',' + Math.round(base[2] + (CHAUD[2] - base[2]) * c) + ')';
+      ctx.beginPath(); ctx.arc(x, y, points[j + 6], 0, 6.2832); ctx.fill();
+    }
+    if (grain) {
+      ctx.globalAlpha = GRAIN * .09; ctx.globalCompositeOperation = 'overlay';
+      ctx.fillStyle = ctx.createPattern(grain, 'repeat'); ctx.fillRect(0, 0, w, h);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    }
+    eveil = bouge || age < 900 || px > -1e4;
+  }
+  function boucle(t) { raf = 0; if (!visible) return; dessine(t); if (eveil) raf = requestAnimationFrame(boucle); }
+  function reveil() { eveil = true; if (!raf && visible) raf = requestAnimationFrame(boucle); }
+  function local(e) { var b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+
+  root.addEventListener('pointermove', function (e) { var p = local(e); px = p[0]; py = p[1]; reveil(); });
+  root.addEventListener('pointerleave', function () { px = py = -1e5; reveil(); });
+  root.addEventListener('pointerdown', function (e) { if (reduit || e.target.closest('a,button')) return; var p = local(e); onde = { x: p[0], y: p[1], t: performance.now() }; reveil(); });
+  new ResizeObserver(function () { mise(); reveil(); }).observe(root);
+  new IntersectionObserver(function (en) { visible = en[0] ? en[0].isIntersecting : true; if (visible) reveil(); }).observe(root);
+  logo.onload = function () { pret = true; mise(); reveil(); };
+  document.getElementById('hautDePage').addEventListener('click', function () { if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.6 }); else scrollTo({ top: 0, behavior: 'smooth' }); });
 })();
 </script>
 </body>
