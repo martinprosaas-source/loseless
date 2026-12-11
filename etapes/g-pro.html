@@ -37,11 +37,7 @@
   .btn--verre:hover { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.26); }
   .btn--petit { height:38px; padding:0 16px; font-size:14px; }
 
-  /* Barre d'annonce + header */
-  .annonce { position:relative; z-index:31; text-align:center; font-size:13.5px; font-weight:500; padding:10px 16px; background:#000; border-bottom:1px solid var(--trait); }
-  .annonce a { display:inline-flex; gap:10px; align-items:center; }
-  .annonce i { font-style:normal; font-size:11px; font-weight:600; letter-spacing:.04em; color:var(--peche); background:rgba(210,64,28,.18); border:1px solid rgba(255,106,61,.3); padding:2px 8px; border-radius:999px; }
-  .annonce span { color:var(--faible); transition:transform .25s; } .annonce a:hover span { transform:translateX(3px); color:var(--texte); }
+  /* Header */
   .head { position:sticky; top:0; z-index:30; transition:background .35s, border-color .35s, backdrop-filter .35s; border-bottom:1px solid transparent; }
   .head.colle { background:rgba(13,11,10,.72); backdrop-filter:blur(14px) saturate(1.4); border-bottom-color:var(--trait); }
   .head__in { display:flex; align-items:center; gap:44px; height:68px; }
@@ -51,7 +47,7 @@
   .head__cta { margin-left:auto; display:flex; gap:10px; }
 
   /* ---------- HERO ---------- */
-  .hero { position:relative; text-align:center; min-height:calc(100svh - 40px); display:flex; flex-direction:column; justify-content:center; padding-bottom:clamp(140px,16vh,200px) !important; padding:clamp(64px,9vw,108px) 0 0; margin-top:-68px; padding-top:calc(68px + clamp(44px,6vw,76px)); overflow:hidden; isolation:isolate; }
+  .hero { position:relative; text-align:center; min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding-bottom:clamp(140px,16vh,200px) !important; padding:clamp(64px,9vw,108px) 0 0; margin-top:-68px; padding-top:calc(68px + clamp(44px,6vw,76px)); overflow:hidden; isolation:isolate; }
   .fond { position:absolute; inset:0; z-index:-1; pointer-events:none; }
   .fond .lueur { position:absolute; border-radius:50%; filter:blur(90px); opacity:.75; will-change:transform; }
   .lueur--1 { width:70vw; height:42vw; left:15vw; top:46%; background:radial-gradient(closest-side,rgba(255,106,61,.75),rgba(210,64,28,.35) 55%,transparent); animation:derive1 16s ease-in-out infinite alternate; }
@@ -304,8 +300,6 @@
 </style>
 </head>
 <body>
-
-<div class="annonce"><a href="#"><i>Officiel</i>Loseless est partenaire officiel de Base44 <span>→</span></a></div>
 
 <header class="head" id="head"><div class="wrap head__in">
   <a class="head__logo" href="#"><img src="../assets/logo/loseless-logo-horizontal-papier.svg" alt="Loseless" width="132" height="22"></a>
@@ -678,10 +672,10 @@
     var concept = $('#concept'); if (getComputedStyle(concept).display === 'none') return;
     var hero = $('.hero'), A = $('#ccAvant'), B = $('#ccApres'), base = $('#filBase'), lum = $('#filLumiere'), tete = $('#filTete'), deg = $('#degComete');
     var leads = [
-      ['CM', 'Camille M.', '« Pas le budget pour 3 000 € »', 390, '#D2401C'],
-      ['TG', 'Thomas G.', '« Je dois en parler à ma femme »', 49, '#6B6660'],
-      ['IN', 'Inès N.', '« Trop cher pour moi en ce moment »', 390, '#A08A6C'],
-      ['MB', 'Mehdi B.', '« Pas le budget ce mois-ci »', 197, '#4a4640']
+      ['CM', 'Camille M.', '«\u00a0Pas le budget pour 3 000 €\u00a0»', 390, '#D2401C'],
+      ['TG', 'Thomas G.', '«\u00a0Je dois en parler à ma femme\u00a0»', 49, '#6B6660'],
+      ['IN', 'Inès N.', '«\u00a0Trop cher pour moi en ce moment\u00a0»', 390, '#A08A6C'],
+      ['MB', 'Mehdi B.', '«\u00a0Pas le budget ce mois-ci\u00a0»', 197, '#4a4640']
     ];
     gsap.set(A, { yPercent: -36 }); gsap.set(B, { yPercent: -6 });
     var L = 0, seg = 160;
