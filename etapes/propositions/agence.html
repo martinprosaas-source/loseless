@@ -116,25 +116,11 @@
   .compteur-texte { grid-column:9 / span 4; align-self:end; }
   .compteur-texte p { margin:0; font-size:20px; color:var(--fg2); }
   .compteur-texte p b { display:block; font:500 22px/1.25 var(--sans); letter-spacing:-.02em; color:var(--fg); margin-bottom:10px; }
-  .courbe-zone { position:relative; margin-top:clamp(64px,7vw,110px); }
-  .courbe { display:block; width:100%; overflow:visible; }
-  .courbe .axe { stroke:var(--ligne); stroke-width:1; shape-rendering:crispEdges; }
-  .courbe .axe.base { stroke:var(--fg3); }
-  .courbe .lib { fill:var(--fg3); font:500 12px var(--sans); font-variant-numeric:tabular-nums; }
-  .courbe .aire { fill:var(--vermillon); opacity:.07; }
-  .courbe .trait { fill:none; stroke:var(--vermillon); stroke-width:2.25; stroke-linejoin:round; stroke-linecap:round; }
-  .courbe .pt { fill:var(--bg); stroke:var(--vermillon); stroke-width:1.75; opacity:0; transition:opacity .35s; }
-  .courbe .pt.on { opacity:1; }
-  .courbe .guide { stroke:var(--fg3); stroke-dasharray:2 4; opacity:0; transition:opacity .2s; }
-  .courbe-zone.survol .guide { opacity:1; }
-  .courbe .bout { fill:var(--vermillon); stroke:var(--bg); stroke-width:3; opacity:0; transition:opacity .3s; }
-  .courbe .bout.on { opacity:1; }
-  .courbe-bulle { position:absolute; left:0; top:0; z-index:2; pointer-events:none; transform:translate(-50%,calc(-100% - 18px)); padding:9px 12px 8px; border-radius:4px; background:var(--plein); color:var(--sur-plein); font:600 16px/1 var(--sans); letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; opacity:0; transition:opacity .3s; }
-  .courbe-bulle small { display:block; margin-top:5px; font:400 12px/1 var(--sans); letter-spacing:0; opacity:.62; }
-  .courbe-bulle.vis { opacity:1; }
-  .courbe-bulle.a-droite { transform:translate(calc(-100% + 12px),calc(-100% - 18px)); }
-  .courbe-bulle.a-gauche { transform:translate(-12px,calc(-100% - 18px)); }
-  .courbe-note { display:flex; flex-wrap:wrap; gap:6px 24px; justify-content:space-between; margin-top:14px; font:500 13px/1.3 var(--sans); color:var(--fg3); }
+  .faits { display:grid; grid-template-columns:repeat(3,1fr); gap:0 var(--col); margin:clamp(72px,8vw,120px) 0 0; padding:0; list-style:none; }
+  .faits li { position:relative; padding-top:28px; }
+  .faits li .hl { position:absolute; left:0; right:0; top:0; }
+  .faits b { display:block; font:600 clamp(48px,6vw,92px)/.9 var(--sans); letter-spacing:-.055em; font-variant-numeric:tabular-nums; }
+  .faits li > span { display:block; max-width:30ch; margin-top:16px; color:var(--fg2); }
   .temoins { margin-top:clamp(90px,10vw,160px); row-gap:56px; align-items:end; }
   .t-entete { grid-column:1 / -1; display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:-8px; }
   .t-entete h3 { font-size:clamp(28px,2.6vw,40px); line-height:1.02; max-width:14em; }
@@ -227,6 +213,7 @@
     .pas-haut::before { left:-5px; top:0; }
     .avance { display:none; }
     .compteur, .compteur-texte { grid-column:1 / -1; } .compteur-texte { margin-top:28px; }
+    .faits { grid-template-columns:1fr; gap:36px; }
     .t-entete { flex-direction:column; align-items:start; }
     .m1, .m2, .m3, .paies { grid-column:1 / -1; }
     .m2 { grid-column:4 / -1; } .m3 { grid-column:1 / span 9; }
@@ -322,11 +309,11 @@
       <div class="compteur" aria-label="Plus de 600 000 dollars"><span>+</span><span id="compteur">600</span><span>K$</span></div>
       <div class="compteur-texte apparait"><p><b>Générés pour nos clients en 3 mois.</b>Des ventes réelles, encaissées par des créateurs qui n'ont rien avancé.</p></div>
     </div>
-    <div class="courbe-zone">
-      <svg class="courbe" id="courbe" role="img" aria-label="Chiffre cumulé généré pour nos clients, semaine par semaine, jusqu'à 600K$"></svg>
-      <div class="courbe-bulle" id="courbeBulle" aria-hidden="true"></div>
-      <div class="courbe-note"><span>Chiffre cumulé, semaine par semaine</span><span data-config="courbeNote">Données d'exemple</span></div>
-    </div>
+    <ul class="faits">
+      <li><div class="hl"></div><b><span class="nb" data-nb="7">7</span></b><span>créateurs et infopreneurs nous ont confié leur audience</span></li>
+      <li><div class="hl"></div><b><span class="nb" data-nb="0">0</span>$</b><span>avancé par nos clients pour lancer leur offre</span></li>
+      <li><div class="hl"></div><b><span class="nb" data-nb="100">100</span>%</b><span>de notre rémunération dépend de vos ventes</span></li>
+    </ul>
     <div class="grille temoins">
       <div class="t-entete"><h3 class="dec">Ils en parlent mieux que nous.</h3><span class="lib">Témoignages et paiements</span></div>
       <figure class="media m1"><div class="cadre"><div></div><span class="lire">Témoignage</span></div><figcaption>Prénom<span>Créateur, niche</span></figcaption></figure>
@@ -433,9 +420,7 @@
 var CONFIG = {
   clients: [ // noms affichés dans le ruban, avec leur accord
     'Gaspard Grosjean', 'Anthony Sirius', 'Mexed', 'Marcus Lawrence', 'Oran', 'Anthony Omenya', 'ScaleX'
-  ],
-  // chiffre cumulé en K$ par semaine (DONNÉES D'EXEMPLE)
-  courbe: [8, 22, 41, 70, 104, 148, 196, 258, 330, 410, 502, 600]
+  ]
 };
 // =====================================================
 
@@ -448,78 +433,6 @@ var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('ruban').innerHTML = html + html + html;
 })();
 
-// Courbe : dessinée à la taille réelle (pas de déformation), interpolation monotone
-var courbe = (function () {
-  var v = CONFIG.courbe, n = v.length, svg = document.getElementById('courbe'), zone = svg.parentNode, bulle = document.getElementById('courbeBulle');
-  var NS = 'http://www.w3.org/2000/svg', g = {}, etat = { p: calme ? 1 : 0 }, survol = -1;
-  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
-  function chemin(P) { // Fritsch-Carlson : pas de vagues, pas de dépassement
-    var d = [], m = [], t = [], i;
-    for (i = 0; i < n - 1; i++) { d[i] = P[i + 1][0] - P[i][0]; m[i] = (P[i + 1][1] - P[i][1]) / d[i]; }
-    t[0] = m[0]; t[n - 1] = m[n - 2];
-    for (i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
-    for (i = 0; i < n - 1; i++) { if (!m[i]) { t[i] = t[i + 1] = 0; continue; } var a = t[i] / m[i], b = t[i + 1] / m[i], q = a * a + b * b; if (q > 9) { q = 3 / Math.sqrt(q); t[i] = q * a * m[i]; t[i + 1] = q * b * m[i]; } }
-    var s = 'M' + P[0][0] + ',' + P[0][1];
-    for (i = 0; i < n - 1; i++) { var h = d[i] / 3; s += 'C' + (P[i][0] + h) + ',' + (P[i][1] + t[i] * h) + ' ' + (P[i + 1][0] - h) + ',' + (P[i + 1][1] - t[i + 1] * h) + ' ' + P[i + 1][0] + ',' + P[i + 1][1]; }
-    return s;
-  }
-  function fmt(k) { return '+' + Math.round(k) + 'K$'; }
-  function construire() {
-    var W = zone.clientWidth, mob = W < 700, H = mob ? 250 : 380, haut = 30, bas = 34, r = 7;
-    var pas = Math.ceil(Math.max.apply(null, v) / 3 / 50) * 50, top = pas * 3;
-    var Y = function (k) { return haut + (1 - k / top) * (H - haut - bas); };
-    var X = function (i) { return r + i * (W - 2 * r) / (n - 1); };
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H); svg.innerHTML = '';
-    var defs = el('defs', {}), clip = el('clipPath', { id: 'courbeClip' }); g.clip = el('rect', { x: 0, y: 0, width: 0, height: H }); clip.appendChild(g.clip); defs.appendChild(clip); svg.appendChild(defs);
-    for (var k = 0; k <= 3; k++) {
-      var y = Math.round(Y(k * pas)) + .5;
-      svg.appendChild(el('line', { 'class': 'axe' + (k ? '' : ' base'), x1: 0, x2: W, y1: y, y2: y }));
-      if (k) { var tx = el('text', { 'class': 'lib', x: 0, y: y - 9 }); tx.textContent = (k * pas) + 'K$'; svg.appendChild(tx); }
-    }
-    g.P = v.map(function (k, i) { return [X(i), Y(k)]; });
-    var d = chemin(g.P), base = Math.round(Y(0)) + .5;
-    svg.appendChild(el('path', { 'class': 'aire', d: d + 'L' + X(n - 1) + ',' + base + 'L' + X(0) + ',' + base + 'Z', 'clip-path': 'url(#courbeClip)' }));
-    g.guide = el('line', { 'class': 'guide', x1: 0, x2: 0, y1: haut - 10, y2: base }); svg.appendChild(g.guide);
-    g.trait = el('path', { 'class': 'trait', d: d }); svg.appendChild(g.trait);
-    g.L = g.trait.getTotalLength(); g.trait.style.strokeDasharray = g.L;
-    g.pts = g.P.map(function (p, i) {
-      if (!mob || i % 4 === 0 || i === n - 1) { var tx = el('text', { 'class': 'lib', x: p[0], y: H - 8, 'text-anchor': i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle' }); tx.textContent = 'S' + (i + 1); svg.appendChild(tx); }
-      var c = el('circle', { 'class': 'pt', cx: p[0], cy: p[1], r: mob ? 3 : 3.5 }); svg.appendChild(c); return c;
-    });
-    g.bout = el('circle', { 'class': 'bout', r: 6.5 }); svg.appendChild(g.bout);
-    g.W = W; g.X = X;
-    rendre();
-  }
-  function bulleA(x, y, val, sem) {
-    bulle.innerHTML = fmt(val) + '<small>Semaine ' + sem + '</small>';
-    bulle.style.left = x + 'px'; bulle.style.top = (y + svg.getBoundingClientRect().top - zone.getBoundingClientRect().top) + 'px';
-    bulle.classList.toggle('a-droite', x > g.W - 70); bulle.classList.toggle('a-gauche', x < 70);
-  }
-  function rendre() {
-    if (!g.trait) return;
-    var p = etat.p, pt = g.trait.getPointAtLength(g.L * p), pasX = (g.W - 14) / (n - 1);
-    g.trait.style.strokeDashoffset = g.L * (1 - p);
-    g.clip.setAttribute('width', pt.x);
-    g.pts.forEach(function (c, i) { c.classList.toggle('on', g.P[i][0] <= pt.x + .5 && p > 0); });
-    g.bout.setAttribute('cx', pt.x); g.bout.setAttribute('cy', pt.y); g.bout.classList.toggle('on', p > .005);
-    if (survol >= 0) return;
-    var f = Math.max(0, Math.min(n - 1, (pt.x - 7) / pasX)), i = Math.min(n - 2, Math.floor(f));
-    bulleA(pt.x, pt.y, v[i] + (v[i + 1] - v[i]) * (f - i), Math.round(f) + 1);
-    bulle.classList.toggle('vis', p > .005);
-  }
-  svg.addEventListener('mousemove', function (e) {
-    var b = svg.getBoundingClientRect(), x = e.clientX - b.left, pasX = (g.W - 14) / (n - 1);
-    var i = Math.max(0, Math.min(n - 1, Math.round((x - 7) / pasX)));
-    if (g.P[i][0] > g.trait.getPointAtLength(g.L * etat.p).x + .5) return;
-    survol = i; zone.classList.add('survol');
-    g.guide.setAttribute('x1', g.P[i][0]); g.guide.setAttribute('x2', g.P[i][0]);
-    bulleA(g.P[i][0], g.P[i][1], v[i], i + 1); bulle.classList.add('vis');
-  });
-  svg.addEventListener('mouseleave', function () { survol = -1; zone.classList.remove('survol'); rendre(); });
-  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (zone.clientWidth !== g.W) construire(); }, 150); });
-  construire();
-  return { etat: etat, rendre: rendre };
-})();
 
 // FAQ : ouverture animée, une seule à la fois
 (function () {
@@ -600,7 +513,11 @@ if (!calme) {
     gsap.from('.compteur', { yPercent: 18, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.compteur', start: 'top 85%', once: true } });
 
     // Courbe tracée au défilement
-    gsap.to(courbe.etat, { p: 1, ease: 'none', onUpdate: courbe.rendre, scrollTrigger: { trigger: '#courbe', start: 'top 80%', end: 'bottom 45%', scrub: .8 } });
+    gsap.utils.toArray('.faits .nb').forEach(function (e) {
+      var o = { v: 0 }, fin = +e.dataset.nb; if (!fin) return; e.textContent = '0';
+      gsap.to(o, { v: fin, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: '.faits', start: 'top 85%', once: true }, onUpdate: function () { e.textContent = Math.round(o.v); } });
+    });
+    gsap.from('.faits b, .faits li > span', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '.faits', start: 'top 85%', once: true } });
 
     // Médias : ouverture par le bas + léger décalage interne
     gsap.utils.toArray('.media .cadre').forEach(function (c) {
