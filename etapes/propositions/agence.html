@@ -175,8 +175,8 @@
   .faq .rep p { margin:0; padding:0 70px 32px 0; font-size:18px; color:var(--fg2); max-width:36em; }
 
   /* ---------- 8 · Dernier appel ---------- */
-  .final h2 { grid-column:1 / span 11; font-size:clamp(54px,9.4vw,164px); line-height:.9; letter-spacing:-.055em; }
-  .final h2 .acc { color:var(--vermillon); }
+  .final h2 { grid-column:1 / -1; font-size:clamp(50px,7.4vw,128px); line-height:.9; letter-spacing:-.055em; }
+  .final h2 .acc { display:block; color:var(--vermillon); }
   .final-bas { grid-column:1 / -1; display:flex; justify-content:space-between; align-items:end; gap:30px; margin-top:clamp(50px,6vw,90px); padding-top:28px; position:relative; flex-wrap:wrap; }
   .final-bas > .hl { position:absolute; left:0; right:0; top:0; }
   .final-bas p { margin:0; font-size:20px; color:var(--fg2); max-width:22em; }
@@ -213,7 +213,7 @@
     .pq-titre, .pq-intro, .pq-oui, .pq-non { grid-column:1 / -1; } .pq-non { margin-top:48px; }
     .faq-gauche, .faq { grid-column:1 / -1; } .faq-gauche { position:static; margin-bottom:40px; }
     .faq .rep p { padding-right:0; }
-    .final h2 { grid-column:1 / -1; font-size:clamp(46px,13vw,90px); }
+    .final h2 { grid-column:1 / -1; font-size:clamp(40px,11vw,90px); }
   }
   @media (prefers-reduced-motion:reduce) { .phrase .w { opacity:1; } }
 </style>
@@ -375,10 +375,10 @@
 <!-- 8 · Dernier appel -->
 <section class="sec final" data-theme="clair">
   <div class="wrap grille">
-    <h2 class="dec">Votre audience vaut plus <span class="acc">que des likes.</span></h2>
+    <h2 class="dec">On monétise votre communauté. <span class="acc">Zéro avance, zéro frais fixe.</span></h2>
     <div class="final-bas">
       <div class="hl"></div>
-      <p class="apparait">Un appel de 30 minutes pour voir ce qu'elle peut vous rapporter. Zéro avance, zéro frais fixe.</p>
+      <p class="apparait">Un appel de 30 minutes pour voir ce que votre communauté peut vous rapporter.</p>
       <a class="btn apparait" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span><i></i></a>
     </div>
   </div>
