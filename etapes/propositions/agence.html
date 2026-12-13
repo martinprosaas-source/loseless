@@ -121,16 +121,6 @@
   .faits li .hl { position:absolute; left:0; right:0; top:0; }
   .faits b { display:block; font:600 clamp(48px,6vw,92px)/.9 var(--sans); letter-spacing:-.055em; font-variant-numeric:tabular-nums; }
   .faits li > span { display:block; max-width:30ch; margin-top:16px; color:var(--fg2); }
-  .media { position:relative; }
-  .media .cadre { position:relative; overflow:hidden; border-radius:6px; background:var(--cadre); clip-path:inset(0 0 0 0); }
-  .media .cadre > div { position:absolute; inset:-8% 0; background:linear-gradient(170deg,#E3DED6,#D6D0C6); }
-  .media figcaption { display:flex; justify-content:space-between; gap:16px; margin-top:14px; font:500 13.5px/1.3 var(--sans); }
-  figure.media, .media figure { margin:0; }
-  .paies-zone { margin-top:clamp(64px,7vw,110px); align-items:start; }
-  .paies-zone .lib { grid-column:1 / span 4; }
-  .paies { grid-column:7 / span 6; display:grid; grid-template-columns:repeat(3,1fr); gap:var(--col); }
-  .paies .cadre { aspect-ratio:9/16; }
-  .paies figcaption { font-size:13.5px; }
 
   /* ---------- 5 · Modèle ---------- */
   .modele-titre { grid-column:1 / span 8; }
@@ -206,7 +196,6 @@
     .avance { display:none; }
     .compteur, .compteur-texte { grid-column:1 / -1; } .compteur-texte { margin-top:28px; }
     .faits { grid-template-columns:1fr; gap:36px; }
-    .paies-zone .lib, .paies { grid-column:1 / -1; } .paies { margin-top:22px; }
     .modele-titre, .vous, .nous, .phrase { grid-column:1 / -1; }
     .vous { margin-top:56px; } .nous { margin-top:44px; }
     .nous li span { display:none; }
@@ -304,14 +293,6 @@
       <li><div class="hl"></div><b><span class="nb" data-nb="0">0</span>$</b><span>avancé par nos clients pour lancer leur offre</span></li>
       <li><div class="hl"></div><b><span class="nb" data-nb="100">100</span>%</b><span>de notre rémunération dépend de vos ventes</span></li>
     </ul>
-    <div class="grille paies-zone">
-      <p class="lib apparait">Et les paiements, tels qu'ils tombent.</p>
-      <div class="paies">
-        <figure class="media"><div class="cadre"><div></div></div><figcaption>Paiement</figcaption></figure>
-        <figure class="media"><div class="cadre"><div></div></div><figcaption>Paiement</figcaption></figure>
-        <figure class="media"><div class="cadre"><div></div></div><figcaption>Paiement</figcaption></figure>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -506,12 +487,6 @@ if (!calme) {
     });
     gsap.from('.faits b, .faits li > span', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '.faits', start: 'top 85%', once: true } });
 
-
-    // Médias : ouverture par le bas + léger décalage interne
-    gsap.utils.toArray('.media .cadre').forEach(function (c) {
-      gsap.from(c, { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: c, start: 'top 88%', once: true } });
-      gsap.fromTo(c.firstElementChild, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
 
     // Phrase du modèle : les mots s'allument au fil du défilement
     SplitText.create('#phrase', { type: 'words', wordsClass: 'w' });
