@@ -10,22 +10,26 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="pied.css">
 <style>
-  :root { --nuit:#0D0B0A; --carte:#16110E; --ligne:rgba(244,242,238,.1); --texte:#F4F2EE; --doux:rgba(244,242,238,.66); --faible:rgba(244,242,238,.44); --vermillon:#D2401C; --braise:#FF6A3D; --peche:#FFB49E; --g:clamp(18px,4vw,40px); --max:1200px; }
+  :root { --nuit:#0D0B0A; --carte:#16110E; --ligne:rgba(244,242,238,.1); --texte:#F4F2EE; --doux:rgba(244,242,238,.66); --faible:rgba(244,242,238,.44);
+          --creme:#F4F2EE; --encre:#141312; --encre-doux:rgba(20,19,18,.64); --encre-faible:rgba(20,19,18,.42); --encre-ligne:rgba(20,19,18,.12);
+          --vermillon:#D2401C; --braise:#FF6A3D; --peche:#FFB49E; --g:clamp(18px,4vw,40px); --max:1200px; }
   * { box-sizing:border-box; }
-  html { overflow-x:clip; scroll-behavior:smooth; scroll-padding-top:80px; background:var(--nuit); }
-  body { margin:0; background:var(--nuit); color:var(--texte); font:400 16px/1.5 "Schibsted Grotesk",system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  html { overflow-x:clip; scroll-behavior:smooth; scroll-padding-top:72px; background:var(--nuit); }
+  body { margin:0; background:var(--nuit); color:var(--texte); font:400 16px/1.5 "Schibsted Grotesk",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
   a { color:inherit; text-decoration:none; }
   img { display:block; max-width:100%; }
-  .grain { position:fixed; inset:0; z-index:100; pointer-events:none; opacity:.07; mix-blend-mode:overlay; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .grain { position:fixed; inset:0; z-index:100; pointer-events:none; opacity:.06; mix-blend-mode:overlay; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-  /* ---------- Emplacements à compléter (bien visibles, à retirer à la livraison) ---------- */
-  .trou { position:relative; outline:1.5px dashed rgba(255,180,158,.55); outline-offset:3px; border-radius:6px; }
-  .trou::after { content:"À compléter"; position:absolute; top:10px; right:12px; z-index:3; padding:2px 7px; border-radius:999px; background:#FFB49E; color:#2A120A; font:700 9.5px/1.4 "Schibsted Grotesk",sans-serif; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; pointer-events:none; }
+  /* ---------- Emplacements à compléter (à retirer à la livraison) ---------- */
+  .trou { position:relative; outline:1.5px dashed rgba(255,180,158,.6); outline-offset:3px; }
+  .trou::after { content:"À compléter"; position:absolute; top:10px; right:12px; z-index:5; padding:2px 7px; border-radius:999px; background:#FFB49E; color:#2A120A; font:700 9.5px/1.4 "Schibsted Grotesk",sans-serif; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; pointer-events:none; }
   .trou-txt { color:var(--peche); background:rgba(255,180,158,.1); border-bottom:1px dashed rgba(255,180,158,.6); padding:0 3px; border-radius:3px; }
+  .clair .trou { outline-color:rgba(210,64,28,.55); }
+  .clair .trou-txt { color:#B5361A; background:rgba(210,64,28,.08); border-bottom-color:rgba(210,64,28,.5); }
 
   /* ---------- En-tête ---------- */
-  header { position:fixed; inset:0 0 auto; z-index:50; height:72px; transition:background .35s, box-shadow .35s, backdrop-filter .35s; }
-  header.colle { background:rgba(13,11,10,.72); -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3); box-shadow:0 1px 0 var(--ligne); }
+  header { position:fixed; inset:0 0 auto; z-index:50; height:72px; transition:background .35s, box-shadow .35s; }
+  header.colle { background:rgba(13,11,10,.78); -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3); box-shadow:0 1px 0 var(--ligne); }
   .head { max-width:calc(var(--max) + 2*var(--g)); height:100%; margin:0 auto; padding:0 var(--g); display:flex; align-items:center; justify-content:space-between; gap:24px; }
   .head img { height:24px; }
   .head nav { display:flex; gap:30px; font-size:15px; color:var(--doux); }
@@ -33,21 +37,21 @@
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:44px; padding:0 20px; border-radius:999px; font-weight:600; font-size:15px; transition:transform .25s, background .25s; white-space:nowrap; }
   .btn svg { width:16px; height:16px; transition:transform .25s; } .btn:hover svg { transform:translateX(3px); }
   .btn--plein { background:var(--texte); color:#121212; } .btn--plein:hover { background:#fff; }
+  .btn--encre { background:var(--encre); color:var(--creme); } .btn--encre:hover { background:#000; }
   .btn--grand { height:58px; padding:0 30px; font-size:17px; }
 
-  /* ---------- Sections communes ---------- */
-  section { position:relative; }
-  .bloc { max-width:calc(var(--max) + 2*var(--g)); margin:0 auto; padding:clamp(80px,11vw,140px) var(--g) 0; }
-  .etiq { display:inline-flex; align-items:center; gap:10px; margin:0; font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--braise); }
-  .etiq::before { content:""; width:18px; height:1.5px; background:currentColor; }
-  h2 { margin:16px 0 0; font-size:clamp(34px,4.6vw,64px); line-height:1; letter-spacing:-.045em; font-weight:800; text-wrap:balance; }
-  h2 em { font-style:normal; color:var(--braise); }
-  .chapo { margin:18px 0 0; max-width:36em; font-size:clamp(16px,1.3vw,18px); color:var(--doux); text-wrap:pretty; }
-  .rv { opacity:0; transform:translateY(22px); transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+  /* ---------- Commun ---------- */
+  .sec { position:relative; padding:clamp(90px,11vw,150px) var(--g); }
+  .clair { background:var(--creme); color:var(--encre); }
+  .in { max-width:var(--max); margin:0 auto; }
+  h2 { margin:0; font-size:clamp(36px,4.8vw,68px); line-height:.98; letter-spacing:-.048em; font-weight:800; text-wrap:balance; }
+  .chapo { margin:0; font-size:clamp(16px,1.3vw,18.5px); line-height:1.55; color:var(--doux); text-wrap:pretty; }
+  .clair .chapo { color:var(--encre-doux); }
+  .rv { opacity:0; transform:translateY(24px); transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
   .rv.vu { opacity:1; transform:none; }
 
   /* ---------- 1 · Héros ---------- */
-  .hero { position:relative; min-height:100svh; display:flex; flex-direction:column; overflow-x:clip; }
+  .hero { position:relative; min-height:100svh; display:flex; flex-direction:column; overflow:hidden; }
   .hero::before { content:""; position:absolute; left:50%; bottom:-30vh; width:130vw; height:60vh; margin-left:-65vw; border-radius:50%; background:radial-gradient(closest-side,rgba(210,64,28,.34),rgba(210,64,28,.1) 55%,transparent); pointer-events:none; animation:souffle 12s ease-in-out infinite; }
   .hero main { position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:center; padding:110px var(--g) 90px; text-align:center; }
   .sur { margin:0; font-size:13px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--faible); }
@@ -68,131 +72,203 @@
   @keyframes reflet { 0% { background-position:100% 0; } 35%, 100% { background-position:-50% 0; } }
   @keyframes souffle { 50% { transform:scale(1.06) translateY(-2%); opacity:.8; } }
 
-  /* ---------- 2 · Bande clients ---------- */
-  .clients { padding:8px 0 0; }
-  .clients { position:relative; z-index:2; }
-  .clients.trou::after { top:auto; bottom:-10px; right:50%; transform:translateX(50%); }
-  .clients p { margin:0 0 22px; padding:0 var(--g); text-align:center; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--faible); }
-  .defile { overflow:hidden; -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); padding:14px 0; }
-  .piste { display:flex; gap:14px; width:max-content; animation:defile 38s linear infinite; }
-  .defile:hover .piste { animation-play-state:paused; }
+
+  /* ---------- 2 · Bande clients : un ruban qui défile ---------- */
+  .bande { position:relative; z-index:2; background:var(--vermillon); color:var(--creme); overflow:hidden; padding:20px 0; }
+  .bande .piste { display:flex; width:max-content; animation:defile 45s linear infinite; }
+  .bande:hover .piste { animation-play-state:paused; }
   @keyframes defile { to { transform:translateX(-50%); } }
-  .client { display:flex; align-items:center; gap:12px; padding:10px 20px 10px 10px; border-radius:999px; background:var(--carte); box-shadow:inset 0 0 0 1px var(--ligne); }
-  .client .photo { width:44px; height:44px; border-radius:50%; flex:none; display:grid; place-items:center; background:linear-gradient(135deg,#3A2216,#20140F); color:var(--faible); font-size:11px; font-weight:600; outline:1.5px dashed rgba(255,180,158,.5); outline-offset:-1.5px; }
-  .client b { display:block; font-size:15px; } .client span { font-size:13.5px; color:var(--braise); font-weight:600; }
+  .bande .it { display:inline-flex; align-items:baseline; gap:12px; padding:0 28px; font-size:clamp(22px,2.6vw,36px); font-weight:800; letter-spacing:-.03em; white-space:nowrap; }
+  .bande .it em { font-style:normal; color:#2A0F07; }
+  .bande .it small { font-size:.5em; font-weight:500; letter-spacing:0; opacity:.8; }
+  .bande .sep { align-self:center; width:12px; height:12px; border-radius:50%; background:var(--creme); flex:none; opacity:.9; }
+  .bande.trou { outline-offset:-6px; } .bande.trou::after { top:auto; bottom:6px; right:50%; transform:translateX(50%); }
 
-  /* ---------- 3 · Comment ça marche ---------- */
-  .etapes { margin-top:52px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; counter-reset:e; }
-  .etape { position:relative; padding:26px 24px 28px; border-radius:22px; background:var(--carte); box-shadow:inset 0 0 0 1px var(--ligne); overflow:hidden; transition:transform .35s, box-shadow .35s; }
-  .etape:hover { transform:translateY(-4px); box-shadow:inset 0 0 0 1px rgba(255,106,61,.35); }
-  .etape .num { font-size:13px; font-weight:700; color:var(--braise); letter-spacing:.06em; }
-  .etape .ico { width:52px; height:52px; margin:22px 0 22px; border-radius:16px; display:grid; place-items:center; background:rgba(255,106,61,.1); color:var(--braise); }
-  .etape .ico svg { width:26px; height:26px; }
-  .etape h3 { margin:0; font-size:21px; line-height:1.15; letter-spacing:-.02em; }
-  .etape p { margin:10px 0 0; font-size:15px; color:var(--doux); }
-  .etape .quand { display:inline-block; margin-top:18px; padding:5px 11px; border-radius:999px; font-size:12.5px; font-weight:600; color:var(--peche); background:rgba(255,180,158,.08); }
-  .etape--fin { background:linear-gradient(160deg,#3A1A0E,#1C120D 70%); box-shadow:inset 0 0 0 1px rgba(255,106,61,.3); }
-  .fleche { display:none; position:absolute; top:34px; right:-9px; z-index:2; width:18px; height:18px; color:rgba(255,106,61,.6); }
+  /* ---------- 3 · Comment ça marche : frise horizontale ---------- */
+  .methode-tete { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:end; }
+  .frise { margin-top:clamp(48px,6vw,80px); display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+  .vis { position:relative; height:320px; border-radius:24px; background:#E9E4DC; overflow:hidden; display:grid; place-items:center; }
+  .noeud { position:relative; height:16px; margin:30px 0 24px; }
+  .noeud::before { content:""; position:absolute; left:0; right:-28px; top:7px; height:2px; background:var(--encre-ligne); }
+  .pas:last-child .noeud::before { right:0; background:linear-gradient(90deg,var(--encre-ligne),transparent); }
+  .noeud i { position:relative; z-index:1; display:block; width:16px; height:16px; border-radius:50%; background:var(--creme); box-shadow:inset 0 0 0 2px var(--encre); }
+  .pas--vous .noeud i { background:var(--vermillon); box-shadow:none; }
+  .pas--vous .noeud i::after { content:""; position:absolute; inset:-6px; border-radius:50%; border:2px solid var(--vermillon); animation:pouls 2.2s ease-out infinite; }
+  @keyframes pouls { from { transform:scale(.6); opacity:1; } to { transform:scale(1.8); opacity:0; } }
+  .pas .quand { font-size:13px; font-weight:600; color:var(--encre-faible); letter-spacing:.01em; }
+  .pas--vous .quand { color:var(--vermillon); }
+  .pas h3 { margin:6px 0 0; font-size:23px; line-height:1.12; letter-spacing:-.03em; }
+  .pas p { margin:10px 0 0; font-size:15.5px; color:var(--encre-doux); max-width:24em; }
+  .glisse { display:none; }
 
-  /* ---------- 4 · La preuve ---------- */
-  .preuve-grille { margin-top:52px; display:grid; grid-template-columns:1.35fr 1fr; gap:14px; }
-  .carte { border-radius:24px; background:var(--carte); box-shadow:inset 0 0 0 1px var(--ligne); padding:26px; position:relative; overflow:hidden; }
-  .courbe-tete { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  /* Visuel 1 : prise de rendez-vous */
+  .m-cal { width:236px; padding:18px; border-radius:18px; background:#fff; box-shadow:0 24px 50px -24px rgba(20,19,18,.35), 0 0 0 1px rgba(20,19,18,.05); transform:rotate(-3deg); }
+  .m-cal b { display:block; font-size:15px; } .m-cal small { font-size:12px; color:var(--encre-faible); }
+  .m-jours { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-top:14px; text-align:center; font-size:11px; color:var(--encre-faible); }
+  .m-jours span b { display:block; margin-top:3px; font-size:14px; color:var(--encre); }
+  .m-jours .on { color:var(--vermillon); } .m-jours .on b { color:#fff; background:var(--vermillon); border-radius:8px; padding:3px 0; }
+  .m-creneaux { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-top:14px; }
+  .m-creneaux span { padding:7px 0; border-radius:9px; text-align:center; font-size:12px; font-weight:600; box-shadow:inset 0 0 0 1px var(--encre-ligne); }
+  .m-creneaux .on { background:var(--encre); color:#fff; box-shadow:none; }
+  .m-ok { margin-top:14px; padding:10px; border-radius:10px; text-align:center; font-size:13px; font-weight:700; background:var(--vermillon); color:#fff; }
+
+  /* Visuel 2 : tunnel + espace membre */
+  .m-fen { position:absolute; width:210px; border-radius:14px; background:#fff; box-shadow:0 24px 50px -24px rgba(20,19,18,.35), 0 0 0 1px rgba(20,19,18,.05); overflow:hidden; }
+  .m-fen .barre { display:flex; gap:4px; padding:9px 10px; background:#F1EEE9; }
+  .m-fen .barre i { width:7px; height:7px; border-radius:50%; background:rgba(20,19,18,.18); }
+  .m-fen .corps { padding:14px; }
+  .m-fen .l { height:7px; border-radius:4px; background:rgba(20,19,18,.1); margin-top:7px; }
+  .m-fen .l.gros { height:12px; width:85%; background:var(--encre); margin-top:0; }
+  .m-fen .bt { margin-top:12px; width:60%; height:22px; border-radius:7px; background:var(--vermillon); }
+  .m-fen .etq { position:absolute; top:6px; right:9px; font-size:10px; font-weight:700; color:var(--encre-faible); }
+  .m-fen--tunnel { left:18px; top:44px; transform:rotate(-4deg); }
+  .m-fen--espace { right:16px; bottom:40px; transform:rotate(3deg); }
+  .m-mod { display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--encre-ligne); font-size:11.5px; font-weight:600; }
+  .m-mod:first-child { border-top:0; }
+  .m-mod i { width:14px; height:14px; border-radius:50%; flex:none; box-shadow:inset 0 0 0 1.5px var(--encre-ligne); }
+  .m-mod i.ok { background:var(--vermillon); box-shadow:none; }
+
+  /* Visuel 3 : téléphone avec une story */
+  .m-tel { position:absolute; left:50%; top:26px; width:172px; height:340px; margin-left:-86px; padding:7px; border-radius:30px; background:var(--encre); box-shadow:0 30px 60px -26px rgba(20,19,18,.55); }
+  .m-story { position:relative; height:100%; border-radius:24px; overflow:hidden; background:radial-gradient(90% 60% at 30% 25%,#FF9B76,#D2401C 55%,#5A2414); display:flex; flex-direction:column; padding:10px; color:#fff; }
+  .m-story.trou { outline-offset:2px; } .m-story.trou::after { top:44px; right:10px; }
+  .m-prog { display:flex; gap:3px; } .m-prog i { flex:1; height:2.5px; border-radius:2px; background:rgba(255,255,255,.4); } .m-prog i:first-child { background:#fff; }
+  .m-qui { display:flex; align-items:center; gap:6px; margin-top:9px; font-size:10.5px; font-weight:600; }
+  .m-qui i { width:20px; height:20px; border-radius:50%; background:rgba(255,255,255,.85); }
+  .m-legende { margin-top:auto; margin-bottom:auto; font-size:16px; font-weight:800; line-height:1.15; letter-spacing:-.02em; text-shadow:0 2px 12px rgba(0,0,0,.25); }
+  .m-lien { align-self:center; margin-bottom:46px; display:inline-flex; align-items:center; gap:5px; padding:7px 12px; border-radius:9px; background:#fff; color:var(--vermillon); font-size:11.5px; font-weight:700; box-shadow:0 6px 16px rgba(0,0,0,.2); transform:rotate(-4deg); white-space:nowrap; }
+
+  /* Visuel 4 : le CRM */
+  .m-crm { width:252px; padding:14px; border-radius:16px; background:#fff; box-shadow:0 24px 50px -24px rgba(20,19,18,.35), 0 0 0 1px rgba(20,19,18,.05); }
+  .m-crm .t { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; } .m-crm .t span { font-weight:500; color:var(--encre-faible); }
+  .m-ligne { display:flex; align-items:center; gap:9px; padding:8px 0; border-top:1px solid var(--encre-ligne); font-size:12px; font-weight:600; }
+  .m-crm .t + .m-ligne { margin-top:8px; }
+  .m-ligne .av { width:24px; height:24px; border-radius:50%; flex:none; display:grid; place-items:center; font-size:9.5px; font-weight:700; background:#EFEAE3; color:var(--encre-doux); }
+  .m-ligne .st { margin-left:auto; padding:3px 8px; border-radius:999px; font-size:10.5px; font-weight:700; }
+  .st--appel { background:#EFEAE3; color:var(--encre-doux); } .st--rappel { background:#FFF0D6; color:#9A5B00; } .st--vendu { background:#DDF5E5; color:#17803D; }
+  .m-toast { position:absolute; right:14px; top:26px; display:flex; align-items:center; gap:8px; padding:9px 12px; border-radius:12px; background:var(--encre); color:#fff; font-size:12px; font-weight:600; box-shadow:0 14px 30px -12px rgba(0,0,0,.5); animation:flotte 4s ease-in-out infinite; }
+  .m-toast i { width:18px; height:18px; border-radius:50%; background:#2FBF64; display:grid; place-items:center; font-style:normal; font-size:11px; }
+  @keyframes flotte { 50% { transform:translateY(-6px); } }
+
+  /* ---------- 4 · La preuve : grille de cases ---------- */
+  .preuve-tete { text-align:center; max-width:820px; margin:0 auto; }
+  .preuve-tete h2 { font-size:clamp(40px,6vw,88px); }
+  .preuve-tete .chapo { margin:22px auto 0; max-width:34em; }
+  .bento { margin-top:clamp(48px,6vw,76px); display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:minmax(200px,auto); gap:12px;
+           grid-template-areas:"c c v1 p1" "c c v1 p2" "v3 v3 v2 p3"; }
+  .case { position:relative; border-radius:22px; background:var(--carte); box-shadow:inset 0 0 0 1px var(--ligne); overflow:hidden; }
+  .case--courbe { grid-area:c; padding:26px; display:flex; flex-direction:column; }
+  .courbe-tete { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
   .courbe-tete small { display:block; font-size:13px; color:var(--faible); }
-  .courbe-tete strong { display:block; margin-top:4px; font-size:clamp(38px,4vw,54px); line-height:1; letter-spacing:-.04em; }
-  .courbe-tete .hausse { padding:6px 12px; border-radius:999px; font-size:13px; font-weight:600; color:#7FE0A0; background:rgba(127,224,160,.1); }
-  .courbe { width:100%; height:auto; margin-top:22px; overflow:visible; }
+  .courbe-tete strong { display:block; margin-top:4px; font-size:clamp(40px,4.4vw,62px); line-height:1; letter-spacing:-.045em; }
+  .courbe-tete .hausse { margin-right:96px; padding:6px 12px; border-radius:999px; font-size:13px; font-weight:600; color:#7FE0A0; background:rgba(127,224,160,.1); white-space:nowrap; }
+  .courbe { width:100%; height:auto; margin-top:auto; padding-top:20px; overflow:visible; }
   .courbe .grille line { stroke:rgba(244,242,238,.07); }
   .courbe .lib { fill:var(--faible); font-size:11px; font-family:inherit; }
   .courbe .trait { fill:none; stroke:var(--braise); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
-  .filigrane { position:absolute; left:50%; top:58%; transform:translate(-50%,-50%) rotate(-8deg); font-size:13px; font-weight:700; letter-spacing:.2em; color:rgba(255,180,158,.35); white-space:nowrap; pointer-events:none; }
-  .paiements { display:block; }
-  .paiements h3, .temoins h3 { margin:0; font-size:15px; font-weight:600; color:var(--doux); }
-  .captures { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; }
-  .capture { aspect-ratio:3/5; border-radius:14px; background:linear-gradient(170deg,#24180F,#140E0B); display:grid; place-items:center; text-align:center; padding:10px; font-size:12px; color:var(--faible); }
-  .temoins { margin-top:14px; }
-  .videos { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px; }
-  .video { position:relative; aspect-ratio:4/5; border-radius:20px; overflow:hidden; background:radial-gradient(120% 80% at 30% 20%,#4A2414,#16100C 70%); display:flex; flex-direction:column; justify-content:flex-end; padding:18px; }
-  .video .play { position:absolute; left:50%; top:45%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:rgba(244,242,238,.14); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); display:grid; place-items:center; transition:transform .3s, background .3s; }
-  .video:hover .play { transform:scale(1.08); background:rgba(255,106,61,.5); }
-  .video .play svg { width:22px; height:22px; margin-left:4px; }
-  .video b { font-size:16px; } .video span { font-size:13.5px; color:var(--doux); }
+  .filigrane { position:absolute; left:50%; top:60%; transform:translate(-50%,-50%) rotate(-8deg); font-size:13px; font-weight:700; letter-spacing:.2em; color:rgba(255,180,158,.32); white-space:nowrap; pointer-events:none; }
+  .case--video { display:flex; flex-direction:column; justify-content:flex-end; padding:18px; background:radial-gradient(120% 80% at 30% 20%,#4A2414,#16100C 70%); }
+  .case--v1 { grid-area:v1; } .case--v2 { grid-area:v2; } .case--v3 { grid-area:v3; background:radial-gradient(90% 120% at 75% 30%,#5A2414,#16100C 70%); }
+  .case--video .play { position:absolute; left:50%; top:46%; width:62px; height:62px; margin:-31px 0 0 -31px; border-radius:50%; background:rgba(244,242,238,.14); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); display:grid; place-items:center; transition:transform .3s, background .3s; }
+  .case--video:hover .play { transform:scale(1.08); background:rgba(255,106,61,.55); }
+  .case--video .play svg { width:22px; height:22px; margin-left:4px; }
+  .case--video b { font-size:16px; } .case--video span { font-size:13.5px; color:var(--doux); }
+  .case--paie { display:grid; place-items:center; text-align:center; padding:18px; background:linear-gradient(165deg,#22170F,#120D0A); font-size:13px; color:var(--faible); }
+  .case--p1 { grid-area:p1; } .case--p2 { grid-area:p2; } .case--p3 { grid-area:p3; }
+  .case--paie svg { display:block; width:26px; height:26px; margin:0 auto 10px; color:var(--braise); opacity:.8; }
 
-  /* ---------- 5 · Le modèle ---------- */
-  .duo { margin-top:52px; display:grid; grid-template-columns:1fr 1.4fr; gap:14px; }
-  .col { border-radius:24px; padding:30px; background:var(--carte); box-shadow:inset 0 0 0 1px var(--ligne); }
-  .col--nous { background:linear-gradient(155deg,#3A1A0E,#1A110D 65%); box-shadow:inset 0 0 0 1px rgba(255,106,61,.3); }
-  .col h3 { margin:0; display:flex; align-items:baseline; justify-content:space-between; font-size:30px; letter-spacing:-.03em; }
-  .col h3 small { font-size:13px; font-weight:500; letter-spacing:0; color:var(--faible); }
-  .col ul { list-style:none; margin:22px 0 0; padding:0; display:grid; gap:2px; }
-  .col--nous ul { grid-template-columns:1fr 1fr; column-gap:18px; }
-  .col li { display:flex; align-items:center; gap:12px; padding:13px 0; border-top:1px solid var(--ligne); font-size:16px; }
-  .col li svg { flex:none; width:20px; height:20px; color:var(--braise); }
-  .col--vous li svg { color:var(--doux); }
-  .zero { margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); border-radius:24px; overflow:hidden; box-shadow:inset 0 0 0 1px var(--ligne); }
-  .zero div { padding:26px 28px; border-left:1px solid var(--ligne); }
-  .zero div:first-child { border-left:0; }
-  .zero b { display:block; font-size:clamp(30px,3.2vw,44px); line-height:1; letter-spacing:-.04em; }
-  .zero b em { font-style:normal; color:var(--braise); }
-  .zero span { display:block; margin-top:8px; font-size:15px; color:var(--doux); }
+  /* ---------- 5 · Le modèle : 2 lignes contre 6 ---------- */
+  .modele { display:grid; grid-template-columns:5fr 7fr; gap:clamp(40px,6vw,96px); align-items:start; }
+  .modele .chapo { margin-top:20px; max-width:26em; }
+  .vous { margin-top:clamp(40px,5vw,72px); padding-top:18px; border-top:1px solid var(--encre-ligne); }
+  .qui-lib { display:flex; justify-content:space-between; align-items:baseline; font-size:14px; font-weight:700; }
+  .qui-lib span { font-weight:500; color:var(--encre-faible); }
+  .vous ul { list-style:none; margin:12px 0 0; padding:0; }
+  .vous li { padding:6px 0; font-size:17px; color:var(--encre-doux); }
+  .nous { padding-top:18px; border-top:2px solid var(--encre); }
+  .nous ol { list-style:none; margin:10px 0 0; padding:0; }
+  .nous li { display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:clamp(12px,1.4vw,18px) 0; border-bottom:1px solid var(--encre-ligne); }
+  .nous li b { font-size:clamp(28px,3.4vw,50px); line-height:1; letter-spacing:-.045em; font-weight:800; }
+  .nous li span { font-size:14px; color:var(--encre-faible); text-align:right; }
+  .zero { margin-top:clamp(48px,6vw,80px); display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 26px; padding:26px 30px; border-radius:999px; background:var(--encre); color:var(--creme); font-size:clamp(18px,1.8vw,24px); font-weight:700; letter-spacing:-.02em; text-align:center; }
+  .zero i { width:7px; height:7px; border-radius:50%; background:var(--braise); flex:none; }
 
-  /* ---------- 6 · Pour qui ---------- */
-  .pourqui { margin-top:52px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  .pq { border-radius:24px; padding:30px; background:var(--carte); box-shadow:inset 0 0 0 1px var(--ligne); }
-  .pq h3 { margin:0; font-size:22px; letter-spacing:-.02em; }
-  .pq ul { list-style:none; margin:20px 0 0; padding:0; }
-  .pq li { display:flex; gap:12px; padding:13px 0; border-top:1px solid var(--ligne); font-size:16px; line-height:1.4; }
-  .pq li i { flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:13px; font-weight:700; }
-  .pq--oui li i { background:rgba(127,224,160,.12); color:#7FE0A0; }
-  .pq--non li i { background:rgba(244,242,238,.08); color:var(--faible); }
-  .pq--non { opacity:.85; }
+  /* ---------- 6 · Pour qui : étiquettes ---------- */
+  .pourqui-tete { max-width:760px; }
+  .pourqui-tete .chapo { margin-top:20px; max-width:34em; }
+  .tags-bloc { margin-top:clamp(40px,5vw,64px); display:grid; grid-template-columns:220px 1fr; gap:22px 40px; align-items:start; }
+  .tags-bloc + .tags-bloc { margin-top:36px; padding-top:36px; border-top:1px solid var(--ligne); }
+  .tags-lib { padding-top:12px; font-size:15px; font-weight:700; }
+  .tags-lib small { display:block; margin-top:4px; font-size:13.5px; font-weight:400; color:var(--faible); }
+  .tags { display:flex; flex-wrap:wrap; gap:12px; }
+  .tag { display:inline-flex; align-items:center; gap:12px; padding:14px 22px 14px 16px; border-radius:999px; font-size:clamp(16px,1.5vw,20px); font-weight:600; letter-spacing:-.01em; box-shadow:inset 0 0 0 1.5px rgba(244,242,238,.85); }
+  .tag i { width:26px; height:26px; flex:none; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:13px; font-weight:800; background:var(--creme); color:var(--encre); }
+  .tag.trou { outline-offset:4px; border-radius:999px; } .tag.trou::after { display:none; }
+  .tags--non .tag { color:var(--faible); box-shadow:inset 0 0 0 1.5px var(--ligne); }
+  .tags--non .tag > span { text-decoration:line-through; text-decoration-color:rgba(244,242,238,.35); text-decoration-thickness:1.5px; }
+  .tags--non .tag i { background:rgba(244,242,238,.1); color:var(--faible); }
 
-  /* ---------- 7 · FAQ ---------- */
-  .faq { margin-top:44px; max-width:860px; }
-  .faq details { border-top:1px solid var(--ligne); }
-  .faq details:last-child { border-bottom:1px solid var(--ligne); }
-  .faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:24px 0; font-size:clamp(17px,1.6vw,21px); font-weight:600; letter-spacing:-.01em; }
+  /* ---------- 7 · FAQ : titre fixe à gauche ---------- */
+  .faq-grille { display:grid; grid-template-columns:4fr 7fr; gap:clamp(40px,6vw,100px); align-items:start; }
+  .faq-gauche { position:sticky; top:110px; }
+  .faq-gauche h2 { font-size:clamp(36px,3.8vw,56px); }
+  .faq-gauche p { margin:22px 0 0; font-size:16px; color:var(--encre-doux); }
+  .faq-gauche .btn { margin-top:16px; }
+  .faq details { border-top:1px solid var(--encre-ligne); }
+  .faq details:last-child { border-bottom:1px solid var(--encre-ligne); }
+  .faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:26px 0; font-size:clamp(18px,1.7vw,22px); font-weight:700; letter-spacing:-.02em; }
   .faq summary::-webkit-details-marker { display:none; }
-  .faq summary i { flex:none; position:relative; width:32px; height:32px; border-radius:50%; box-shadow:inset 0 0 0 1px var(--ligne); transition:transform .35s, background .35s; }
-  .faq summary i::before, .faq summary i::after { content:""; position:absolute; left:50%; top:50%; width:12px; height:1.5px; margin:-.75px 0 0 -6px; background:currentColor; transition:transform .35s; }
+  .faq summary i { flex:none; position:relative; width:34px; height:34px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--encre-ligne); transition:background .35s; }
+  .faq summary i::before, .faq summary i::after { content:""; position:absolute; left:50%; top:50%; width:12px; height:1.75px; margin:-.9px 0 0 -6px; background:currentColor; transition:transform .35s; }
   .faq summary i::after { transform:rotate(90deg); }
-  .faq details[open] summary i { background:var(--braise); color:#121212; box-shadow:none; }
+  .faq details[open] summary i { background:var(--vermillon); color:#fff; box-shadow:none; }
   .faq details[open] summary i::after { transform:rotate(0); }
-  .faq .rep { padding:0 56px 26px 0; font-size:16.5px; color:var(--doux); max-width:44em; }
+  .faq .rep { padding:0 60px 28px 0; font-size:17px; line-height:1.6; color:var(--encre-doux); }
   .faq .rep p { margin:0; }
 
   /* ---------- 8 · Dernier appel + footer, dans le même dégradé ---------- */
-  .final { position:relative; margin-top:clamp(90px,12vw,150px); background:linear-gradient(180deg,#0D0B0A 0%,#170E0A 14%,#2E140B 30%,#55200F 48%,#842A13 66%,#AE3819 82%,#D24A22 100%); overflow:hidden; }
+  .final { position:relative; background:linear-gradient(180deg,#0D0B0A 0%,#170E0A 14%,#2E140B 30%,#55200F 48%,#842A13 66%,#AE3819 82%,#D24A22 100%); overflow:hidden; }
   .final::before { content:""; position:absolute; left:50%; bottom:-20%; width:140%; height:60%; margin-left:-70%; border-radius:50%; background:radial-gradient(closest-side,rgba(255,170,130,.5),rgba(255,106,61,.2) 45%,transparent); animation:souffle 14s ease-in-out infinite; pointer-events:none; }
-  .appel { position:relative; z-index:1; text-align:center; padding:clamp(40px,6vw,80px) var(--g) clamp(90px,10vw,130px); }
+  .appel { position:relative; z-index:1; text-align:center; padding:clamp(110px,13vw,170px) var(--g) clamp(90px,10vw,130px); }
   .appel h2 { margin:0 auto; max-width:14em; font-size:clamp(40px,6vw,86px); }
+  .appel h2 em { font-style:normal; color:var(--braise); }
   .appel p { margin:20px auto 0; max-width:32em; font-size:clamp(16px,1.4vw,19px); color:var(--doux); }
   .appel .btn { margin-top:34px; }
   .final .hwf { position:relative; z-index:1; background:transparent !important; border-top:0 !important; }
 
-  /* ---------- Mobile ---------- */
-  @media (max-width:980px) {
-    .etapes { grid-template-columns:1fr 1fr; } .fleche { display:none; }
-    .preuve-grille, .duo, .pourqui { grid-template-columns:1fr; }
+  /* ---------- Tablette ---------- */
+  @media (max-width:1080px) {
+    .frise { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:22px; margin-left:calc(-1 * var(--g)); margin-right:calc(-1 * var(--g)); padding:0 var(--g) 8px; scrollbar-width:none; }
+    .frise::-webkit-scrollbar { display:none; }
+    .pas { flex:0 0 min(78%,330px); scroll-snap-align:start; scroll-margin-left:var(--g); }
+    .noeud::before { right:-22px; }
+    .glisse { display:flex; align-items:center; gap:8px; margin-top:22px; font-size:13.5px; font-weight:600; color:var(--encre-faible); }
+    .glisse svg { width:16px; height:16px; animation:pousse 1.6s ease-in-out infinite; }
+    @keyframes pousse { 50% { transform:translateX(5px); } }
   }
+  /* ---------- Mobile ---------- */
   @media (max-width:760px) {
     .head nav { display:none; } header { height:64px; } .head .btn { height:40px; padding:0 16px; font-size:14px; }
-    .hero { min-height:0; } .hero main { flex:none; padding:104px var(--g) 56px; }
+    .hero { min-height:0; } .hero main { flex:none; padding:104px var(--g) 64px; }
     .sur { font-size:10.5px; letter-spacing:.12em; max-width:26em; margin:0 auto; text-wrap:balance; }
     h1 br { display:none; }
     .promesse { font-size:16px; line-height:1.5; max-width:22em; } .promesse .pc { display:none; } .promesse .mob { display:inline; }
     .boutons { flex-direction:column; margin-top:24px; gap:12px; } .preuve-h { font-size:14px; } .preuve-h b { font-size:17px; }
-    .clients p { font-size:11px; letter-spacing:.1em; text-wrap:balance; }
-    .bloc { padding-top:76px; }
-    .etapes { grid-template-columns:1fr; margin-top:36px; } .etape { padding:22px; } .etape .ico { margin:16px 0; }
-    .preuve-grille, .duo, .pourqui { margin-top:36px; }
-    .carte, .col, .pq { padding:22px; border-radius:20px; }
-    .videos { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin:16px calc(-1 * var(--g)) 0; padding:0 var(--g) 6px; gap:12px; scrollbar-width:none; }
-    .videos::-webkit-scrollbar { display:none; }
-    .video { flex:0 0 72%; scroll-snap-align:center; }
-    .col--nous ul { grid-template-columns:1fr; }
-    .zero { grid-template-columns:1fr; } .zero div { border-left:0; border-top:1px solid var(--ligne); padding:20px 22px; } .zero div:first-child { border-top:0; }
-    .faq summary { padding:20px 0; } .faq .rep { padding-right:0; }
+    .bande { padding:15px 0; } .bande .it { padding:0 18px; gap:9px; }
+    .sec { padding-top:84px; padding-bottom:88px; }
+    .methode-tete { grid-template-columns:1fr; gap:16px; }
+    .vis { height:300px; }
+    .bento { grid-template-columns:1fr 1fr; grid-auto-rows:150px; grid-template-rows:auto; gap:10px; grid-template-areas:"c c" "v1 p1" "v1 p2" "v3 v3" "v2 p3"; }
+    .case--courbe { padding:20px; } .courbe-tete .hausse { margin-right:0; margin-top:28px; }
+    .case--video { padding:14px; } .case--video .play { width:50px; height:50px; margin:-25px 0 0 -25px; }
+    .modele { grid-template-columns:1fr; gap:44px; }
+    .vous { margin-top:32px; }
+    .nous li span { display:none; }
+    .zero { border-radius:24px; flex-direction:column; gap:8px; padding:24px; } .zero i { display:none; }
+    .tags-bloc { grid-template-columns:1fr; gap:16px; } .tags-lib { padding-top:0; }
+    .tag { padding:11px 16px 11px 12px; } .tag i { width:22px; height:22px; font-size:11px; }
+    .faq-grille { grid-template-columns:1fr; gap:36px; } .faq-gauche { position:static; }
+    .faq summary { padding:21px 0; } .faq .rep { padding-right:0; font-size:16px; }
     .final .hwf { height:calc(290px + 72vw) !important; }
     .final .hwf-top { row-gap:14px !important; padding-top:8px !important; }
   }
@@ -221,142 +297,160 @@
   </main>
 </section>
 
-<!-- 2 · Bande clients -->
-<section class="clients trou" aria-label="Nos clients">
-  <p>Ils monétisent déjà leur audience avec nous</p>
-  <div class="defile"><div class="piste" id="piste"></div></div>
-</section>
 
-<!-- 3 · Comment ça marche -->
-<section id="methode"><div class="bloc">
-  <p class="etiq rv">Comment ça marche</p>
-  <h2 class="rv">De l'appel à <em>l'encaissement.</em></h2>
-  <p class="chapo rv">Quatre étapes, et vous n'intervenez que sur une seule.</p>
-  <div class="etapes">
-    <article class="etape rv">
-      <span class="num">01</span>
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+<!-- 2 · Bande clients -->
+<section class="bande trou" aria-label="Ce que nos clients ont généré"><div class="piste" id="piste"></div></section>
+
+<!-- 3 · Comment ça marche (crème) -->
+<section class="sec clair" id="methode"><div class="in">
+  <div class="methode-tete">
+    <h2 class="rv">De l'appel à l'encaissement, en quatre temps.</h2>
+    <p class="chapo rv">Vous n'intervenez que sur une seule étape. Tout le reste, c'est notre équipe.</p>
+  </div>
+  <div class="frise">
+    <article class="pas rv">
+      <div class="vis">
+        <div class="m-cal" aria-hidden="true">
+          <b>Appel découverte</b><small>30 min · en visio</small>
+          <div class="m-jours"><span>Lun<b>8</b></span><span class="on">Mar<b>9</b></span><span>Mer<b>10</b></span><span>Jeu<b>11</b></span><span>Ven<b>12</b></span></div>
+          <div class="m-creneaux"><span>10:00</span><span class="on">14:00</span><span>16:30</span></div>
+          <div class="m-ok">Confirmer l'appel</div>
+        </div>
+      </div>
+      <div class="noeud"><i></i></div>
+      <span class="quand">Jour 1</span>
       <h3>On s'appelle</h3>
       <p>On découvre votre audience et on vérifie ensemble que ça peut marcher.</p>
-      <span class="quand">Jour 1</span>
     </article>
-    <article class="etape rv">
-      <span class="num">02</span>
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></div>
+    <article class="pas rv">
+      <div class="vis" aria-hidden="true">
+        <div class="m-fen m-fen--tunnel"><div class="barre"><i></i><i></i><i></i></div><span class="etq">Tunnel</span><div class="corps"><div class="l gros"></div><div class="l"></div><div class="l" style="width:70%"></div><div class="bt"></div></div></div>
+        <div class="m-fen m-fen--espace"><div class="barre"><i></i><i></i><i></i></div><span class="etq">Espace membre</span><div class="corps">
+          <div class="m-mod"><i class="ok"></i>Module 1</div><div class="m-mod"><i class="ok"></i>Module 2</div><div class="m-mod"><i></i>Module 3</div><div class="m-mod"><i></i>Bonus</div>
+        </div></div>
+      </div>
+      <div class="noeud"><i></i></div>
+      <span class="quand">Prêt en <span class="trou-txt" data-config="delaiLancement">[X jours]</span></span>
       <h3>On monte tout</h3>
       <p>L'offre, le tunnel de vente et l'espace membre. Vous validez, on construit.</p>
-      <span class="quand">Prêt en <span class="trou-txt" data-config="delaiLancement">[X jours]</span></span>
     </article>
-    <article class="etape rv">
-      <span class="num">03</span>
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h3l5 4V5L8 9H5a1 1 0 0 0-1 1z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg></div>
+    <article class="pas pas--vous rv">
+      <div class="vis">
+        <div class="m-tel" aria-hidden="true"><div class="m-story trou">
+          <div class="m-prog"><i></i><i></i><i></i></div>
+          <div class="m-qui"><i></i>votre_compte</div>
+          <div class="m-legende">Je vous présente mon nouveau programme 👇</div>
+          <span class="m-lien">↗ Réserver ma place</span>
+        </div></div>
+      </div>
+      <div class="noeud"><i></i></div>
+      <span class="quand">Votre seule étape</span>
       <h3>Vous lancez</h3>
       <p>Quelques stories ou un live auprès de votre audience. C'est tout ce qu'on vous demande.</p>
-      <span class="quand">Votre seule étape</span>
     </article>
-    <article class="etape etape--fin rv">
-      <span class="num">04</span>
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+    <article class="pas rv">
+      <div class="vis" aria-hidden="true">
+        <div class="m-crm">
+          <div class="t">Prospects<span>cette semaine</span></div>
+          <div class="m-ligne"><span class="av">JL</span>Prospect<span class="st st--vendu">Vendu</span></div>
+          <div class="m-ligne"><span class="av">SM</span>Prospect<span class="st st--rappel">Rappelé</span></div>
+          <div class="m-ligne"><span class="av">AK</span>Prospect<span class="st st--vendu">Vendu</span></div>
+          <div class="m-ligne"><span class="av">CB</span>Prospect<span class="st st--appel">Appel prévu</span></div>
+        </div>
+        <div class="m-toast"><i>✓</i>Vente conclue</div>
+      </div>
+      <div class="noeud"><i></i></div>
+      <span class="quand">Chaque semaine</span>
       <h3>Nos closers vendent, vous encaissez</h3>
       <p>Chaque prospect est rappelé par notre équipe. Les ventes tombent, vous touchez votre part.</p>
-      <span class="quand">Chaque semaine</span>
     </article>
   </div>
+  <p class="glisse">Faites glisser <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></p>
 </div></section>
 
-<!-- 4 · La preuve -->
-<section id="preuve"><div class="bloc">
-  <p class="etiq rv">La preuve</p>
-  <h2 class="rv">Des chiffres, <em>pas des promesses.</em></h2>
-  <p class="chapo rv">Ce que nos clients ont réellement encaissé, avec leurs paiements et leurs mots.</p>
-  <div class="preuve-grille">
-    <div class="carte trou rv">
+<!-- 4 · La preuve (noir) -->
+<section class="sec" id="preuve"><div class="in">
+  <div class="preuve-tete">
+    <h2 class="rv">Des chiffres, pas des promesses.</h2>
+    <p class="chapo rv">Ce que nos clients ont réellement encaissé, avec leurs paiements et leurs mots.</p>
+  </div>
+  <div class="bento">
+    <div class="case case--courbe trou rv">
       <div class="courbe-tete">
-        <div><small>Généré pour nos clients</small><strong id="totalCourbe">+600K$</strong></div>
+        <div><small>Généré pour nos clients</small><strong>+600K$</strong></div>
         <span class="hausse">en 3 mois</span>
       </div>
       <svg class="courbe" id="courbe" viewBox="0 0 600 250" aria-label="Courbe de croissance du chiffre généré"></svg>
       <span class="filigrane">DONNÉES D'EXEMPLE</span>
     </div>
-    <div class="carte paiements trou rv">
-      <h3>Captures de paiements</h3>
-      <div class="captures"><div class="capture">Capture<br>de paiement</div><div class="capture">Capture<br>de paiement</div><div class="capture">Capture<br>de paiement</div></div>
-    </div>
+    <a class="case case--video case--v1 trou rv" href="#" aria-label="Lire le témoignage vidéo"><span class="play"><svg viewBox="0 0 24 24" fill="#F4F2EE"><path d="M7 4v16l13-8z"/></svg></span><b>Prénom</b><span>Créateur · niche</span></a>
+    <div class="case case--paie case--p1 trou rv"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Capture de paiement</div></div>
+    <div class="case case--paie case--p2 trou rv"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Capture de paiement</div></div>
+    <a class="case case--video case--v3 trou rv" href="#" aria-label="Lire le témoignage vidéo"><span class="play"><svg viewBox="0 0 24 24" fill="#F4F2EE"><path d="M7 4v16l13-8z"/></svg></span><b>Prénom</b><span>Infopreneur · niche</span></a>
+    <a class="case case--video case--v2 trou rv" href="#" aria-label="Lire le témoignage vidéo"><span class="play"><svg viewBox="0 0 24 24" fill="#F4F2EE"><path d="M7 4v16l13-8z"/></svg></span><b>Prénom</b><span>Créatrice · niche</span></a>
+    <div class="case case--paie case--p3 trou rv"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Capture de paiement</div></div>
   </div>
-  <div class="temoins rv">
-    <div class="carte trou">
-      <h3>Ils en parlent mieux que nous</h3>
-      <div class="videos">
-        <a class="video" href="#" aria-label="Lire le témoignage vidéo"><span class="play"><svg viewBox="0 0 24 24" fill="#F4F2EE"><path d="M7 4v16l13-8z"/></svg></span><b>Prénom</b><span>Créateur · niche</span></a>
-        <a class="video" href="#" aria-label="Lire le témoignage vidéo"><span class="play"><svg viewBox="0 0 24 24" fill="#F4F2EE"><path d="M7 4v16l13-8z"/></svg></span><b>Prénom</b><span>Infopreneur · niche</span></a>
-        <a class="video" href="#" aria-label="Lire le témoignage vidéo"><span class="play"><svg viewBox="0 0 24 24" fill="#F4F2EE"><path d="M7 4v16l13-8z"/></svg></span><b>Prénom</b><span>Créatrice · niche</span></a>
+</div></section>
+
+<!-- 5 · Le modèle (crème) -->
+<section class="sec clair" id="modele"><div class="in">
+  <div class="modele">
+    <div>
+      <h2 class="rv">Vous avez l'audience. On fait le reste.</h2>
+      <p class="chapo rv">Qui fait quoi, et comment on est payés.</p>
+      <div class="vous rv">
+        <div class="qui-lib">Vous <span>2 choses</span></div>
+        <ul><li>Votre audience</li><li>Quelques stories ou un live</li></ul>
       </div>
     </div>
+    <div class="nous rv">
+      <div class="qui-lib">Nous <span>6 choses</span></div>
+      <ol>
+        <li><b>L'offre</b><span>construite avec vous</span></li>
+        <li><b>Le tunnel de vente</b><span>de la story au paiement</span></li>
+        <li><b>L'espace membre</b><span>pour vos clients</span></li>
+        <li><b>L'équipe de closers</b><span>qui rappelle chaque prospect</span></li>
+        <li><b>Le CRM</b><span>chaque lead suivi</span></li>
+        <li><b>Le suivi des ventes</b><span>chaque semaine</span></li>
+      </ol>
+    </div>
   </div>
+  <div class="zero rv"><span>0 avance</span><i></i><span>0 frais fixe</span><i></i><span>Un pourcentage sur ce qu'on vous fait gagner</span></div>
 </div></section>
 
-<!-- 5 · Le modèle -->
-<section id="modele"><div class="bloc">
-  <p class="etiq rv">Le modèle</p>
-  <h2 class="rv">Vous avez l'audience. <em>On fait le reste.</em></h2>
-  <p class="chapo rv">Qui fait quoi, et comment on est payés.</p>
-  <div class="duo">
-    <div class="col col--vous rv">
-      <h3>Vous <small>votre part</small></h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Votre audience</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Quelques stories ou un live</li>
-      </ul>
-    </div>
-    <div class="col col--nous rv">
-      <h3>Nous <small>tout le reste</small></h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>L'offre</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Le tunnel de vente</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>L'espace membre</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>L'équipe de closers</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Le CRM</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Le suivi des ventes</li>
-      </ul>
+<!-- 6 · Pour qui (noir) -->
+<section class="sec" id="pourqui"><div class="in">
+  <div class="pourqui-tete">
+    <h2 class="rv">On ne travaille pas avec tout le monde.</h2>
+    <p class="chapo rv">Pour que ça marche, il faut une audience qui vous fait confiance. Voici ce qu'on regarde.</p>
+  </div>
+  <div class="tags-bloc rv">
+    <div class="tags-lib">C'est pour vous si…<small>tout ou presque coché</small></div>
+    <div class="tags">
+      <span class="tag trou"><i>✓</i><span class="trou-txt">[Taille d'audience minimale]</span></span>
+      <span class="tag trou"><i>✓</i><span class="trou-txt">[Engagement ou vues moyennes]</span></span>
+      <span class="tag trou"><i>✓</i><span class="trou-txt">[Niches qui fonctionnent]</span></span>
+      <span class="tag"><i>✓</i><span>Votre audience vous fait confiance</span></span>
+      <span class="tag"><i>✓</i><span>Vous êtes prêt à faire quelques stories</span></span>
     </div>
   </div>
-  <div class="zero rv">
-    <div><b><em>0</em> avance</b><span>Vous ne sortez rien de votre poche.</span></div>
-    <div><b><em>0</em> frais fixe</b><span>Pas d'abonnement, pas de forfait.</span></div>
-    <div><b><em>%</em> sur vos gains</b><span>On prend un pourcentage sur ce qu'on vous fait gagner.</span></div>
-  </div>
-</div></section>
-
-<!-- 6 · Pour qui -->
-<section id="pourqui"><div class="bloc">
-  <p class="etiq rv">Pour qui</p>
-  <h2 class="rv">On ne travaille pas <em>avec tout le monde.</em></h2>
-  <p class="chapo rv">Pour que ça marche, il faut une audience qui vous fait confiance. Voici ce qu'on regarde.</p>
-  <div class="pourqui">
-    <div class="pq pq--oui trou rv">
-      <h3>C'est pour vous si…</h3>
-      <ul>
-        <li><i>✓</i><span><span class="trou-txt">[Critère : taille d'audience minimale]</span></span></li>
-        <li><i>✓</i><span><span class="trou-txt">[Critère : engagement ou vues moyennes]</span></span></li>
-        <li><i>✓</i><span><span class="trou-txt">[Critère : niches qui fonctionnent]</span></span></li>
-        <li><i>✓</i><span>Votre audience vous fait confiance et vous écoute</span></li>
-      </ul>
-    </div>
-    <div class="pq pq--non trou rv">
-      <h3>Ce n'est pas pour vous si…</h3>
-      <ul>
-        <li><i>✕</i><span><span class="trou-txt">[Critère : en dessous de la taille minimale]</span></span></li>
-        <li><i>✕</i><span>Vous ne voulez jamais parler de l'offre à votre audience</span></li>
-        <li><i>✕</i><span><span class="trou-txt">[Critère : niches exclues]</span></span></li>
-      </ul>
+  <div class="tags-bloc tags--non rv">
+    <div class="tags-lib">Pas pour vous si…</div>
+    <div class="tags">
+      <span class="tag trou"><i>✕</i><span class="trou-txt">[En dessous de la taille minimale]</span></span>
+      <span class="tag"><i>✕</i><span>Vous ne voulez jamais parler de l'offre</span></span>
+      <span class="tag trou"><i>✕</i><span class="trou-txt">[Niches exclues]</span></span>
     </div>
   </div>
 </div></section>
 
-<!-- 7 · FAQ -->
-<section id="faq"><div class="bloc">
-  <p class="etiq rv">FAQ</p>
-  <h2 class="rv">Vos questions, <em>nos réponses.</em></h2>
+<!-- 7 · FAQ (crème) -->
+<section class="sec clair" id="faq"><div class="in faq-grille">
+  <div class="faq-gauche">
+    <h2 class="rv">Vos questions, nos réponses.</h2>
+    <p class="rv">Une autre question ? On y répond pendant l'appel.</p>
+    <a class="btn btn--encre rv" href="../../reserver.html">Réserver un appel <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
   <div class="faq rv">
     <details><summary>Je dois avancer de l'argent ?<i></i></summary><div class="rep"><p>Non. Zéro avance, zéro frais fixe. On est payés uniquement sur ce qu'on vous fait gagner.</p></div></details>
     <details><summary>Combien vous prenez ?<i></i></summary><div class="rep"><p>Un pourcentage sur ce qu'on vous fait gagner, fixé à l'appel selon votre audience. Zéro avance, zéro frais fixe.</p></div></details>
@@ -381,11 +475,10 @@
 <script>
 // ============ À COMPLÉTER : remplacer par les vrais éléments ============
 var CONFIG = {
-  // Bande clients : photo (chemin), prénom, chiffre généré — avec leur accord
+  // Bande clients : prénom + chiffre généré (avec leur accord)
   clients: [
-    { photo: '', prenom: 'Prénom', chiffre: '+— K$' }, { photo: '', prenom: 'Prénom', chiffre: '+— K$' },
-    { photo: '', prenom: 'Prénom', chiffre: '+— K$' }, { photo: '', prenom: 'Prénom', chiffre: '+— K$' },
-    { photo: '', prenom: 'Prénom', chiffre: '+— K$' }, { photo: '', prenom: 'Prénom', chiffre: '+— K$' }
+    { prenom: 'Prénom', chiffre: '+—K$' }, { prenom: 'Prénom', chiffre: '+—K$' }, { prenom: 'Prénom', chiffre: '+—K$' },
+    { prenom: 'Prénom', chiffre: '+—K$' }, { prenom: 'Prénom', chiffre: '+—K$' }, { prenom: 'Prénom', chiffre: '+—K$' }
   ],
   // Courbe de croissance : chiffre cumulé (en K$) par période — DONNÉES D'EXEMPLE
   courbe: { libelles: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12'], valeurs: [8, 22, 41, 70, 104, 148, 196, 258, 330, 410, 502, 600] }
@@ -393,13 +486,9 @@ var CONFIG = {
 // ========================================================================
 
 (function () {
-  // Bande clients (doublée pour un défilement sans couture)
-  var piste = document.getElementById('piste'), html = '';
-  CONFIG.clients.concat(CONFIG.clients).forEach(function (c, i) {
-    var photo = c.photo ? '<img class="photo" src="' + c.photo + '" alt="">' : '<span class="photo">photo</span>';
-    html += '<div class="client"' + (i >= CONFIG.clients.length ? ' aria-hidden="true"' : '') + '>' + photo + '<div><b>' + c.prenom + '</b><span>' + c.chiffre + ' générés</span></div></div>';
-  });
-  piste.innerHTML = html;
+  // Ruban clients (deux copies pour un défilement sans couture)
+  var un = CONFIG.clients.map(function (c) { return '<span class="it"><b>' + c.prenom + '</b><em>' + c.chiffre + '</em><small>générés</small></span><i class="sep"></i>'; }).join('');
+  document.getElementById('piste').innerHTML = un + '<span aria-hidden="true" style="display:contents">' + un + '</span>';
 
   // Courbe
   var svg = document.getElementById('courbe'), v = CONFIG.courbe.valeurs, L = CONFIG.courbe.libelles;
@@ -424,23 +513,26 @@ var CONFIG = {
     p.style.transition = 'opacity .4s 1.7s'; p.style.opacity = 1; h.style.transition = 'opacity .4s 1.7s'; h.style.opacity = .25;
   }
 
-  // Apparitions au défilement
+  // Apparitions au défilement, en cascade dans un même groupe
   var io = new IntersectionObserver(function (en) {
     en.forEach(function (e) {
       if (!e.isIntersecting) return;
       e.target.classList.add('vu'); io.unobserve(e.target);
-      if (e.target.querySelector && e.target.querySelector('#courbe')) dessineCourbe();
+      if (e.target.querySelector('#courbe')) dessineCourbe();
     });
-  }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.rv').forEach(function (el, i) { el.style.transitionDelay = (el.parentElement.querySelectorAll('.rv').length > 1 ? (Array.prototype.indexOf.call(el.parentElement.children, el) % 4) * 0.07 : 0) + 's'; io.observe(el); });
+  }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.rv').forEach(function (el) {
+    var freres = Array.prototype.filter.call(el.parentElement.children, function (x) { return x.classList.contains('rv'); });
+    el.style.transitionDelay = (freres.indexOf(el) % 6) * 0.07 + 's'; io.observe(el);
+  });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) dessineCourbe();
 
-  // En-tête qui se fige avec un fond flou après le héros
+  // En-tête avec fond flou dès qu'on quitte le haut
   var entete = document.getElementById('entete');
   function colle() { entete.classList.toggle('colle', scrollY > 40); }
   addEventListener('scroll', colle, { passive: true }); colle();
 
-  // Une seule question ouverte à la fois dans la FAQ
+  // Une seule question ouverte à la fois
   document.querySelectorAll('.faq details').forEach(function (d) {
     d.addEventListener('toggle', function () { if (d.open) document.querySelectorAll('.faq details').forEach(function (o) { if (o !== d) o.open = false; }); });
   });
