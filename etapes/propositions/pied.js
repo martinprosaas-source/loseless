@@ -57,7 +57,7 @@ var PIED_HTML = "\n  <canvas aria-hidden=\"true\"></canvas>\n  <span class=\"hwf
 
   function dessine(t) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = FOND; ctx.fillRect(0, 0, w, h);
+    if (FOND === 'transparent') ctx.clearRect(0, 0, w, h); else { ctx.fillStyle = FOND; ctx.fillRect(0, 0, w, h); }
     var r = reduit ? 0 : RAYON, age = onde.t < 0 ? 1e9 : t - onde.t, rr = age * .9, bouge = false;
     for (var i = 0; i < n; i++) {
       var j = i * 8, x = points[j], y = points[j + 1], vx = points[j + 2], vy = points[j + 3], hx = points[j + 4], hy = points[j + 5];
