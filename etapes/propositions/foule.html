@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loseless · Héros « la foule »</title>
+<title>Loseless · Héros « le téléphone »</title>
 <link rel="icon" href="../../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap">
@@ -51,17 +51,38 @@
   .apparait:nth-of-type(2) { animation-delay:.1s; } .apparait:nth-of-type(3) { animation-delay:.2s; } .apparait:nth-of-type(4) { animation-delay:.3s; } .apparait:nth-of-type(5) { animation-delay:.4s; }
   @keyframes monte { from { opacity:0; transform:translateY(16px); } }
 
-  /* Le champ : votre audience, une mer de points */
-  .champ { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
-  .hero::after { content:""; position:absolute; inset:auto 0 0; height:90px; background:linear-gradient(transparent,var(--nuit)); z-index:4; pointer-events:none; }
-  main { padding-bottom:clamp(220px,36vh,380px); }
+  /* Le téléphone qui encaisse */
+  main { padding-bottom:clamp(250px,38vh,360px); }
+  .scene { position:absolute; left:0; right:0; bottom:0; height:clamp(250px,38vh,360px); z-index:3; pointer-events:none; }
+  .scene::before { content:""; position:absolute; left:50%; bottom:-260px; width:900px; height:520px; margin-left:-450px; border-radius:50%; background:radial-gradient(closest-side,rgba(210,64,28,.42),rgba(210,64,28,0)); filter:blur(20px); }
+  .hero::after { content:""; position:absolute; inset:auto 0 0; height:70px; background:linear-gradient(transparent,var(--nuit)); z-index:4; pointer-events:none; }
+  .tel { position:absolute; left:50%; top:26px; width:340px; height:720px; margin-left:-170px; border-radius:58px; padding:11px; background:linear-gradient(160deg,#3a3330,#141110 40%,#221d1a);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12), 0 0 0 1px #000, 0 -30px 90px -30px rgba(255,106,61,.45); will-change:transform; }
+  .tel.bzz { animation:bzz .42s; }
+  @keyframes bzz { 20% { transform:translateX(-2px) rotate(-.6deg); } 40% { transform:translateX(2px) rotate(.6deg); } 60% { transform:translateX(-1.5px); } 80% { transform:translateX(1px); } }
+  .ecran { position:relative; height:100%; border-radius:48px; overflow:hidden; padding:54px 14px 0;
+    background:radial-gradient(120% 70% at 20% 0%,#B8401E 0%,#5A2414 38%,transparent 70%),radial-gradient(90% 60% at 100% 40%,#7A2E16 0%,transparent 60%),#120E0C; }
+  .ilot { position:absolute; left:50%; top:12px; width:108px; height:32px; margin-left:-54px; border-radius:20px; background:#000; }
+  .date { text-align:center; font-size:14px; font-weight:600; color:rgba(255,240,230,.82); }
+  .heure { text-align:center; font-size:58px; line-height:1; font-weight:700; letter-spacing:-.03em; color:rgba(255,244,236,.9); margin-top:2px; }
+  .widget { margin:10px auto 0; display:flex; align-items:baseline; justify-content:center; gap:8px; font-size:13px; color:rgba(255,240,230,.7); }
+  .widget b { font-size:19px; color:#fff; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .notifs { margin-top:14px; display:flex; flex-direction:column; }
+  .n { display:grid; grid-template-rows:1fr; transition:grid-template-rows .55s cubic-bezier(.2,.9,.25,1), opacity .4s; }
+  .n > div { overflow:hidden; }
+  .n.entre { grid-template-rows:0fr; opacity:0; }
+  .carte { display:flex; gap:11px; align-items:flex-start; margin-bottom:8px; padding:11px 13px 12px; border-radius:22px; background:rgba(38,28,24,.55); -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); transform-origin:50% 0; transition:transform .55s cubic-bezier(.2,.9,.25,1); }
+  .n.entre .carte { transform:scale(.92) translateY(-10px); }
+  .ico { flex:0 0 38px; height:38px; border-radius:10px; background:#D2401C; display:grid; place-items:center; }
+  .ico svg { width:22px; height:22px; }
+  .txt { flex:1; min-width:0; font-size:14px; line-height:1.3; color:#fff; text-align:left; }
+  .txt .l0 { display:flex; justify-content:space-between; gap:8px; font-size:11.5px; letter-spacing:.04em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:1px; }
+  .txt .l0 span { text-transform:none; letter-spacing:0; white-space:nowrap; }
+  .txt .l1 { font-weight:600; white-space:nowrap; }
+  .txt .l2 { color:rgba(255,255,255,.72); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
-  .compteur { position:absolute; z-index:210; right:var(--g); bottom:22px; font-size:13px; color:var(--faible); letter-spacing:.04em; }
-  .compteur b { color:var(--texte); font-weight:600; font-variant-numeric:tabular-nums; }
-  .note { position:absolute; z-index:210; left:var(--g); bottom:22px; font:600 22px/1 "Caveat",cursive; color:var(--doux); transform:rotate(-3deg); }
-  .note::after { content:" ↘"; color:var(--braise); }
-
-  @media (max-width:760px) { .head nav { display:none; } main { padding-bottom:clamp(230px,40vh,340px); } h1 br { display:none; } .boutons { flex-direction:column; } .note { display:none; } }
+  @media (max-width:760px) { .head nav { display:none; } main { padding:92px var(--g) 270px; } .sur { display:none; } h1 { margin-top:14px; } .promesse { font-size:16px; margin-top:18px; } .boutons { margin-top:20px; gap:12px; } .preuve { font-size:14px; } .preuve b { font-size:17px; } .scene { height:270px; } .tel { top:16px; width:300px; height:640px; margin-left:-150px; border-radius:52px; } .ecran { padding-top:52px; } .heure, .date { display:none; } .widget { margin-top:0; } .notifs { margin-top:10px; } h1 br { display:none; } .boutons { flex-direction:column; } }
   @media (prefers-reduced-motion:reduce) { .orbe, .apparait, .souligne path, .dit i { animation:none !important; } .souligne path { stroke-dashoffset:0; } }
 </style>
 </head>
@@ -85,9 +106,15 @@
     </div>
   </main>
 
-  <canvas class="champ" id="champ" aria-hidden="true"></canvas>
-  <p class="note" aria-hidden="true">votre audience</p>
-  <p class="compteur" aria-live="off"><b id="nbVendus">0</b> ventes depuis votre arrivée</p>
+  <div class="scene" aria-hidden="true">
+    <div class="tel" id="tel"><div class="ecran">
+      <div class="ilot"></div>
+      <div class="date" id="date">samedi 12 décembre</div>
+      <div class="heure" id="heure">21:34</div>
+      <div class="widget">Encaissé aujourd'hui <b id="jour">4 485 $</b></div>
+      <div class="notifs" id="notifs"></div>
+    </div></div>
+  </div>
 </section>
 
 <footer class="hwf" id="pied" data-fond="#0D0B0A"></footer>
@@ -95,155 +122,63 @@
 <script>
 (function () {
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hero = document.querySelector('.hero'), boutons = document.querySelector('.boutons');
-  var cv = document.getElementById('champ'), cx = cv.getContext('2d');
-  var nb = document.getElementById('nbVendus'), vendus = 0;
-  var W, H, DPR, hy, F, S, ZN = 1, ZF = 9, RANGE = ZF - ZN, ROWS, mobile;
-  var off = 0, allumes = [], braises = [], ondes = [], etiquette = null;
-  var px = -9999, py = -9999, ppx = -9999, ppy = -9999, actif = true;
+  // Exemples de ventes affichées (à ajuster : offres et montants réels)
+  var VENTES = [
+    ['Nouvelle vente', 1997, 'Accompagnement 3 mois, payé en une fois'],
+    ['Nouvelle vente', 2490, 'Programme Elite, paiement en 3 fois'],
+    ['Nouvelle vente', 997,  'Formation + coaching de groupe'],
+    ['Nouvelle vente', 3500, 'Accompagnement privé 6 mois'],
+    ['Nouvelle vente', 1497, 'Programme complet, appel de 41 min'],
+    ['Nouvelle vente', 2997, 'Mastermind, paiement en une fois']
+  ];
+  var ANNEAU = '<svg viewBox="0 0 24 24" fill="none"><path d="M17.6 6.4A8 8 0 1 0 20 12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="19.2" cy="5.2" r="2.6" fill="#fff"/></svg>';
+  var tel = document.getElementById('tel'), liste = document.getElementById('notifs'), jour = document.getElementById('jour');
+  var total = 4485, affiche = 4485, idx = 0;
+  function fmt(n) { return Math.round(n).toLocaleString('fr-FR').replace(/ | /g, ' ') + ' $'; }
 
-  function taille() {
-    var r = hero.getBoundingClientRect();
-    DPR = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; mobile = W < 760;
-    cv.width = W * DPR; cv.height = H * DPR;
-    var bas = boutons.getBoundingClientRect().bottom - r.top;
-    hy = Math.max(bas + (mobile ? 14 : 18), H * .45);   // l'horizon du champ, sous le bouton
-    F = (H - hy) * 1.08;
-    S = mobile ? .13 : .1;                                // pas de la grille (monde)
-    ROWS = Math.round(RANGE / S);
+  // heure et date réelles
+  function horloge() {
+    var d = new Date();
+    document.getElementById('heure').textContent = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('date').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   }
+  horloge(); setInterval(horloge, 15000);
 
-  // position écran d'un point (rangée i, colonne j) à l'instant donné
-  function rangee(i) { var u = i * S - off, k = Math.floor(u / RANGE); return { z: ZN + u - k * RANGE, k: k }; }
-  function vague(x, z, t) { return .07 * Math.sin(x * 1.25 + t * .9) * Math.cos(z * .8 - t * .55) + .035 * Math.sin(x * .4 - z * 1.3 + t * .7); }
-  function souleve(sx, sy, t) {
-    var lift = 0, chaud = 0, dx = sx - px, dy = sy - py, d2 = dx * dx + dy * dy, R = mobile ? 90 : 130;
-    if (d2 < R * R) { var q = 1 - Math.sqrt(d2) / R; q *= q; lift += q * 22; chaud += q; }
-    for (var n = 0; n < ondes.length; n++) {
-      var o = ondes[n], age = t - o.t0; if (age > o.vie) continue;
-      var d = Math.hypot(sx - o.x, sy - o.y), front = age * o.v, e = Math.abs(d - front);
-      if (e < 34 && d < o.max) { var w = (1 - e / 34) * (1 - age / o.vie); lift += w * o.force; chaud += w * .8; }
-    }
-    return [lift, Math.min(1, chaud)];
+  function carte(v) {
+    var el = document.createElement('div'); el.className = 'n entre'; el.dataset.t = Date.now();
+    el.innerHTML = '<div><div class="carte"><div class="ico">' + ANNEAU + '</div><div class="txt"><div class="l0">Loseless<span>maintenant</span></div><div class="l1">' + v[0] + ' · ' + fmt(v[1]) + '</div><div class="l2">' + v[2] + '</div></div></div></div>';
+    return el;
   }
-
-  function dessine(t) {
-    cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.clearRect(0, 0, W, H);
-    // lueur à l'horizon (ellipse, sans bord)
-    cx.save(); cx.translate(W / 2, hy + (H - hy) * .3); cx.scale(1, .32);
-    var g = cx.createRadialGradient(0, 0, 0, 0, 0, W * .62);
-    g.addColorStop(0, 'rgba(210,64,28,.2)'); g.addColorStop(1, 'rgba(210,64,28,0)');
-    cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, W * .62, 0, 6.2832); cx.fill(); cx.restore();
-
-    var base = mobile ? 2.3 : 2.6, chauds = [];
-    for (var i = 0; i < ROWS; i++) {
-      var rg = rangee(i), z = rg.z, a = Math.pow(Math.min(1, (ZF - z) / 4.5), 1.6) * Math.min(1, (z - ZN) / .35);
-      if (a <= .02) continue;
-      var r = base / z, demi = (W / 2 + 20) * z / F, j0 = Math.ceil(-demi / S), j1 = Math.floor(demi / S);
-      cx.beginPath();
-      for (var j = j0; j <= j1; j++) {
-        var x = j * S + (i % 2 ? S / 2 : 0), sx = W / 2 + x * F / z, sy = hy + (1 - vague(x, z, t)) * F / z;
-        var sl = souleve(sx, sy, t); sy -= sl[0] / z * 1.4;
-        if (sl[1] > .08) { chauds.push(sx, sy, r * (1 + sl[1] * .8), sl[1] * a); continue; }
-        if (r < 1.1) cx.rect(sx - r, sy - r, r * 2, r * 2); else { cx.moveTo(sx + r, sy); cx.arc(sx, sy, r, 0, 6.2832); }
-      }
-      cx.fillStyle = 'rgba(232,224,212,' + (a * .62).toFixed(3) + ')'; cx.fill();
-    }
-    // points réchauffés par le curseur / les ondes
-    for (var c = 0; c < chauds.length; c += 4) {
-      cx.fillStyle = 'rgba(255,' + Math.round(150 - chauds[c + 3] * 60) + ',' + Math.round(110 - chauds[c + 3] * 60) + ',' + Math.min(1, .5 + chauds[c + 3]).toFixed(3) + ')';
-      cx.beginPath(); cx.arc(chauds[c], chauds[c + 1], chauds[c + 2], 0, 6.2832); cx.fill();
-    }
-
-    // les ventes : points allumés en vermillon
-    allumes = allumes.filter(function (p) { return rangee(p.i).k === p.k; });
-    cx.globalCompositeOperation = 'lighter';
-    allumes.forEach(function (p) {
-      var z = rangee(p.i).z, x = p.j * S + (p.i % 2 ? S / 2 : 0), sx = W / 2 + x * F / z, sy = hy + (1 - vague(x, z, t)) * F / z;
-      sy -= souleve(sx, sy, t)[0] / z * 1.4;
-      p.sx = sx; p.sy = sy;
-      var age = t - p.t0, r = base / z, pouls = age < .9 ? Math.sin(Math.min(1, age / .9) * Math.PI) : 0;
-      if (age < 1.6) {
-        var halo = cx.createRadialGradient(sx, sy, 0, sx, sy, 26 + 40 / z);
-        halo.addColorStop(0, 'rgba(255,106,61,' + (.55 * (1 - age / 1.6)).toFixed(3) + ')'); halo.addColorStop(1, 'rgba(255,106,61,0)');
-        cx.fillStyle = halo; cx.beginPath(); cx.arc(sx, sy, 26 + 40 / z, 0, 6.2832); cx.fill();
-      }
-      var rr = Math.max(1.3, r * (2 + pouls * 2));
-      cx.fillStyle = 'rgba(255,106,61,.18)'; cx.beginPath(); cx.arc(sx, sy, rr * 3, 0, 6.2832); cx.fill();
-      cx.fillStyle = age < .25 ? '#FFB49E' : '#FF6A3D';
-      cx.beginPath(); cx.arc(sx, sy, rr, 0, 6.2832); cx.fill();
-      if (!p.monte && age > .3) { p.monte = true; braises.push({ x: sx, y: sy, vx: (Math.random() - .5) * 14, vy: -(70 + Math.random() * 60), t0: t, vie: 2.4 + Math.random(), ph: Math.random() * 6, trace: [] }); }
+  function ages() {
+    [].forEach.call(liste.children, function (el) {
+      var m = Math.floor((Date.now() - el.dataset.t) / 60000);
+      el.querySelector('.l0 span').textContent = m < 1 ? (Date.now() - el.dataset.t < 20000 ? 'maintenant' : 'il y a 1 min') : 'il y a ' + (m + 1) + ' min';
     });
-    // les braises qui montent vers le titre
-    braises = braises.filter(function (b) { return t - b.t0 < b.vie; });
-    braises.forEach(function (b) {
-      var age = t - b.t0, k = 1 - age / b.vie;
-      b.trace.push(b.x, b.y); if (b.trace.length > 16) b.trace.splice(0, 2);
-      b.x += (b.vx + Math.sin(age * 3 + b.ph) * 16) / 60; b.y += b.vy / 60; b.vy *= .992;
-      for (var n = 0; n < b.trace.length; n += 2) {
-        var q = n / b.trace.length;
-        cx.fillStyle = 'rgba(255,106,61,' + (q * .35 * k).toFixed(3) + ')';
-        cx.beginPath(); cx.arc(b.trace[n], b.trace[n + 1], 1.6 * q + .3, 0, 6.2832); cx.fill();
-      }
-      cx.fillStyle = 'rgba(255,180,158,' + k.toFixed(3) + ')';
-      cx.beginPath(); cx.arc(b.x, b.y, 2.1 * k + .5, 0, 6.2832); cx.fill();
-    });
-    cx.globalCompositeOperation = 'source-over';
-
-    // l'étiquette « Vendu » qui suit un point proche
-    if (etiquette) {
-      var e = etiquette, age = t - e.t0;
-      if (age > 2.2 || allumes.indexOf(e.p) < 0) etiquette = null;
-      else {
-        var o = Math.min(1, age / .25, (2.2 - age) / .35), lx = e.p.sx, ly = e.p.sy - 18 - age * 6;
-        cx.font = '600 13px "Schibsted Grotesk", system-ui, sans-serif';
-        var tw = cx.measureText('Vendu').width + 24;
-        cx.globalAlpha = o; cx.fillStyle = '#D2401C'; cx.beginPath();
-        if (cx.roundRect) cx.roundRect(lx - tw / 2, ly - 28, tw, 28, 14); else cx.rect(lx - tw / 2, ly - 28, tw, 28);
-        cx.fill(); cx.fillStyle = '#FFF'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('Vendu', lx, ly - 13.5); cx.globalAlpha = 1;
-      }
-    }
-    ondes = ondes.filter(function (o) { return t - o.t0 < o.vie; });
   }
-
-  function vente(t) {
-    for (var essai = 0; essai < 20; essai++) {
-      var i = Math.floor(Math.random() * ROWS), rg = rangee(i);
-      if (rg.z < 1.35 || rg.z > 4.6) continue;
-      var demi = (W / 2) * .78 * rg.z / F, j = Math.round((Math.random() * 2 - 1) * demi / S);
-      var p = { i: i, j: j, k: rg.k, t0: t };
-      allumes.push(p); vendus++; nb.textContent = vendus;
-      var x = j * S + (i % 2 ? S / 2 : 0);
-      ondes.push({ x: W / 2 + x * F / rg.z, y: hy + F / rg.z, t0: t, v: 140, vie: .9, max: 120, force: 8 });
-      if (!etiquette && rg.z < 2.4 && Math.random() < .55) etiquette = { p: p, t0: t };
-      return;
-    }
+  function compte() {
+    var de = affiche, a = total, t0 = performance.now();
+    (function pas(t) { var k = Math.min(1, (t - t0) / 900); k = 1 - Math.pow(1 - k, 3); affiche = de + (a - de) * k; jour.textContent = fmt(affiche); if (k < 1) requestAnimationFrame(pas); })(t0);
   }
-
-  hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); ppx = e.clientX - r.left; ppy = e.clientY - r.top; });
-  hero.addEventListener('pointerleave', function () { ppx = ppy = -9999; });
-  hero.addEventListener('pointerdown', function (e) {
-    var r = hero.getBoundingClientRect(), y = e.clientY - r.top;
-    if (y > hy - 20) ondes.push({ x: e.clientX - r.left, y: y, t0: horloge, v: 520, vie: 1.5, max: 9999, force: 26 });
-  });
-  addEventListener('resize', taille);
-  new IntersectionObserver(function (en) { actif = en[0].isIntersecting; }).observe(hero);
-
-  var horloge = 0, avant = performance.now(), prochaine = .9;
-  function boucle(now) {
-    var dt = Math.min(.05, (now - avant) / 1000); avant = now;
-    if (actif) {
-      horloge += dt; off += dt * .22;
-      px += (ppx - px) * (ppx < -999 ? 1 : .18); py += (ppy - py) * (ppy < -999 ? 1 : .18);
-      if (horloge > prochaine) { vente(horloge); prochaine = horloge + (mobile ? .9 : .7) + Math.random() * .7; }
-      dessine(horloge);
-    }
-    requestAnimationFrame(boucle);
+  function vente(sansAnim) {
+    var v = VENTES[idx++ % VENTES.length], el = carte(v);
+    liste.insertBefore(el, liste.firstChild);
+    if (sansAnim) el.classList.remove('entre');
+    else requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove('entre'); }); });
+    while (liste.children.length > 5) liste.removeChild(liste.lastChild);
+    total += v[1];
+    if (sansAnim) { affiche = total; jour.textContent = fmt(total); }
+    else { compte(); tel.classList.remove('bzz'); void tel.offsetWidth; tel.classList.add('bzz'); }
+    ages();
   }
-  taille();
-  if (calme) { for (var n = 0; n < 14; n++) vente(-5); dessine(0); }
-  else requestAnimationFrame(boucle);
-  if (document.fonts) document.fonts.ready.then(taille);
+  // deux ventes déjà là, puis une toutes les ~3 s
+  vente(true); vente(true);
+  if (!calme) { setTimeout(function () { vente(); setInterval(vente, 3200); }, 1400); setInterval(ages, 10000); }
+
+  // le téléphone monte un peu quand on fait défiler
+  var hero = document.querySelector('.hero');
+  addEventListener('scroll', function () {
+    var y = Math.min(scrollY, hero.offsetHeight); tel.style.transform = 'translateY(' + (-y * .35).toFixed(1) + 'px)';
+  }, { passive: true });
 })();
 </script>
 <script src="pied.js"></script>
