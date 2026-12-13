@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless · Héros « éditorial »</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="pied.css">
+<style>
+  :root { --nuit:#0D0B0A; --texte:#F4F2EE; --doux:rgba(244,242,238,.62); --faible:rgba(244,242,238,.4); --trait:rgba(244,242,238,.14); --vermillon:#D2401C; --braise:#FF6A3D; --g:clamp(20px,4vw,48px); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--nuit); color:var(--texte); font:400 16px/1.5 "Schibsted Grotesk",system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+
+  .hero { position:relative; isolation:isolate; min-height:100svh; display:flex; flex-direction:column; overflow:hidden; }
+  .orbe { position:absolute; left:50%; top:-320px; width:1000px; height:760px; margin-left:-500px; border-radius:50%; pointer-events:none; z-index:-2;
+    background:conic-gradient(from 0deg,#FF8A5C,#D2401C,#5A2414,#C9A27C,#FF8A5C); opacity:.22; filter:blur(160px); animation:tourne 22s linear infinite; }
+  @keyframes tourne { to { transform:rotate(360deg); } }
+  .grain { position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.12; mix-blend-mode:overlay; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* Le symbole en filigrane */
+  .filigrane { position:absolute; left:50%; top:46%; width:min(1040px,140vw); aspect-ratio:1; translate:-50% -50%; z-index:-1; pointer-events:none; opacity:.035; animation:tourne 140s linear infinite; }
+  .filigrane svg { display:block; width:100%; height:100%; }
+
+  header { position:relative; z-index:20; height:88px; flex:0 0 auto; }
+  .head { max-width:1320px; height:100%; margin:0 auto; padding:0 var(--g); display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .head img { height:24px; display:block; }
+  .head nav { display:flex; gap:34px; font-size:15px; color:var(--doux); }
+  .head nav a { transition:color .2s; } .head nav a:hover { color:var(--texte); }
+  .btn { display:inline-flex; align-items:center; gap:10px; height:44px; padding:0 20px; border-radius:999px; font-weight:600; font-size:15px; transition:transform .25s, background .25s; }
+  .btn svg { width:16px; height:16px; transition:transform .25s; } .btn:hover svg { transform:translateX(3px); }
+  .btn--plein { background:var(--texte); color:#121212; } .btn--plein:hover { background:#fff; }
+  .btn--grand { height:60px; padding:0 32px; font-size:17px; }
+
+  main { position:relative; z-index:5; flex:1 0 auto; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:12px var(--g) 36px; }
+  .sur { margin:0; font-size:12.5px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--faible); }
+  h1 { margin:22px 0 0; font-size:clamp(44px,6.7vw,108px); line-height:.94; letter-spacing:-.055em; font-weight:800; }
+  .souligne { position:relative; display:inline-block; color:var(--braise); }
+  .souligne svg { position:absolute; left:-2%; bottom:-.15em; width:104%; height:.26em; overflow:visible; }
+  .souligne path { fill:none; stroke:var(--vermillon); stroke-width:6; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; animation:trace 1.1s 1s cubic-bezier(.6,0,.2,1) forwards; }
+  @keyframes trace { to { stroke-dashoffset:0; } }
+  .promesse { margin:34px auto 0; max-width:38em; font-size:clamp(17px,1.45vw,20px); line-height:1.6; color:var(--faible); text-wrap:pretty; }
+  .promesse strong { color:var(--texte); font-weight:600; white-space:nowrap; }
+  .boutons { margin-top:36px; }
+
+  /* La bande des faits */
+  .bande { position:relative; z-index:5; flex:0 0 auto; width:100%; max-width:1320px; margin:0 auto; padding:0 var(--g) clamp(22px,4vh,40px); }
+  .regle { display:flex; align-items:center; gap:22px; font-size:11px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:var(--faible); white-space:nowrap; }
+  .regle i { flex:1; height:1px; background:var(--trait); transform-origin:left; animation:regle 1.4s .5s cubic-bezier(.7,0,.2,1) both; }
+  @keyframes regle { from { transform:scaleX(0); } }
+  .faits { display:grid; grid-template-columns:repeat(3,1fr); margin-top:clamp(18px,3vh,30px); }
+  .fait { padding:0 clamp(16px,2.6vw,40px); border-left:1px solid var(--trait); }
+  .fait:first-child { border-left:0; padding-left:0; }
+  .chiffre { display:block; font-size:clamp(46px,5.6vw,86px); line-height:.9; font-weight:800; letter-spacing:-.055em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .chiffre small { font-size:.62em; letter-spacing:-.03em; color:var(--braise); margin-left:.06em; }
+  .legende { display:block; margin-top:12px; font-size:15px; color:var(--doux); }
+
+  .apparait { animation:monte .9s cubic-bezier(.2,.8,.2,1) both; }
+  .d1 { animation-delay:.08s; } .d2 { animation-delay:.16s; } .d3 { animation-delay:.24s; } .d4 { animation-delay:.36s; } .d5 { animation-delay:.5s; }
+  @keyframes monte { from { opacity:0; transform:translateY(18px); } }
+
+  @media (max-width:760px) {
+    header { height:72px; } .head nav { display:none; } .head .btn { height:40px; padding:0 16px; font-size:14px; }
+    .sur { display:none; }
+    main { padding:4px var(--g) 22px; }
+    h1 { margin-top:0; font-size:clamp(40px,11.4vw,52px); } h1 br { display:none; }
+    .promesse { margin-top:20px; font-size:15.5px; line-height:1.55; }
+    .boutons { margin-top:22px; } .btn--grand { height:54px; padding:0 26px; font-size:16px; }
+    .regle { font-size:9.5px; letter-spacing:.18em; gap:12px; }
+    .faits { margin-top:16px; }
+    .fait { padding:0 10px; } .fait:last-child { padding-right:0; }
+    .chiffre { font-size:clamp(26px,8vw,34px); } .chiffre small { font-size:.6em; }
+    .legende { margin-top:7px; font-size:12px; line-height:1.3; }
+  }
+  @media (prefers-reduced-motion:reduce) { .orbe, .filigrane, .apparait, .souligne path, .regle i { animation:none !important; } .souligne path { stroke-dashoffset:0; } }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="orbe" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <div class="filigrane" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><mask id="fk" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="76.9" cy="23.1" r="16" fill="#000"/></mask></defs><circle cx="50" cy="50" r="38" fill="none" stroke="#F4F2EE" stroke-width="16" mask="url(#fk)"/><circle cx="76.9" cy="23.1" r="13" fill="#D2401C"/></svg></div>
+  <header><div class="head">
+    <a href="#"><img src="../../assets/logo/loseless-logo-horizontal-papier.svg" alt="Loseless" width="144" height="24"></a>
+    <nav><a href="#">Comment ça marche</a><a href="#">Le modèle</a><a href="#">La preuve</a><a href="#">FAQ</a></nav>
+    <a class="btn btn--plein" href="../../reserver.html">Réserver un appel</a>
+  </div></header>
+
+  <main>
+    <p class="sur apparait">Agence d'affiliation pour business high-ticket</p>
+    <h1 class="apparait d1">On monétise votre audience. <br><span class="souligne">Vous encaissez.<svg viewBox="0 0 520 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 14C120 4 300 3 514 12"/></svg></span></h1>
+    <p class="promesse apparait d2">Une offre clé en main pour votre communauté, notre équipe de closers, le tunnel, l'espace membre. <strong>Vous ne créez rien et vous n'avancez rien</strong> : on se rémunère uniquement sur ce qu'on vous fait gagner.</p>
+    <div class="boutons apparait d3">
+      <a class="btn btn--plein btn--grand" href="../../reserver.html">Réserver un appel <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </main>
+
+  <div class="bande">
+    <div class="regle apparait d4"><span>Loseless — Paris</span><i></i><span>Partenaire Base44</span></div>
+    <div class="faits">
+      <div class="fait apparait d4"><span class="chiffre"><span data-de="5000" data-a="0">0</span><small>€</small></span><span class="legende">avancé de votre poche</span></div>
+      <div class="fait apparait d5"><span class="chiffre"><span data-de="0" data-a="100">100</span><small>%</small></span><span class="legende">géré par nos closers</span></div>
+      <div class="fait apparait d5"><span class="chiffre">+<span data-de="0" data-a="500">500</span><small>K$</small></span><span class="legende">générés en 3 mois</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="hwf" id="pied" data-fond="#0D0B0A"></footer>
+
+<script>
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('[data-a]');
+  els.forEach(function (el) { el.textContent = Number(el.dataset.de).toLocaleString('fr-FR'); });
+  setTimeout(function () {
+    var t0 = performance.now(), duree = 1800;
+    (function pas(t) {
+      var k = Math.min(1, (t - t0) / duree), e = 1 - Math.pow(1 - k, 4);
+      els.forEach(function (el) {
+        var de = +el.dataset.de, a = +el.dataset.a;
+        el.textContent = Math.round(de + (a - de) * e).toLocaleString('fr-FR').replace(/ /g, ' ');
+      });
+      if (k < 1) requestAnimationFrame(pas);
+    })(t0);
+  }, 650);
+})();
+</script>
+<script src="pied.js"></script>
+</body>
+</html>

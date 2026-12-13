@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless · Héros « la lave »</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="pied.css">
+<style>
+  :root { --nuit:#0D0B0A; --texte:#F4F2EE; --doux:rgba(244,242,238,.62); --faible:rgba(244,242,238,.4); --vermillon:#D2401C; --braise:#FF6A3D; --g:clamp(18px,4vw,40px); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--nuit); color:var(--texte); font:400 16px/1.5 "Schibsted Grotesk",system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+
+  .hero { position:relative; isolation:isolate; min-height:100svh; overflow:hidden; }
+  /* Lueur chaude qui tourne lentement (version Loseless du halo) */
+  .orbe { position:absolute; left:50%; top:-300px; width:960px; height:760px; margin-left:-480px; border-radius:50%; pointer-events:none; z-index:-1;
+    background:conic-gradient(from 0deg,#FF8A5C,#D2401C,#5A2414,#C9A27C,#FF8A5C); opacity:.26; filter:blur(150px); animation:tourne 22s linear infinite; }
+  @keyframes tourne { to { transform:rotate(360deg); } }
+  .grain { position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.12; mix-blend-mode:overlay; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  header { position:absolute; inset:0 0 auto; z-index:20; height:84px; }
+  .head { max-width:1240px; height:100%; margin:0 auto; padding:0 var(--g); display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .head img { height:24px; display:block; }
+  .head nav { display:flex; gap:32px; font-size:15px; color:var(--doux); }
+  .head nav a:hover { color:var(--texte); }
+  .btn { display:inline-flex; align-items:center; gap:10px; height:44px; padding:0 20px; border-radius:999px; font-weight:600; font-size:15px; transition:transform .25s, background .25s; }
+  .btn svg { width:16px; height:16px; transition:transform .25s; } .btn:hover svg { transform:translateX(3px); }
+  .btn--plein { background:var(--texte); color:#121212; } .btn--plein:hover { background:#fff; }
+  .btn--grand { height:58px; padding:0 30px; font-size:17px; }
+  .lien { display:inline-flex; align-items:center; gap:8px; height:58px; padding:0 8px; font-size:17px; font-weight:600; color:var(--doux); transition:color .2s; } .lien:hover { color:var(--texte); }
+
+  main { position:relative; z-index:5; padding:clamp(100px,13vh,128px) var(--g) 0; text-align:center; }
+  .sur { margin:0; font-size:13px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--faible); }
+  h1 { margin:18px auto 0; font-size:clamp(42px,6.3vw,92px); line-height:.96; letter-spacing:-.05em; font-weight:800; text-wrap:balance; }
+  .souligne { position:relative; display:inline-block; color:var(--braise); }
+  .souligne svg { position:absolute; left:-2%; bottom:-.16em; width:104%; height:.28em; overflow:visible; }
+  .souligne path { fill:none; stroke:var(--vermillon); stroke-width:6; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; animation:trace 1.1s 1s cubic-bezier(.6,0,.2,1) forwards; }
+  @keyframes trace { to { stroke-dashoffset:0; } }
+  .dit { margin:28px auto 0; font-size:clamp(18px,1.7vw,22px); color:var(--doux); }
+  .dit b { font-weight:600; color:var(--texte); }
+  .dit i { display:inline-block; width:2px; height:1.05em; margin-left:2px; vertical-align:-.15em; background:var(--braise); animation:clignote 1s steps(1) infinite; }
+  @keyframes clignote { 50% { opacity:0; } }
+  .preuve { margin:0; font-size:16px; color:var(--doux); } .preuve b { color:var(--texte); font-weight:700; font-size:20px; letter-spacing:-.02em; margin-right:4px; }
+  .promesse { margin:26px auto 0; max-width:40em; font-size:clamp(17px,1.4vw,19px); line-height:1.55; color:var(--faible); }
+  .promesse strong { color:var(--texte); font-weight:600; white-space:nowrap; }
+  .boutons { display:flex; justify-content:center; align-items:center; gap:14px 26px; margin-top:30px; flex-wrap:wrap; }
+  .apparait { animation:monte .9s cubic-bezier(.2,.8,.2,1) both; }
+  .apparait:nth-of-type(2) { animation-delay:.1s; } .apparait:nth-of-type(3) { animation-delay:.2s; } .apparait:nth-of-type(4) { animation-delay:.3s; } .apparait:nth-of-type(5) { animation-delay:.4s; }
+  @keyframes monte { from { opacity:0; transform:translateY(16px); } }
+
+  /* La lave : fond fluide WebGL */
+  main { padding-bottom:clamp(170px,30vh,300px); }
+  .lave { position:absolute; inset:0; width:100%; height:100%; z-index:-3; display:block; }
+  .hero.sans-gl { background:radial-gradient(70% 45% at 30% 100%,rgba(255,106,61,.55),transparent 70%),radial-gradient(60% 40% at 75% 95%,rgba(210,64,28,.6),transparent 70%),radial-gradient(90% 50% at 50% 110%,#5A2414,transparent 75%),var(--nuit); }
+  .hero::after { content:""; position:absolute; inset:auto 0 0; height:120px; background:linear-gradient(rgba(13,11,10,0),var(--nuit)); z-index:-2; pointer-events:none; }
+  .hero::before { content:""; position:absolute; inset:0 0 auto; height:55%; background:linear-gradient(var(--nuit) 0%,rgba(13,11,10,.55) 45%,rgba(13,11,10,0)); z-index:-2; pointer-events:none; }
+  main, header { text-shadow:0 1px 30px rgba(13,11,10,.35); }
+
+  @media (max-width:760px) { .head nav { display:none; } main { padding:100px var(--g) 210px; } .sur { font-size:11px; letter-spacing:.1em; } .promesse { font-size:16px; margin-top:18px; } .boutons { margin-top:22px; gap:12px; } .preuve { font-size:14px; } .preuve b { font-size:17px; } h1 br { display:none; } .boutons { flex-direction:column; } }
+  @media (prefers-reduced-motion:reduce) { .orbe, .apparait, .souligne path, .dit i { animation:none !important; } .souligne path { stroke-dashoffset:0; } }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <canvas class="lave" id="lave" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+  <header><div class="head">
+    <a href="#"><img src="../../assets/logo/loseless-logo-horizontal-papier.svg" alt="Loseless" width="144" height="24"></a>
+    <nav><a href="#">Comment ça marche</a><a href="#">Le modèle</a><a href="#">La preuve</a><a href="#">FAQ</a></nav>
+    <a class="btn btn--plein" href="../../reserver.html">Réserver un appel</a>
+  </div></header>
+
+  <main>
+    <p class="sur apparait">Agence d'affiliation pour business high-ticket</p>
+    <h1 class="apparait">On monétise votre audience. <br><span class="souligne">Vous encaissez.<svg viewBox="0 0 520 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 14C120 4 300 3 514 12"/></svg></span></h1>
+    <p class="promesse apparait">Une offre clé en main pour votre communauté, notre équipe de closers, le tunnel, l'espace membre. <strong>Vous ne créez rien et vous n'avancez rien</strong> : on se rémunère uniquement sur ce qu'on vous fait gagner.</p>
+    <div class="boutons apparait">
+      <p class="preuve"><b>+500K$</b> générés en 3 mois pour nos clients</p>
+      <a class="btn btn--plein btn--grand" href="../../reserver.html">Réserver un appel <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </main>
+
+</section>
+
+<footer class="hwf" id="pied" data-fond="#0D0B0A"></footer>
+
+<script>
+(function () {
+  var hero = document.querySelector('.hero'), cv = document.getElementById('lave');
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' });
+  if (!gl) { hero.classList.add('sans-gl'); cv.style.display = 'none'; return; }
+
+  var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  var FS = [
+    'precision highp float;',
+    'uniform vec2 r;uniform float t;uniform vec2 m;uniform float mi;',
+    'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);',
+    ' return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}',
+    'float fbm(vec2 p){float v=0.,a=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int k=0;k<5;k++){v+=a*n(p);p=R*p*2.02+vec2(1.7,9.2);a*=.5;}return v;}',
+    'void main(){',
+    ' vec2 uv=gl_FragCoord.xy/r;',
+    ' vec2 p=(gl_FragCoord.xy-.5*r)/min(r.y,r.x*1.15)*1.25;',
+    ' float T=t*.04;',
+    ' vec2 d=p-m;float pf=exp(-dot(d,d)*3.)*mi;',
+    ' p-=d*pf*.3;',
+    ' vec2 q=vec2(fbm(p+vec2(0.,T)),fbm(p+vec2(5.2,1.3)-T*.8));',
+    ' vec2 w=vec2(fbm(p+2.*q+vec2(1.7,9.2)+T*.6),fbm(p+2.*q+vec2(8.3,2.8)-T*.9));',
+    ' vec2 b=p+2.4*w+vec2(0.,-T*1.4);',
+    ' float f=fbm(b);',
+    ' float e=.015,fx=fbm(b+vec2(e,0.)),fy=fbm(b+vec2(0.,e));',
+    ' float hz=.5+.06*sin(p.x*1.3+T*2.)+.14*(q.x-.5)+.05*(w.y-.5);',
+    ' float mask=pow(smoothstep(hz+.08,hz-.45,uv.y),1.2);',
+    ' float v=smoothstep(.3,.85,f)*mask+pf*.15*mask;',
+    ' vec3 nuit=vec3(.051,.043,.039),bronze=vec3(.30,.11,.06),verm=vec3(.80,.23,.10),braise=vec3(1.,.42,.24),peche=vec3(1.,.74,.64);',
+    ' vec3 c=nuit;',
+    ' c=mix(c,bronze,smoothstep(.04,.3,v));',
+    ' c=mix(c,verm,smoothstep(.26,.6,v));',
+    ' c=mix(c,braise,smoothstep(.55,.85,v));',
+    // relief liquide : normale tirée du champ, lumière rasante
+    ' vec3 nn=normalize(vec3((f-fx)/e*.55,(f-fy)/e*.55,1.));',
+    ' vec3 L=normalize(vec3(-.35,.55,.75));',
+    ' float dif=clamp(dot(nn,L),0.,1.);',
+    ' float spe=pow(clamp(dot(reflect(-L,nn),vec3(0.,0.,1.)),0.,1.),30.);',
+    ' c*=.66+.48*dif;',
+    ' c+=vec3(1.,.62,.48)*spe*.5*smoothstep(.15,.6,v);',
+    ' c+=braise*.06*mask;',
+    ' c*=mix(.7,1.,smoothstep(0.,.3,uv.x)*smoothstep(1.,.7,uv.x));',
+    ' c+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*.02;',
+    ' gl_FragColor=vec4(c,1.);',
+    '}'
+  ].join('\n');
+
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; } return s; }
+  var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) { hero.classList.add('sans-gl'); cv.style.display = 'none'; return; }
+  var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr); gl.useProgram(pr);
+  var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm'), uMi = gl.getUniformLocation(pr, 'mi');
+
+  var W = 0, H = 0, K = 1;
+  function taille() {
+    var rc = hero.getBoundingClientRect();
+    K = Math.min(1.5, devicePixelRatio || 1) * (rc.width < 760 ? .7 : .6);   // résolution réduite : la matière est douce
+    W = Math.max(2, Math.round(rc.width * K)); H = Math.max(2, Math.round(rc.height * K));
+    cv.width = W; cv.height = H; gl.viewport(0, 0, W, H);
+  }
+  taille(); addEventListener('resize', taille);
+
+  // souris / doigt, en coordonnées du shader
+  var mx = 0, my = -2, tx = 0, ty = -2, mi = 0, ti = 0;
+  function versShader(cx, cy) {
+    var rc = hero.getBoundingClientRect(), x = (cx - rc.left) * K, y = H - (cy - rc.top) * K, s = Math.min(H, W * 1.15);
+    tx = (x - .5 * W) / s * 1.7; ty = (y - .5 * H) / s * 1.7; ti = 1;
+  }
+  hero.addEventListener('pointermove', function (e) { versShader(e.clientX, e.clientY); });
+  hero.addEventListener('pointerdown', function (e) { versShader(e.clientX, e.clientY); });
+  hero.addEventListener('pointerleave', function () { ti = 0; });
+
+  var actif = true, t = 18, avant = performance.now();
+  new IntersectionObserver(function (en) { actif = en[0].isIntersecting; }).observe(hero);
+  document.addEventListener('visibilitychange', function () { avant = performance.now(); });
+
+  function rendu() {
+    gl.uniform2f(uR, W, H); gl.uniform1f(uT, t); gl.uniform2f(uM, mx, my); gl.uniform1f(uMi, mi);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function boucle(now) {
+    var dt = Math.min(.05, (now - avant) / 1000); avant = now;
+    if (actif && !document.hidden) {
+      t += dt;
+      mx += (tx - mx) * .05; my += (ty - my) * .05; mi += (ti - mi) * .03; ti *= .995;
+      rendu();
+    }
+    requestAnimationFrame(boucle);
+  }
+  if (calme) { rendu(); addEventListener('resize', rendu); }
+  else requestAnimationFrame(boucle);
+})();
+</script>
+<script src="pied.js"></script>
+</body>
+</html>
