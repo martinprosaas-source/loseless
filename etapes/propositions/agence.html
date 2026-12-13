@@ -121,23 +121,60 @@
   .faits li .hl { position:absolute; left:0; right:0; top:0; }
   .faits b { display:block; font:600 clamp(48px,6vw,92px)/.9 var(--sans); letter-spacing:-.055em; font-variant-numeric:tabular-nums; }
   .faits li > span { display:block; max-width:30ch; margin-top:16px; color:var(--fg2); }
-  .temoins { margin-top:clamp(90px,10vw,160px); row-gap:56px; align-items:end; }
-  .t-entete { grid-column:1 / -1; display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:-8px; }
-  .t-entete h3 { font-size:clamp(28px,2.6vw,40px); line-height:1.02; max-width:14em; }
+  /* Études de cas */
+  .cas-zone { margin-top:clamp(100px,11vw,170px); }
+  .cas-entete { display:flex; justify-content:space-between; align-items:end; gap:30px 60px; flex-wrap:wrap; }
+  .cas-entete h3 { margin:0; font-size:clamp(34px,3.6vw,56px); line-height:1; }
+  .cas-onglets { display:flex; gap:6px 30px; flex-wrap:wrap; }
+  .cas-onglet { position:relative; padding:8px 0 8px 18px; border:0; background:none; cursor:pointer; color:var(--fg3); font:500 17px/1.2 var(--sans); letter-spacing:-.01em; transition:color .3s; }
+  .cas-onglet::before { content:""; position:absolute; left:0; top:50%; width:8px; height:8px; margin-top:-4px; border-radius:50%; background:var(--vermillon); transform:scale(0); transition:transform .4s var(--ease); }
+  .cas-onglet:hover { color:var(--fg2); }
+  .cas-onglet[aria-selected="true"] { color:var(--fg); }
+  .cas-onglet[aria-selected="true"]::before { transform:scale(1); }
+  .cas { position:relative; display:grid; grid-template-columns:5fr 7fr; margin-top:36px; border-radius:8px; overflow:hidden; background:#0D0B0A; color:#F4F2EE; clip-path:inset(0 0 0 0 round 8px); }
+  .cas { min-height:560px; }
+  .cas-photo { position:relative; overflow:hidden; background:#0B0A09; }
+  .cas-photo-in { position:sticky; top:0; }
+  .cas-initiale { min-height:420px; }
+  .cas-photo img { display:block; width:100%; height:auto; -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent); mask-image:linear-gradient(to bottom,#000 70%,transparent); }
+  .cas-qui { position:absolute; left:32px; bottom:28px; z-index:1; margin:0; font:500 17px/1.3 var(--sans); }
+  .cas-qui span { color:rgba(244,242,238,.55); }
+  .cas-initiale { position:relative; display:grid; place-items:center; font:600 clamp(80px,9vw,140px)/1 var(--sans); letter-spacing:-.06em; color:rgba(244,242,238,.08); }
+  .cas-corps { padding:clamp(32px,4.4vw,72px); }
+  .cas-titre { margin:0; max-width:15em; font:600 clamp(30px,3.1vw,50px)/1.02 var(--sans); letter-spacing:-.04em; }
+  .cas-titre em { font-style:normal; color:var(--vermillon); }
+  .cas-cols { display:grid; grid-template-columns:1fr 1fr; gap:40px clamp(32px,3.6vw,64px); margin-top:clamp(40px,4.4vw,64px); }
+  .cas-lib { margin:0 0 18px; padding-top:18px; border-top:1px solid rgba(244,242,238,.16); font:500 13px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:rgba(244,242,238,.5); }
+  .cas-txt { margin:0; font-size:16px; line-height:1.55; color:rgba(244,242,238,.66); }
+  .cas-txt b { display:block; margin-bottom:6px; font:500 19px/1.25 var(--sans); letter-spacing:-.02em; color:#F4F2EE; }
+  .cas-schema { position:relative; display:grid; grid-template-columns:76px 1fr; margin-top:26px; height:118px; }
+  .cas-schema svg { width:76px; height:118px; overflow:visible; }
+  .cas-schema .br { fill:none; stroke:#F4F2EE; stroke-width:1.5; }
+  .cas-schema .br-perdu { stroke:var(--vermillon); stroke-dasharray:3 4; }
+  .cas-schema .et { position:absolute; left:92px; font:500 14px/1.25 var(--sans); }
+  .cas-schema .et small { display:block; margin-bottom:3px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:rgba(244,242,238,.45); }
+  .cas-schema .et-oui { top:-2px; } .cas-schema .et-non { bottom:-4px; color:rgba(244,242,238,.6); } .cas-schema .et-non small { color:var(--vermillon); }
+  .cas-actions { margin:0; padding:0; list-style:none; counter-reset:a; }
+  .cas-actions li { counter-increment:a; position:relative; padding:0 0 18px 34px; }
+  .cas-actions li + li { padding-top:18px; border-top:1px solid rgba(244,242,238,.1); }
+  .cas-actions li::before { content:counter(a,decimal-leading-zero); position:absolute; left:0; top:4px; font:600 12px/1 var(--sans); color:var(--vermillon); }
+  .cas-actions li + li::before { top:22px; }
+  .cas-actions b { display:block; font:500 17px/1.25 var(--sans); letter-spacing:-.015em; }
+  .cas-actions span { display:block; margin-top:4px; font-size:15px; line-height:1.45; color:rgba(244,242,238,.6); }
+  .cas-res { display:flex; align-items:end; justify-content:space-between; gap:20px 40px; flex-wrap:wrap; margin-top:clamp(40px,4.4vw,60px); padding-top:28px; border-top:1px solid rgba(244,242,238,.16); }
+  .cas-res strong { font:600 clamp(56px,6vw,96px)/.85 var(--sans); letter-spacing:-.06em; }
+  .cas-res p { margin:0; max-width:24em; font-size:16px; color:rgba(244,242,238,.66); }
+  .cas-res p b { display:block; font:500 18px/1.3 var(--sans); color:#F4F2EE; }
+  .cas-vide { margin:28px 0 0; font:italic 400 19px/1.4 var(--serif); color:rgba(244,242,238,.5); }
   .media { position:relative; }
   .media .cadre { position:relative; overflow:hidden; border-radius:6px; background:var(--cadre); clip-path:inset(0 0 0 0); }
-  .media .cadre > div { position:absolute; inset:-8% 0; background:linear-gradient(160deg,#DCD6CD,#CFC8BD); }
-  .media .lire { position:absolute; left:20px; bottom:20px; display:flex; align-items:center; gap:10px; padding:10px 16px 10px 12px; border-radius:999px; background:rgba(244,242,238,.92); color:var(--encre); font:500 14px/1 var(--sans); }
-  .media .lire::before { content:""; width:0; height:0; border-left:9px solid var(--encre); border-top:6px solid transparent; border-bottom:6px solid transparent; margin-left:4px; }
-  .media figcaption { display:flex; justify-content:space-between; gap:16px; margin-top:14px; font:500 15px/1.3 var(--sans); }
-  .media figcaption span { color:var(--fg3); font-weight:400; }
+  .media .cadre > div { position:absolute; inset:-8% 0; background:linear-gradient(170deg,#E3DED6,#D6D0C6); }
+  .media figcaption { display:flex; justify-content:space-between; gap:16px; margin-top:14px; font:500 13.5px/1.3 var(--sans); }
   figure.media, .media figure { margin:0; }
-  .m1 { grid-column:1 / span 7; } .m1 .cadre { aspect-ratio:16/10; }
-  .m2 { grid-column:9 / span 4; } .m2 .cadre { aspect-ratio:4/5; }
-  .m3 { grid-column:2 / span 4; } .m3 .cadre { aspect-ratio:4/5; }
+  .paies-zone { margin-top:clamp(64px,7vw,110px); align-items:start; }
+  .paies-zone .lib { grid-column:1 / span 4; }
   .paies { grid-column:7 / span 6; display:grid; grid-template-columns:repeat(3,1fr); gap:var(--col); }
   .paies .cadre { aspect-ratio:9/16; }
-  .paies .cadre > div { background:linear-gradient(170deg,#E3DED6,#D6D0C6); }
   .paies figcaption { font-size:13.5px; }
 
   /* ---------- 5 · Modèle ---------- */
@@ -214,9 +251,17 @@
     .avance { display:none; }
     .compteur, .compteur-texte { grid-column:1 / -1; } .compteur-texte { margin-top:28px; }
     .faits { grid-template-columns:1fr; gap:36px; }
-    .t-entete { flex-direction:column; align-items:start; }
-    .m1, .m2, .m3, .paies { grid-column:1 / -1; }
-    .m2 { grid-column:4 / -1; } .m3 { grid-column:1 / span 9; }
+    .cas-onglets { flex-wrap:nowrap; overflow-x:auto; margin:0 calc(var(--g) * -1); padding:0 var(--g); scrollbar-width:none; width:calc(100% + var(--g) * 2); }
+    .cas-onglets::-webkit-scrollbar { display:none; }
+    .cas-onglet { flex:none; }
+    .cas { grid-template-columns:1fr; margin-top:20px; }
+    .cas { min-height:0; }
+    .cas-photo { min-height:0; } .cas-photo img { max-height:none; }
+    .cas-qui { left:22px; bottom:18px; font-size:16px; }
+    .cas-cols { grid-template-columns:1fr; }
+    .cas-initiale { min-height:220px; }
+    .cas-schema { height:150px; } .cas-schema svg { margin-top:16px; } .cas-schema .et-oui { top:0; } .cas-schema .et-non { bottom:0; }
+    .paies-zone .lib, .paies { grid-column:1 / -1; } .paies { margin-top:22px; }
     .modele-titre, .vous, .nous, .phrase { grid-column:1 / -1; }
     .vous { margin-top:56px; } .nous { margin-top:44px; }
     .nous li span { display:none; }
@@ -314,11 +359,12 @@
       <li><div class="hl"></div><b><span class="nb" data-nb="0">0</span>$</b><span>avancé par nos clients pour lancer leur offre</span></li>
       <li><div class="hl"></div><b><span class="nb" data-nb="100">100</span>%</b><span>de notre rémunération dépend de vos ventes</span></li>
     </ul>
-    <div class="grille temoins">
-      <div class="t-entete"><h3 class="dec">Ils en parlent mieux que nous.</h3><span class="lib">Témoignages et paiements</span></div>
-      <figure class="media m1"><div class="cadre"><div></div><span class="lire">Témoignage</span></div><figcaption>Prénom<span>Créateur, niche</span></figcaption></figure>
-      <figure class="media m2"><div class="cadre"><div></div><span class="lire">Témoignage</span></div><figcaption>Prénom<span>Infopreneuse, niche</span></figcaption></figure>
-      <figure class="media m3"><div class="cadre"><div></div><span class="lire">Témoignage</span></div><figcaption>Prénom<span>Créateur, niche</span></figcaption></figure>
+    <div class="cas-zone">
+      <div class="cas-entete"><h3 class="dec">Ce qu'on a fait pour eux.</h3><div class="cas-onglets" id="casOnglets" role="tablist" aria-label="Études de cas"></div></div>
+      <article class="cas" id="cas" role="tabpanel" aria-live="polite"></article>
+    </div>
+    <div class="grille paies-zone">
+      <p class="lib apparait">Et les paiements, tels qu'ils tombent.</p>
       <div class="paies">
         <figure class="media"><div class="cadre"><div></div></div><figcaption>Paiement</figcaption></figure>
         <figure class="media"><div class="cadre"><div></div></div><figcaption>Paiement</figcaption></figure>
@@ -420,6 +466,22 @@
 var CONFIG = {
   clients: [ // noms affichés dans le ruban, avec leur accord
     'Gaspard Grosjean', 'Anthony Sirius', 'Mexed', 'Marcus Lawrence', 'Oran', 'Anthony Omenya', 'ScaleX'
+  ],
+  // Études de cas : un onglet par client. Sans « titre », l'onglet affiche « Étude de cas à venir ».
+  cas: [
+    { nom: 'Gaspard Grosjean', marque: 'EcomBoss', photo: '../../assets/clients/gaspard.jpg',
+      titre: '<em>+100K$</em> dès le premier mois, avec des leads qui avaient dit « pas le budget ».',
+      contexte: { titre: 'Une machine high-ticket. Un angle mort.', texte: 'Ceux qui pouvaient payer signaient le programme principal. Les autres étaient marqués perdus, et personne ne les rappelait.' },
+      schema: true,
+      actions: [
+        ['Une offre à laquelle ils peuvent dire oui.', 'Pensée pour ceux qui n\'avaient pas le budget du programme principal.'],
+        ['Nos setters les appellent tous.', 'Notre équipe, nos scripts, nos relances. Ses closers restent sur le high-ticket.'],
+        ['Un retour vers le programme principal.', 'Le « pas le budget » d\'aujourd\'hui peut devenir le client high-ticket de demain.']
+      ],
+      resultat: { chiffre: '+200K$', titre: 'Générés pour Gaspard.', texte: 'Sur des leads déjà perdus. Zéro avance, payés uniquement au résultat.' } },
+    { nom: 'Anthony Sirius', marque: 'IA Money Club' },
+    { nom: 'Mexed' },
+    { nom: 'Marcus Lawrence' }
   ]
 };
 // =====================================================
@@ -433,6 +495,47 @@ var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('ruban').innerHTML = html + html + html;
 })();
 
+
+// Études de cas : onglets + rendu
+var etudes = (function () {
+  var L = CONFIG.cas, ong = document.getElementById('casOnglets'), box = document.getElementById('cas'), actif = 0;
+  function html(c) {
+    var photo = c.photo ? '<img src="' + c.photo + '" alt="' + c.nom + '" loading="lazy">' : '<div class="cas-initiale">' + c.nom.charAt(0) + '</div>';
+    var h = '<div class="cas-photo"><div class="cas-photo-in">' + photo + '<p class="cas-qui">' + c.nom + (c.marque ? ' <span>· ' + c.marque + '</span>' : '') + '</p></div></div><div class="cas-corps">';
+    if (!c.titre) return h + '<h4 class="cas-titre">' + c.nom + '</h4><p class="cas-vide">Étude de cas à venir.</p></div>';
+    h += '<h4 class="cas-titre">' + c.titre + '</h4><div class="cas-cols"><div><p class="cas-lib">Le contexte</p><p class="cas-txt"><b>' + c.contexte.titre + '</b>' + c.contexte.texte + '</p>';
+    if (c.schema) h += '<div class="cas-schema" aria-hidden="true"><svg viewBox="0 0 76 118"><path class="br" d="M4 59H30C48 59 52 12 72 12"/><path class="br br-perdu" d="M30 59C48 59 52 106 70 106"/><circle cx="4" cy="59" r="4" fill="#F4F2EE"/><circle cx="72" cy="12" r="5" fill="#F4F2EE"/><circle cx="71" cy="106" r="4.5" fill="none" stroke="#D2401C" stroke-width="1.5"/></svg>'
+      + '<p class="et et-oui"><small>Peut payer</small>Signé sur le programme principal.</p><p class="et et-non"><small>« Pas le budget »</small>Marqué perdu. Jamais rappelé.</p></div>';
+    h += '</div><div><p class="cas-lib">Ce qu\'on a fait</p><ol class="cas-actions">' + c.actions.map(function (a) { return '<li><b>' + a[0] + '</b><span>' + a[1] + '</span></li>'; }).join('') + '</ol></div></div>';
+    h += '<div class="cas-res"><strong>' + c.resultat.chiffre + '</strong><p><b>' + c.resultat.titre + '</b>' + c.resultat.texte + '</p></div></div>';
+    return h;
+  }
+  function entree() {
+    if (calme || !window.gsap) return;
+    var tl = gsap.timeline();
+    tl.from(box.querySelector('.cas-photo img, .cas-initiale'), { scale: 1.12, duration: 1.4, ease: 'expo.out' }, 0)
+      .from(box.querySelectorAll('.cas-titre, .cas-lib, .cas-txt, .cas-actions li, .cas-res, .cas-vide, .et'), { y: 24, opacity: 0, duration: .9, ease: 'expo.out', stagger: .04 }, .05);
+    box.querySelectorAll('.cas-schema .br').forEach(function (p, i) {
+      var l = p.getTotalLength(), perdu = p.classList.contains('br-perdu');
+      if (perdu) tl.from(p, { opacity: 0, duration: .6 }, .7);
+      else tl.fromTo(p, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut' }, .45);
+    });
+    return tl;
+  }
+  function montrer(i, anim) {
+    actif = i;
+    ong.querySelectorAll('.cas-onglet').forEach(function (b, k) { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+    if (!anim || calme) { box.innerHTML = html(L[i]); return; }
+    gsap.to(box.children, { opacity: 0, duration: .25, ease: 'power1.in', onComplete: function () { box.innerHTML = html(L[i]); entree(); } });
+  }
+  ong.innerHTML = L.map(function (c, i) { return '<button class="cas-onglet" role="tab" type="button">' + c.nom + '</button>'; }).join('');
+  ong.querySelectorAll('.cas-onglet').forEach(function (b, i) {
+    b.addEventListener('click', function () { if (i !== actif) montrer(i, true); });
+    b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; var k = (actif + d + L.length) % L.length; montrer(k, true); ong.children[k].focus(); });
+  });
+  montrer(0, false);
+  return { entree: entree };
+})();
 
 // FAQ : ouverture animée, une seule à la fois
 (function () {
@@ -518,6 +621,9 @@ if (!calme) {
       gsap.to(o, { v: fin, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: '.faits', start: 'top 85%', once: true }, onUpdate: function () { e.textContent = Math.round(o.v); } });
     });
     gsap.from('.faits b, .faits li > span', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '.faits', start: 'top 85%', once: true } });
+
+    // Étude de cas : le panneau s'ouvre, puis son contenu arrive
+    gsap.from('#cas', { clipPath: 'inset(12% 4% 12% 4% round 8px)', duration: 1.5, ease: 'expo.inOut', scrollTrigger: { trigger: '#cas', start: 'top 85%', once: true, onEnter: function () { gsap.delayedCall(.45, etudes.entree); } } });
 
     // Médias : ouverture par le bas + léger décalage interne
     gsap.utils.toArray('.media .cadre').forEach(function (c) {
