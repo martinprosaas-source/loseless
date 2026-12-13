@@ -11,7 +11,7 @@ var PIED_HTML = "\n  <canvas aria-hidden=\"true\"></canvas>\n  <span class=\"hwf
   root = document.getElementById('pied'), canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d');
   if (root.dataset.trame === 'non') { document.getElementById('hautDePage').addEventListener('click', function () { if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.6 }); else scrollTo({ top: 0, behavior: 'smooth' }); }); return; }
   var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var FOND = root.dataset.fond || '#0D0B0A', ENCRE = [246, 241, 235], ACCENT = [210, 64, 28], CHAUD = [255, 106, 61];
+  var FOND = root.dataset.fond || '#0D0B0A', ENCRE = [246, 241, 235], ACCENT = root.dataset.point ? [parseInt(root.dataset.point.substr(1, 2), 16), parseInt(root.dataset.point.substr(3, 2), 16), parseInt(root.dataset.point.substr(5, 2), 16)] : [210, 64, 28], CHAUD = [255, 106, 61];
   var GAP = 6, RAYON = 90, CROP = .2, GRAIN = .5;
   var w = 0, h = 0, dpr = 1, px = -1e5, py = -1e5, raf = 0, visible = true, eveil = true, onde = { x: 0, y: 0, t: -1 };
   var points = new Float32Array(0), n = 0, grain = null, logo = new Image(), pret = false;
@@ -75,7 +75,7 @@ var PIED_HTML = "\n  <canvas aria-hidden=\"true\"></canvas>\n  <span class=\"hwf
       ctx.fillStyle = 'rgb(' + Math.round(base[0] + (CHAUD[0] - base[0]) * c) + ',' + Math.round(base[1] + (CHAUD[1] - base[1]) * c) + ',' + Math.round(base[2] + (CHAUD[2] - base[2]) * c) + ')';
       ctx.beginPath(); ctx.arc(x, y, points[j + 6], 0, 6.2832); ctx.fill();
     }
-    if (grain) {
+    if (grain && FOND !== 'transparent') {
       ctx.globalAlpha = GRAIN * .09; ctx.globalCompositeOperation = 'overlay';
       ctx.fillStyle = ctx.createPattern(grain, 'repeat'); ctx.fillRect(0, 0, w, h);
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
