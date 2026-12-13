@@ -121,82 +121,6 @@
   .faits li .hl { position:absolute; left:0; right:0; top:0; }
   .faits b { display:block; font:600 clamp(48px,6vw,92px)/.9 var(--sans); letter-spacing:-.055em; font-variant-numeric:tabular-nums; }
   .faits li > span { display:block; max-width:30ch; margin-top:16px; color:var(--fg2); }
-  /* Études de cas : cartes façon couverture de carrousel */
-  .cas-zone { margin-top:clamp(100px,11vw,170px); }
-  .cas-entete { display:flex; justify-content:space-between; align-items:end; gap:20px 60px; flex-wrap:wrap; }
-  .cas-entete h3 { margin:0; font-size:clamp(34px,3.6vw,56px); line-height:1; }
-  .cas-cartes { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--col); margin-top:40px; }
-  .carte { position:relative; display:block; width:100%; aspect-ratio:4/5; margin:0; padding:0; border:0; border-radius:8px; overflow:hidden; background:#0D0B0A; color:#F4F2EE; text-align:left; font:inherit; container-type:inline-size; }
-  button.carte { cursor:pointer; }
-  .carte img { position:absolute; left:0; top:0; width:100%; height:80%; object-fit:cover; object-position:50% 20%; -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent); mask-image:linear-gradient(to bottom,#000 55%,transparent); transition:transform 1.2s var(--ease); }
-  button.carte:hover img { transform:scale(1.05); }
-  .carte-initiale { position:absolute; left:0; right:0; top:14%; text-align:center; font:600 46cqw/1 var(--sans); letter-spacing:-.06em; color:rgba(244,242,238,.05); }
-  .carte-lib { position:absolute; left:8cqw; top:8cqw; font:500 3.6cqw/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:rgba(244,242,238,.62); }
-  .carte-bas { position:absolute; left:8cqw; right:8cqw; bottom:8cqw; }
-  .carte-qui { margin:0; font:500 4.6cqw/1.2 var(--sans); }
-  .carte-qui span { color:rgba(244,242,238,.55); }
-  .carte-titre { margin:3cqw 0 0; font:600 9cqw/.98 var(--sans); letter-spacing:-.045em; }
-  .carte-titre em { font-style:normal; color:var(--vermillon); }
-  .carte-voir { display:flex; align-items:center; justify-content:space-between; margin-top:7cqw; padding-top:4.5cqw; border-top:1px solid rgba(244,242,238,.16); font:500 4cqw/1 var(--sans); color:rgba(244,242,238,.62); transition:color .3s; }
-  .carte-voir i { position:relative; width:11cqw; height:1px; background:currentColor; transition:width .5s var(--ease); }
-  .carte-voir i::after { content:""; position:absolute; right:0; top:-3px; width:7px; height:7px; border-top:1px solid currentColor; border-right:1px solid currentColor; transform:rotate(45deg); }
-  button.carte:hover .carte-voir { color:#F4F2EE; } button.carte:hover .carte-voir i { width:16cqw; }
-
-  /* Étude de cas ouverte : plein écran, slides façon carrousel */
-  .etude { position:fixed; inset:0; z-index:200; display:flex; flex-direction:column; background:#0D0B0A; color:#F4F2EE; visibility:hidden; opacity:0; }
-  .etude-haut, .etude-bas { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px var(--g); font:500 15px/1 var(--sans); }
-  .etude-haut span { color:rgba(244,242,238,.55); }
-  .etude-fermer, .etude-fl { border:0; background:none; color:inherit; font:inherit; cursor:pointer; }
-  .etude-fermer { display:flex; align-items:center; gap:12px; padding:8px 0; }
-  .etude-fermer i { position:relative; width:16px; height:16px; } .etude-fermer i::before, .etude-fermer i::after { content:""; position:absolute; left:0; top:7.5px; width:16px; height:1px; background:currentColor; transform:rotate(45deg); } .etude-fermer i::after { transform:rotate(-45deg); }
-  .etude-zone { flex:1; min-height:0; display:flex; align-items:center; overflow:hidden; touch-action:pan-y; cursor:grab; }
-  .etude-zone:active { cursor:grabbing; }
-  .etude-piste { display:flex; gap:24px; padding:0 calc(50vw - var(--sw) / 2); will-change:transform; }
-  .slide { position:relative; flex:none; width:var(--sw); aspect-ratio:4/5; border-radius:6px; overflow:hidden; background:#121010; container-type:inline-size; opacity:.28; transition:opacity .5s var(--ease); user-select:none; }
-  .slide.active { opacity:1; }
-  .slide-in { position:absolute; inset:0; display:flex; flex-direction:column; padding:7.4cqw; }
-  .s-lib { margin:0; font:500 max(1.75cqw,10px)/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:rgba(244,242,238,.6); }
-  .s-titre { margin:0; font:600 8.9cqw/.94 var(--sans); letter-spacing:-.05em; }
-  .s-titre em { font-style:normal; color:var(--vermillon); }
-  .s-titre .gris { display:block; color:#7C7671; }
-  .s-txt { margin:0; font:400 max(2.75cqw,14px)/1.4 var(--sans); color:rgba(244,242,238,.62); }
-  .s-txt b { font-weight:400; color:#F4F2EE; }
-  .slide img { position:absolute; left:0; top:0; width:100%; -webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent); mask-image:linear-gradient(to bottom,#000 60%,transparent); pointer-events:none; }
-  .s-couv .s-bas { margin-top:auto; }
-  .s-couv .s-qui { margin:0 0 3cqw; font:500 max(2.6cqw,13px)/1 var(--sans); } .s-couv .s-qui span { color:rgba(244,242,238,.55); }
-  .s-ctx .s-titre { margin-top:14cqw; }
-  .s-schema { position:relative; margin-top:12cqw; height:26cqw; }
-  .s-schema svg { position:absolute; left:0; top:0; width:30cqw; height:26cqw; overflow:visible; }
-  .s-schema .br { fill:none; stroke:#F4F2EE; stroke-width:.35cqw; }
-  .s-schema .br-perdu { stroke:var(--vermillon); stroke-dasharray:1 1.4; }
-  .s-schema .et { position:absolute; left:33cqw; margin:0; font:500 max(3.1cqw,13px)/1.2 var(--sans); }
-  .s-schema .et small { display:block; margin-bottom:1cqw; font-size:max(1.6cqw,9px); letter-spacing:.2em; text-transform:uppercase; color:rgba(244,242,238,.55); }
-  .s-schema .et-oui { top:-1.6cqw; } .s-schema .et-non { bottom:-2.4cqw; color:#8A847F; } .s-schema .et-non small { color:var(--vermillon); }
-  .s-schema .et-appel { left:0; top:6.5cqw; } .s-schema .et-appel small { margin:0; }
-  .s-ctx .s-txt { margin-top:auto; }
-  .s-clair { background:#F1EEE9; color:#141312; }
-  .s-clair .s-lib { color:rgba(20,19,18,.55); }
-  .s-clair .s-titre { margin-top:14cqw; }
-  .s-clair .s-sous { margin:4cqw 0 0; max-width:75%; font:400 max(2.75cqw,14px)/1.4 var(--sans); color:rgba(20,19,18,.6); }
-  .s-lignes { margin:auto 0 4cqw; padding:0; list-style:none; counter-reset:l; }
-  .s-lignes li { counter-increment:l; position:relative; padding:2.9cqw 0 2.9cqw 8.5cqw; border-top:1px solid rgba(20,19,18,.12); }
-  .s-lignes li:last-child { border-bottom:1px solid rgba(20,19,18,.12); }
-  .s-lignes li::before { content:counter(l,decimal-leading-zero); position:absolute; left:0; top:calc(2.9cqw + 4px); font:600 max(2cqw,11px)/1 var(--sans); letter-spacing:.06em; color:var(--vermillon); }
-  .s-lignes b { display:block; font:600 max(4cqw,16px)/1.15 var(--sans); letter-spacing:-.03em; }
-  .s-lignes span { display:block; margin-top:1cqw; font:400 max(2.6cqw,13px)/1.35 var(--sans); color:rgba(20,19,18,.6); }
-  .s-res .s-gros { margin:auto 0 0; font:600 17cqw/.85 var(--sans); letter-spacing:-.06em; }
-  .s-res .s-dit { margin:4cqw 0 0; font:500 max(4.4cqw,19px)/1.12 var(--sans); letter-spacing:-.025em; } .s-res .s-dit span { display:block; color:#8A847F; }
-  .s-res .s-txt { margin-top:2.6cqw; font-size:max(2.5cqw,13px); }
-  .s-fin { display:flex; align-items:center; justify-content:space-between; gap:4cqw; margin-top:5cqw; padding-top:5cqw; border-top:1px solid rgba(244,242,238,.14); }
-  .s-fin p { margin:0; font:italic 400 max(3.3cqw,15px)/1.25 var(--serif); }
-  .s-fin a { flex:none; padding:max(2.4cqw,11px) max(3.6cqw,16px); border-radius:99px; background:var(--vermillon); color:#fff; font:600 max(2.6cqw,13px)/1 var(--sans); }
-  .etude-bas { padding-bottom:26px; }
-  .etude-compte { font-variant-numeric:tabular-nums; color:rgba(244,242,238,.55); } .etude-compte b { font-weight:500; color:#F4F2EE; }
-  .etude-nav { display:flex; gap:10px; }
-  .etude-fl { width:48px; height:48px; border:1px solid rgba(244,242,238,.25); border-radius:50%; display:grid; place-items:center; transition:background .3s, color .3s, opacity .3s; }
-  .etude-fl:hover { background:#F4F2EE; color:#0D0B0A; }
-  .etude-fl:disabled { opacity:.25; pointer-events:none; }
-  .etude-fl svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.4; }
   .media { position:relative; }
   .media .cadre { position:relative; overflow:hidden; border-radius:6px; background:var(--cadre); clip-path:inset(0 0 0 0); }
   .media .cadre > div { position:absolute; inset:-8% 0; background:linear-gradient(170deg,#E3DED6,#D6D0C6); }
@@ -282,16 +206,6 @@
     .avance { display:none; }
     .compteur, .compteur-texte { grid-column:1 / -1; } .compteur-texte { margin-top:28px; }
     .faits { grid-template-columns:1fr; gap:36px; }
-    .cas-cartes { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; margin:28px calc(var(--g) * -1) 0; padding:0 var(--g); scrollbar-width:none; }
-    .cas-cartes::-webkit-scrollbar { display:none; }
-    .carte { flex:none; width:80vw; scroll-snap-align:center; }
-    .etude-piste { gap:12px; }
-    .slide { aspect-ratio:auto; height:var(--sh); }
-    .s-ctx .s-titre, .s-clair .s-titre { margin-top:10cqw; }
-    .s-lignes li { padding-left:30px; }
-    .s-couv img, .s-res img { height:60%; object-fit:cover; object-position:30% top; }
-    .s-fin { flex-direction:column; align-items:flex-start; }
-    .etude-haut, .etude-bas { padding-top:14px; padding-bottom:14px; }
     .paies-zone .lib, .paies { grid-column:1 / -1; } .paies { margin-top:22px; }
     .modele-titre, .vous, .nous, .phrase { grid-column:1 / -1; }
     .vous { margin-top:56px; } .nous { margin-top:44px; }
@@ -390,10 +304,6 @@
       <li><div class="hl"></div><b><span class="nb" data-nb="0">0</span>$</b><span>avancé par nos clients pour lancer leur offre</span></li>
       <li><div class="hl"></div><b><span class="nb" data-nb="100">100</span>%</b><span>de notre rémunération dépend de vos ventes</span></li>
     </ul>
-    <div class="cas-zone">
-      <div class="cas-entete"><h3 class="dec">Ce qu'on a fait pour eux.</h3><span class="lib">Une étude de cas par client</span></div>
-      <div class="cas-cartes" id="casCartes"></div>
-    </div>
     <div class="grille paies-zone">
       <p class="lib apparait">Et les paiements, tels qu'ils tombent.</p>
       <div class="paies">
@@ -404,12 +314,6 @@
     </div>
   </div>
 </section>
-
-<div class="etude" id="etude" role="dialog" aria-modal="true" aria-label="Étude de cas">
-  <div class="etude-haut"><p style="margin:0" id="etudeQui"></p><button class="etude-fermer" type="button" id="etudeFermer">Fermer<i></i></button></div>
-  <div class="etude-zone" id="etudeZone"><div class="etude-piste" id="etudePiste"></div></div>
-  <div class="etude-bas"><span class="etude-compte" id="etudeCompte"></span><div class="etude-nav"><button class="etude-fl" type="button" id="etudePrec" aria-label="Précédent"><svg viewBox="0 0 18 18"><path d="M16 9H2M8 3L2 9l6 6"/></svg></button><button class="etude-fl" type="button" id="etudeSuiv" aria-label="Suivant"><svg viewBox="0 0 18 18"><path d="M2 9h14M10 3l6 6-6 6"/></svg></button></div></div>
-</div>
 
 <!-- 5 · Le modèle -->
 <section class="sec" id="modele" data-theme="sombre">
@@ -503,28 +407,6 @@
 var CONFIG = {
   clients: [ // noms affichés dans le ruban, avec leur accord
     'Gaspard Grosjean', 'Anthony Sirius', 'Mexed', 'Marcus Lawrence', 'Oran', 'Anthony Omenya', 'ScaleX'
-  ],
-  // Études de cas : une carte par client. Sans « slides », la carte affiche « Étude de cas à venir ».
-  cas: [
-    { nom: 'Gaspard Grosjean', marque: 'EcomBoss', carte: '../../assets/clients/gaspard-carte.jpg',
-      titre: '<em>+200K$</em> avec des leads qui avaient dit « pas le budget ».',
-      slides: {
-        couverture: { photo: '../../assets/clients/gaspard.jpg' },
-        contexte: { titre: 'Une machine high-ticket.', gris: 'Un angle mort.',
-          schema: { oui: ['Peut payer', 'Signé sur le programme principal.'], non: ['« Pas le budget »', 'Marqué perdu. Jamais rappelé.'] },
-          texte: 'Chaque business high-ticket a sa pile de leads perdus. <b>Plus le tunnel est gros, plus la pile est haute.</b>' },
-        action: { titre: 'Même tunnel.<br>Nouveau chiffre<em>.</em>', sous: 'On s\'est branchés à côté de son équipe de vente et on a repris chaque lead qui avait dit « pas le budget ».',
-          lignes: [
-            ['Une offre à laquelle ils peuvent dire oui.', 'Pensée pour ceux qui n\'avaient pas le budget du programme principal.'],
-            ['Nos setters les appellent tous.', 'Notre équipe, nos scripts, nos relances. Ses closers restent sur le high-ticket.'],
-            ['Un retour vers le programme principal.', 'Le « pas le budget » d\'aujourd\'hui peut devenir le client high-ticket de demain.']
-          ] },
-        resultat: { photo: '../../assets/clients/gaspard-resultat.jpg', chiffre: '+200K$', dit: 'générés le premier mois,', gris: 'avec des leads déjà marqués perdus.',
-          texte: 'Zéro avance. Payés uniquement au résultat.', fin: 'Chaque tunnel a sa pile.<br>Qu\'y a-t-il dans la vôtre ?' }
-      } },
-    { nom: 'Anthony Sirius', marque: 'IA Money Club', titre: '<em>+100K$</em> générés.' },
-    { nom: 'Mexed', titre: '<em>+100K$</em> générés.' },
-    { nom: 'Marcus Lawrence', titre: '<em>+100K$</em> générés.' }
   ]
 };
 // =====================================================
@@ -538,85 +420,6 @@ var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('ruban').innerHTML = html + html + html;
 })();
 
-
-// Études de cas : cartes + plein écran façon carrousel
-var etudes = (function () {
-  var L = CONFIG.cas, grille = document.getElementById('casCartes'), et = document.getElementById('etude'), piste = document.getElementById('etudePiste'), zone = document.getElementById('etudeZone');
-  var qui = document.getElementById('etudeQui'), compte = document.getElementById('etudeCompte'), prec = document.getElementById('etudePrec'), suiv = document.getElementById('etudeSuiv');
-  var i = 0, n = 0, sw = 0, ouverte = false, dernier = null;
-  function nb(t) { return String(t).replace(/« /g, '«&nbsp;').replace(/ »/g, '&nbsp;»').replace(/ \?/g, '&nbsp;?'); }
-  function nomMarque(c) { return c.nom + (c.marque ? ' <span>· ' + c.marque + '</span>' : ''); }
-  grille.innerHTML = L.map(function (c, k) {
-    var ok = !!c.slides, tag = ok ? 'button' : 'div';
-    return '<' + tag + ' class="carte"' + (ok ? ' type="button" data-k="' + k + '" aria-label="Voir l\'étude de cas de ' + c.nom + '"' : '') + '>'
-      + (c.carte ? '<img src="' + c.carte + '" alt="" loading="lazy">' : '<div class="carte-initiale">' + c.nom.charAt(0) + '</div>')
-      + '<p class="carte-lib">Étude de cas</p><div class="carte-bas"><p class="carte-qui">' + nomMarque(c) + '</p><p class="carte-titre">' + nb(c.titre) + '</p>'
-      + '<div class="carte-voir">' + (ok ? 'Voir l\'étude de cas<i></i>' : 'Étude de cas à venir') + '</div></div></' + tag + '>';
-  }).join('');
-  function slides(c) {
-    var S = c.slides, h = '', x = S.contexte, a = S.action, r = S.resultat;
-    h += '<div class="slide s-couv"><img src="' + S.couverture.photo + '" alt="' + c.nom + '"><div class="slide-in"><p class="s-lib">Étude de cas</p><div class="s-bas"><p class="s-qui anim">' + nomMarque(c) + '</p><p class="s-titre anim">' + c.titre + '</p></div></div></div>';
-    h += '<div class="slide s-ctx"><div class="slide-in"><p class="s-lib">Le contexte</p><p class="s-titre anim">' + x.titre + '<span class="gris">' + x.gris + '</span></p>'
-      + '<div class="s-schema anim"><svg viewBox="0 0 300 260"><path class="br br-oui" d="M14 150H120C190 150 200 30 286 30"/><path class="br br-perdu" d="M120 150C190 150 200 240 280 240"/><circle cx="14" cy="150" r="9" fill="#F4F2EE"/><circle cx="286" cy="30" r="11" fill="#F4F2EE"/><circle cx="282" cy="240" r="10" fill="none" stroke="#D2401C" stroke-width="3.5"/></svg>'
-      + '<p class="et et-appel"><small>Appel de vente</small></p><p class="et et-oui"><small>' + x.schema.oui[0] + '</small>' + x.schema.oui[1] + '</p><p class="et et-non"><small>' + x.schema.non[0] + '</small>' + x.schema.non[1] + '</p></div>'
-      + '<p class="s-txt anim">' + x.texte + '</p></div></div>';
-    h += '<div class="slide s-clair"><div class="slide-in"><p class="s-lib">Ce qu\'on a fait</p><p class="s-titre anim">' + a.titre + '</p><p class="s-sous anim">' + a.sous + '</p><ol class="s-lignes">'
-      + a.lignes.map(function (l) { return '<li class="anim"><b>' + l[0] + '</b><span>' + l[1] + '</span></li>'; }).join('') + '</ol></div></div>';
-    h += '<div class="slide s-res"><img src="' + r.photo + '" alt=""><div class="slide-in"><p class="s-lib">Le résultat</p><p class="s-gros anim">' + r.chiffre + '</p><p class="s-dit anim">' + r.dit + '<span>' + r.gris + '</span></p><p class="s-txt anim">' + r.texte + '</p>'
-      + '<div class="s-fin anim"><p>' + r.fin + '</p><a href="../../reserver.html">Réserver un appel</a></div></div></div>';
-    return h;
-  }
-  function taille() {
-    var h = Math.min(innerHeight - (innerWidth < 900 ? 150 : 180), 1100);
-    sw = Math.min(h * .8, innerWidth - (innerWidth < 900 ? 48 : 120));
-    et.style.setProperty('--sw', sw + 'px'); et.style.setProperty('--sh', Math.max(sw * 1.25, h) + 'px');
-  }
-  function aller(k, anim) {
-    i = Math.max(0, Math.min(n - 1, k));
-    var gap = innerWidth < 900 ? 12 : 24, x = -i * (sw + gap);
-    if (anim === false || calme) gsap.set(piste, { x: x }); else gsap.to(piste, { x: x, duration: .9, ease: 'expo.out' });
-    var sl = piste.children;
-    for (var j = 0; j < n; j++) sl[j].classList.toggle('active', j === i);
-    compte.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b> / ' + String(n).padStart(2, '0');
-    prec.disabled = i === 0; suiv.disabled = i === n - 1;
-    if (calme) return;
-    gsap.fromTo(sl[i].querySelectorAll('.anim'), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'expo.out', stagger: .06, delay: .15, overwrite: true });
-    var br = sl[i].querySelector('.br-oui');
-    if (br) { var l = br.getTotalLength(); gsap.fromTo(br, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', delay: .35 }); gsap.fromTo(sl[i].querySelector('.br-perdu'), { opacity: 0 }, { opacity: 1, duration: .6, delay: .9 }); }
-  }
-  function ouvrir(k) {
-    var c = L[k]; dernier = document.activeElement;
-    piste.innerHTML = nb(slides(c)); n = piste.children.length; qui.innerHTML = nomMarque(c);
-    taille(); ouverte = true; if (window.__lenis) window.__lenis.stop(); document.documentElement.style.overflow = 'hidden';
-    gsap.set(et, { visibility: 'visible' });
-    gsap.fromTo(et, { opacity: 0 }, { opacity: 1, duration: calme ? 0 : .45, ease: 'power2.out' });
-    gsap.fromTo(piste, { scale: .96 }, { scale: 1, duration: calme ? 0 : 1, ease: 'expo.out' });
-    aller(0, false); document.getElementById('etudeFermer').focus();
-  }
-  function fermer() {
-    if (!ouverte) return; ouverte = false;
-    gsap.to(et, { opacity: 0, duration: calme ? 0 : .35, ease: 'power2.in', onComplete: function () { gsap.set(et, { visibility: 'hidden' }); piste.innerHTML = ''; } });
-    document.documentElement.style.overflow = ''; if (window.__lenis) window.__lenis.start(); if (dernier) dernier.focus();
-  }
-  grille.addEventListener('click', function (e) { var b = e.target.closest('button.carte'); if (b) ouvrir(+b.dataset.k); });
-  document.getElementById('etudeFermer').addEventListener('click', fermer);
-  prec.addEventListener('click', function () { aller(i - 1); });
-  suiv.addEventListener('click', function () { aller(i + 1); });
-  addEventListener('keydown', function (e) { if (!ouverte) return; if (e.key === 'Escape') fermer(); if (e.key === 'ArrowRight') aller(i + 1); if (e.key === 'ArrowLeft') aller(i - 1); });
-  addEventListener('resize', function () { if (ouverte) { taille(); aller(i, false); } });
-  // Glisser au doigt ou à la souris ; clic sur une slide voisine = y aller
-  var x0 = null, xd = 0, base = 0;
-  zone.addEventListener('pointerdown', function (e) { if (e.target.closest('a')) return; x0 = e.clientX; xd = 0; base = gsap.getProperty(piste, 'x'); gsap.killTweensOf(piste); });
-  addEventListener('pointermove', function (e) { if (x0 === null) return; xd = e.clientX - x0; gsap.set(piste, { x: base + xd * (((i === 0 && xd > 0) || (i === n - 1 && xd < 0)) ? .3 : 1) }); });
-  addEventListener('pointerup', function (e) {
-    if (x0 === null) return; var d = xd; x0 = null;
-    if (Math.abs(d) > 50) return aller(i + (d < 0 ? 1 : -1));
-    var sl = e.target.closest && e.target.closest('.slide');
-    if (sl && Math.abs(d) < 6) { var k = Array.prototype.indexOf.call(piste.children, sl); if (k !== i) return aller(k); }
-    aller(i);
-  });
-  return {};
-})();
 
 // FAQ : ouverture animée, une seule à la fois
 (function () {
@@ -703,8 +506,6 @@ if (!calme) {
     });
     gsap.from('.faits b, .faits li > span', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '.faits', start: 'top 85%', once: true } });
 
-    // Cartes d'étude de cas : ouverture par le bas, en cascade
-    gsap.from('.carte', { clipPath: 'inset(100% 0 0 0 round 8px)', duration: 1.3, ease: 'expo.inOut', stagger: .1, scrollTrigger: { trigger: '.cas-cartes', start: 'top 85%', once: true } });
 
     // Médias : ouverture par le bas + léger décalage interne
     gsap.utils.toArray('.media .cadre').forEach(function (c) {
