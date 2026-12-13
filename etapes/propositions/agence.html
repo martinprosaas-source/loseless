@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loseless · On monétise votre audience</title>
-<meta name="description" content="Agence d'affiliation pour créateurs et infopreneurs. Offre, closers, tunnel, espace membre : vous ne créez rien, vous n'avancez rien.">
+<title>Loseless · Une nouvelle source de revenus, sans créer de produit</title>
+<meta name="description" content="Agence d'affiliation et de growth pour créateurs et infopreneurs. On crée une formation adaptée à votre niche et on la vend à votre communauté. Vous touchez une commission sur chaque vente, sans rien avancer.">
 <link rel="icon" href="../../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..500;1,8..60,400&display=swap">
@@ -116,6 +116,35 @@
   .compteur-texte { grid-column:9 / span 4; align-self:end; }
   .compteur-texte p { margin:0; font-size:20px; color:var(--fg2); }
   .compteur-texte p b { display:block; font:500 22px/1.25 var(--sans); letter-spacing:-.02em; color:var(--fg); margin-bottom:10px; }
+  /* Ce qu'on apporte */
+  .ap-blocs { display:grid; grid-template-columns:repeat(3,1fr); gap:0 var(--col); margin-top:clamp(48px,5.5vw,88px); }
+  .ap { position:relative; padding-top:30px; }
+  .ap > .hl { position:absolute; left:0; right:0; top:0; }
+  .ap h3 { margin:0; font:500 clamp(26px,2.6vw,40px)/1.05 var(--sans); letter-spacing:-.035em; }
+  .ap p { margin:18px 0 0; max-width:34ch; color:var(--fg2); }
+  .x { color:var(--vermillon); }
+  .modele-sous { grid-column:1 / span 8; margin:22px 0 0; font:italic 400 clamp(20px,1.8vw,26px)/1.3 var(--serif); color:var(--fg2); }
+  /* Preuve : citations, captures, équipe (emplacements remplis par CONFIG) */
+  .citations { display:grid; grid-template-columns:1fr 1fr; gap:0 var(--col); margin-top:clamp(80px,9vw,140px); }
+  .cit { position:relative; margin:0; padding-top:30px; }
+  .cit > .hl { position:absolute; left:0; right:0; top:0; }
+  .cit blockquote { margin:0; font:italic 400 clamp(22px,2.1vw,32px)/1.3 var(--serif); letter-spacing:-.01em; }
+  .cit figcaption { margin-top:20px; font:500 15px/1.3 var(--sans); } .cit figcaption span { color:var(--fg3); font-weight:400; margin-left:8px; }
+  .vide { color:var(--fg3); }
+  .paiements { display:grid; grid-template-columns:repeat(12,1fr); gap:0 var(--col); margin-top:clamp(70px,8vw,120px); align-items:start; }
+  .paiements .lib { grid-column:1 / span 4; margin:0; }
+  .caps { grid-column:6 / span 7; display:grid; grid-template-columns:repeat(3,1fr); gap:var(--col); }
+  .cap { position:relative; aspect-ratio:9/16; border-radius:6px; overflow:hidden; background:var(--cadre); display:grid; place-items:center; }
+  .cap img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cap span { font:500 13px/1.3 var(--sans); color:var(--fg3); text-align:center; padding:0 12px; }
+  .equipe { position:relative; display:flex; align-items:center; justify-content:space-between; gap:24px 48px; flex-wrap:wrap; margin-top:clamp(70px,8vw,120px); padding-top:28px; }
+  .equipe > .hl { position:absolute; left:0; right:0; top:0; }
+  .eq-lib { margin:0; font:500 15px/1.3 var(--sans); color:var(--fg2); }
+  .eq-gens { display:flex; gap:20px 48px; flex-wrap:wrap; }
+  .pers { display:flex; align-items:center; gap:14px; }
+  .pers .ph { position:relative; flex:none; width:56px; height:56px; border-radius:50%; overflow:hidden; background:var(--cadre); display:grid; place-items:center; font:600 18px/1 var(--sans); color:var(--fg3); }
+  .pers .ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .pers p { margin:0; font:500 16px/1.25 var(--sans); } .pers p span { display:block; font-weight:400; font-size:14px; color:var(--fg3); }
   .faits { display:grid; grid-template-columns:repeat(3,1fr); gap:0 var(--col); margin:clamp(72px,8vw,120px) 0 0; padding:0; list-style:none; }
   .faits li { position:relative; padding-top:28px; }
   .faits li .hl { position:absolute; left:0; right:0; top:0; }
@@ -204,6 +233,11 @@
     .avance { display:none; }
     .compteur, .compteur-texte { grid-column:1 / -1; } .compteur-texte { margin-top:28px; }
     .faits { grid-template-columns:1fr; gap:36px; }
+    .ap-blocs { grid-template-columns:1fr; gap:40px; }
+    .modele-sous { grid-column:1 / -1; }
+    .citations { grid-template-columns:1fr; gap:40px; }
+    .paiements .lib, .caps { grid-column:1 / -1; } .caps { margin-top:22px; }
+    .equipe { flex-direction:column; align-items:flex-start; }
     .modele-titre, .phrase { grid-column:1 / -1; }
     .qfq { margin-top:52px; }
     .qfq-ligne { grid-template-columns:minmax(0,1fr) 54px 66px; padding:18px 0; }
@@ -230,12 +264,12 @@
 <!-- 1 · Héros -->
 <section class="hero" id="haut" data-theme="clair">
   <div class="wrap">
-    <h1 class="dec">On monétise votre audience. <span class="acc">Vous encaissez.</span></h1>
+    <h1 class="dec">Une nouvelle source de revenus. <span class="acc">Sans créer de produit.</span></h1>
     <div class="grille hero-bas">
       <div class="hl"></div>
-      <p class="sur apparait">Agence d'affiliation pour créateurs et infopreneurs</p>
+      <p class="sur apparait">Agence d'affiliation et de growth pour créateurs et infopreneurs</p>
       <div class="droite apparait">
-        <p class="promesse"><span class="pc">Une offre clé en main pour votre communauté : nos closers, le tunnel, l'espace membre. <strong>Vous ne créez rien et vous n'avancez rien</strong>, on est payés uniquement sur ce qu'on vous fait gagner.</span><span class="mob">On s'occupe de tout : l'offre, les closers, le tunnel, l'espace membre. <strong>Vous n'avancez rien</strong>, on est payés sur vos ventes.</span></p>
+        <p class="promesse">On crée une formation adaptée à votre niche et on la vend à votre communauté. Vous touchez une commission sur chaque vente, <strong>sans rien avancer</strong>.</p>
         <div class="actions">
           <a class="btn" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span><i></i></a>
           <p class="preuve-h"><b>+600K$</b>générés en 3 mois pour nos clients</p>
@@ -250,6 +284,18 @@
   <div class="hl"></div>
   <div class="ruban-ligne"><p class="ruban-lib">Ils nous ont confié leur audience</p><div class="ruban-fen"><div class="ruban-piste" id="ruban"></div></div></div>
   <div class="hl"></div>
+</section>
+
+<!-- 2 bis · Ce qu'on apporte -->
+<section class="sec apporte" id="apporte" data-theme="clair">
+  <div class="wrap">
+    <h2 class="dec">Ce qu'on apporte.</h2>
+    <div class="ap-blocs">
+      <article class="ap"><div class="hl"></div><h3 class="apparait">L'offre</h3><p class="apparait">Une formation clé en main, adaptée à votre niche (e-commerce, agence, business…) et déjà testée sur 7 communautés. Votre audience paie juste un logiciel IA partenaire. Vous n'avez rien à créer.</p></article>
+      <article class="ap"><div class="hl"></div><h3 class="apparait">La machine</h3><p class="apparait">Le tunnel, l'espace membre, le CRM et le tracking, prêts en <span class="x" data-config="delai">[X] jours</span>.</p></article>
+      <article class="ap"><div class="hl"></div><h3 class="apparait">La vente et la croissance</h3><p class="apparait">Notre équipe vend, on suit les chiffres chaque semaine et on optimise ce qui convertit.</p></article>
+    </div>
+  </div>
 </section>
 
 <!-- 3 · Comment ça marche -->
@@ -271,7 +317,7 @@
       </article>
       <article class="pas">
         <div class="pas-haut"></div>
-        <span class="quand">Prêt en <span data-config="delai">X jours</span></span>
+        <span class="quand">Prêt en <span class="x" data-config="delai">[X] jours</span></span>
         <h3>On monte tout</h3>
         <p>L'offre, le tunnel de vente et l'espace membre. Vous validez, on construit.</p>
       </article>
@@ -284,8 +330,8 @@
       <article class="pas">
         <div class="pas-haut"></div>
         <span class="quand">Chaque semaine</span>
-        <h3>Nos closers vendent, vous encaissez</h3>
-        <p>Chaque prospect est rappelé par notre équipe. Les ventes tombent, vous touchez votre part.</p>
+        <h3>On vend et on optimise</h3>
+        <p>Notre équipe rappelle chaque prospect, on analyse les ventes chaque semaine et on améliore le tunnel. Vous touchez votre part.</p>
       </article>
     </div>
     <div class="avance"><i id="avance"></i></div>
@@ -304,6 +350,16 @@
       <li><div class="hl"></div><b><span class="nb" data-nb="0">0</span>$</b><span>avancé par nos clients pour lancer leur offre</span></li>
       <li><div class="hl"></div><b><span class="nb" data-nb="100">100</span>%</b><span>de notre rémunération dépend de vos ventes</span></li>
     </ul>
+    <div class="citations" id="citations"></div>
+    <div class="paiements">
+      <p class="lib apparait">Paiements reçus par nos clients, montants floutés</p>
+      <div class="caps" id="caps"></div>
+    </div>
+    <div class="equipe">
+      <div class="hl"></div>
+      <p class="eq-lib">Qui est derrière Loseless</p>
+      <div class="eq-gens" id="equipe"></div>
+    </div>
   </div>
 </section>
 
@@ -311,17 +367,16 @@
 <section class="sec" id="modele" data-theme="sombre">
   <div class="wrap grille">
     <h2 class="modele-titre dec">Vous avez l'audience. On fait le reste.</h2>
+    <p class="modele-sous apparait">On gagne seulement si vous gagnez.</p>
     <div class="qfq" role="table" aria-label="Qui fait quoi">
       <div class="qfq-ligne qfq-tete" role="row"><span class="t" role="columnheader">Qui fait quoi</span><span class="moi" role="columnheader">Vous</span><span role="columnheader">Loseless</span></div>
       <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>Votre audience</b><em>vous l'avez déjà</em></div><i class="c vous-fait" role="cell" aria-label="Vous"></i><i class="c" role="cell"></i></div>
       <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>Quelques stories ou un live</b><em>pour lancer l'offre</em></div><i class="c vous-fait" role="cell" aria-label="Vous"></i><i class="c" role="cell"></i></div>
-      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>L'offre</b><em>construite avec vous</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
+      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>L'offre, déjà testée</b><em>adaptée à votre niche</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
       <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>Le tunnel de vente</b><em>de la story au paiement</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
       <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>L'espace membre</b><em>pour vos clients</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
-      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>L'équipe de closers</b><em>qui rappelle chaque prospect</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
-      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>Le CRM</b><em>chaque lead suivi</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
-      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>Le suivi des ventes</b><em>chaque semaine</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
-      <div class="qfq-ligne qfq-total" role="row"><div class="hl"></div><span class="t" role="cell">Au total</span><strong class="moi" role="cell"><span class="nb-q" data-nb="2">2</span></strong><strong role="cell"><span class="nb-q" data-nb="6">6</span></strong></div>
+      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>L'équipe de vente</b><em>rappels, CRM et suivi des ventes chaque semaine</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
+      <div class="qfq-ligne qfq-total" role="row"><div class="hl"></div><span class="t" role="cell">Au total</span><strong class="moi" role="cell"><span class="nb-q" data-nb="2">2</span></strong><strong role="cell"><span class="nb-q" data-nb="4">4</span></strong></div>
     </div>
     <p class="phrase" id="phrase">Zéro avance. Zéro frais fixe. On prend un pourcentage sur ce qu'on vous fait gagner, rien d'autre.</p>
   </div>
@@ -335,16 +390,16 @@
     <div class="pq-col pq-oui">
       <div class="qui">C'est pour vous si</div>
       <ul>
-        <li><div class="hl"></div><i>+</i><span>10K$ de chiffre d'affaires minimum <span class="pq-det">avec votre écosystème</span></span></li>
+        <li><div class="hl"></div><i>+</i><span>10K$ de chiffre d'affaires par mois minimum <span class="pq-det">avec votre écosystème</span></span></li>
         <li><div class="hl"></div><i>+</i><span>100 leads par mois minimum</span></li>
-        <li><div class="hl"></div><i>+</i><span>Toutes les niches <span class="pq-det">surtout e-commerce, IA, SaaS et trading</span></span></li>
+        <li><div class="hl"></div><i>+</i><span>Toutes les niches <span class="pq-det">surtout e-commerce, IA et SaaS</span></span></li>
         <li><div class="hl"></div><i>+</i><span>Votre audience vous fait confiance</span></li>
       </ul>
     </div>
     <div class="pq-col pq-non">
       <div class="qui">Pas pour vous si</div>
       <ul>
-        <li><div class="hl"></div><i>−</i><span>Moins de 10K$ de chiffre d'affaires</span></li>
+        <li><div class="hl"></div><i>−</i><span>Moins de 10K$ de chiffre d'affaires par mois</span></li>
         <li><div class="hl"></div><i>−</i><span>Moins de 100 leads par mois</span></li>
         <li><div class="hl"></div><i>−</i><span>Vous ne voulez jamais parler de l'offre</span></li>
       </ul>
@@ -361,13 +416,14 @@
       <a class="btn" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span><i></i></a>
     </div>
     <div class="faq">
-      <details><div class="hl"></div><summary>Je dois avancer de l'argent ?<i></i></summary><div class="rep"><p>Non. Zéro avance, zéro frais fixe. On est payés uniquement sur ce qu'on vous fait gagner.</p></div></details>
-      <details><div class="hl"></div><summary>Combien vous prenez ?<i></i></summary><div class="rep"><p>Un pourcentage sur ce qu'on vous fait gagner, fixé à l'appel selon votre audience. Zéro avance, zéro frais fixe.</p></div></details>
-      <details><div class="hl"></div><summary>Concrètement, qu'est-ce que je dois faire ?<i></i></summary><div class="rep"><p>Quelques stories ou un live auprès de votre audience. On gère tout le reste : l'offre, le tunnel, l'espace membre, les closers et le suivi des ventes.</p></div></details>
-      <details><div class="hl"></div><summary>En combien de temps c'est lancé ?<i></i></summary><div class="rep"><p><span data-config="delai">X jours</span> après notre premier appel.</p></div></details>
+      <details><div class="hl"></div><summary>Vous vendez quoi à mon audience ?<i></i></summary><div class="rep"><p>Une formation clé en main, adaptée à votre niche et déjà testée sur plusieurs communautés. Votre audience paie juste un logiciel IA partenaire. On vous présente tout en détail pendant l'appel.</p></div></details>
+      <details><div class="hl"></div><summary>Je dois avancer de l'argent ?<i></i></summary><div class="rep"><p>Non, vous n'avancez rien. On est payés uniquement sur ce qu'on vous fait gagner.</p></div></details>
+      <details><div class="hl"></div><summary>Combien vous prenez ?<i></i></summary><div class="rep"><p>Un pourcentage sur ce qu'on vous fait gagner, fixé à l'appel selon votre audience.</p></div></details>
+      <details><div class="hl"></div><summary>Concrètement, qu'est-ce que je dois faire ?<i></i></summary><div class="rep"><p>Quelques stories ou un live auprès de votre audience. On gère tout le reste : l'offre, le tunnel, l'espace membre, la vente et le suivi des chiffres.</p></div></details>
+      <details><div class="hl"></div><summary>En combien de temps c'est lancé ?<i></i></summary><div class="rep"><p><span class="x" data-config="delai">[X] jours</span> après notre premier appel.</p></div></details>
       <details><div class="hl"></div><summary>Mon audience est petite, ça marche quand même ?<i></i></summary><div class="rep"><p>Le nombre d'abonnés compte moins que votre business : on demande au minimum 10K$ de chiffre d'affaires et 100 leads par mois. On regarde vos chiffres ensemble pendant l'appel, et si ça ne peut pas marcher, on vous le dit franchement.</p></div></details>
-      <details><div class="hl"></div><summary>Ça peut abîmer mon image ?<i></i></summary><div class="rep"><p>Non. L'offre est construite avec vous, à votre image, et vous validez tout avant le lancement. Nos closers parlent à votre audience comme vous le feriez, sans forcer.</p></div></details>
-      <details><div class="hl"></div><summary>Comment et quand je suis payé ?<i></i></summary><div class="rep"><p data-config="paiement">Réponse à préciser : qui encaisse les ventes, à quelle fréquence, et comment on facture notre part.</p></div></details>
+      <details><div class="hl"></div><summary>Ça peut abîmer mon image ?<i></i></summary><div class="rep"><p>Non. L'offre est adaptée à votre niche et à votre image, et vous validez tout avant le lancement. Notre équipe parle à votre audience comme vous le feriez, sans forcer.</p></div></details>
+      <details><div class="hl"></div><summary>Comment et quand je suis payé ?<i></i></summary><div class="rep"><p>Les ventes sont versées directement sur votre compte par la plateforme partenaire, chaque semaine. Vous nous reversez ensuite notre part, sur facture.</p></div></details>
     </div>
   </div>
 </section>
@@ -396,6 +452,18 @@
 var CONFIG = {
   clients: [ // noms affichés dans le ruban, avec leur accord
     'Gaspard Grosjean', 'Anthony Sirius', 'Mexed', 'Marcus Lawrence', 'Oran', 'Anthony Omenya', 'ScaleX'
+  ],
+  delai: '[X] jours', // délai de lancement, ex. '14 jours'
+  // Citations clients (avec leur accord). Laisser texte vide = emplacement visible.
+  citations: [
+    { prenom: 'Prénom', qui: 'Créateur, niche', texte: '' },
+    { prenom: 'Prénom', qui: 'Infopreneur, niche', texte: '' }
+  ],
+  // Captures de paiements, montants floutés : chemins d'images ('' = emplacement)
+  paiements: ['', '', ''],
+  equipe: [
+    { prenom: 'Hugo', role: 'Rôle à préciser', photo: '' },
+    { prenom: 'Martin', role: 'Rôle à préciser', photo: '' }
   ]
 };
 // =====================================================
@@ -409,6 +477,20 @@ var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('ruban').innerHTML = html + html + html;
 })();
 
+
+// Emplacements remplis depuis CONFIG
+(function () {
+  document.querySelectorAll('[data-config="delai"]').forEach(function (e) { e.textContent = CONFIG.delai; if (!/\[X\]/.test(CONFIG.delai)) e.classList.remove('x'); });
+  document.getElementById('citations').innerHTML = CONFIG.citations.map(function (c) {
+    return '<figure class="cit"><div class="hl"></div><blockquote class="apparait' + (c.texte ? '' : ' vide') + '">« ' + (c.texte || 'Citation du client à venir.') + ' »</blockquote><figcaption class="apparait">' + c.prenom + '<span>' + c.qui + '</span></figcaption></figure>';
+  }).join('');
+  document.getElementById('caps').innerHTML = CONFIG.paiements.map(function (src) {
+    return '<div class="cap apparait">' + (src ? '<img src="' + src + '" alt="Paiement reçu, montant flouté" loading="lazy">' : '<span>Capture floutée à venir</span>') + '</div>';
+  }).join('');
+  document.getElementById('equipe').innerHTML = CONFIG.equipe.map(function (m) {
+    return '<div class="pers apparait"><span class="ph">' + (m.photo ? '<img src="' + m.photo + '" alt="' + m.prenom + '">' : m.prenom.charAt(0)) + '</span><p>' + m.prenom + '<span>' + m.role + '</span></p></div>';
+  }).join('');
+})();
 
 // FAQ : ouverture animée, une seule à la fois
 (function () {
