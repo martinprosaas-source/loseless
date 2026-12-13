@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless · Héros « fonds »</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="pied.css">
+<style>
+  :root { --nuit:#0D0B0A; --texte:#F4F2EE; --doux:rgba(244,242,238,.62); --faible:rgba(244,242,238,.42); --vermillon:#D2401C; --braise:#FF6A3D; --g:clamp(18px,4vw,40px); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--nuit); color:var(--texte); font:400 16px/1.5 "Schibsted Grotesk",system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+
+  .hero { position:relative; isolation:isolate; min-height:100svh; overflow:hidden; display:flex; flex-direction:column; background:var(--nuit); color:var(--texte); transition:background .6s; }
+  .fx { position:absolute; inset:0; z-index:-2; pointer-events:none; overflow:hidden; }
+  .fx > i { position:absolute; display:block; opacity:0; transition:opacity .8s; }
+  .grain { position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.14; mix-blend-mode:overlay; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  header { position:relative; z-index:20; height:84px; }
+  .head { max-width:1240px; height:100%; margin:0 auto; padding:0 var(--g); display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .head img { height:24px; display:block; }
+  .head nav { display:flex; gap:32px; font-size:15px; color:var(--doux); }
+  .head nav a:hover { color:var(--texte); }
+  .btn { display:inline-flex; align-items:center; gap:10px; height:44px; padding:0 20px; border-radius:999px; font-weight:600; font-size:15px; transition:transform .25s, background .25s, color .25s; }
+  .btn svg { width:16px; height:16px; transition:transform .25s; } .btn:hover svg { transform:translateX(3px); }
+  .btn--plein { background:var(--texte); color:#121212; } .btn--plein:hover { background:#fff; }
+  .btn--grand { height:58px; padding:0 30px; font-size:17px; }
+
+  main { position:relative; z-index:5; flex:1; display:flex; flex-direction:column; justify-content:center; padding:20px var(--g) 110px; text-align:center; }
+  .sur { margin:0; font-size:13px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--faible); }
+  h1 { margin:18px auto 0; font-size:clamp(42px,6.6vw,98px); line-height:.96; letter-spacing:-.05em; font-weight:800; text-wrap:balance; }
+  .souligne { position:relative; display:inline-block; color:var(--braise); }
+  .souligne svg { position:absolute; left:-2%; bottom:-.16em; width:104%; height:.28em; overflow:visible; }
+  .souligne path { fill:none; stroke:var(--vermillon); stroke-width:6; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; animation:trace 1.1s 1s cubic-bezier(.6,0,.2,1) forwards; }
+  @keyframes trace { to { stroke-dashoffset:0; } }
+  .preuve { margin:0; font-size:16px; color:var(--doux); } .preuve b { color:var(--texte); font-weight:700; font-size:20px; letter-spacing:-.02em; margin-right:4px; }
+  .promesse { margin:26px auto 0; max-width:40em; font-size:clamp(17px,1.4vw,19px); line-height:1.55; color:var(--faible); }
+  .promesse strong { color:var(--texte); font-weight:600; white-space:nowrap; }
+  .boutons { display:flex; justify-content:center; align-items:center; gap:14px 26px; margin-top:32px; flex-wrap:wrap; }
+  .apparait { animation:monte .9s cubic-bezier(.2,.8,.2,1) both; }
+  .apparait:nth-of-type(2) { animation-delay:.1s; } .apparait:nth-of-type(3) { animation-delay:.2s; } .apparait:nth-of-type(4) { animation-delay:.3s; }
+  @keyframes monte { from { opacity:0; transform:translateY(16px); } }
+  .hero::after { content:""; position:absolute; inset:auto 0 0; height:180px; background:linear-gradient(rgba(13,11,10,0),rgba(13,11,10,.55) 55%,#0D0B0A); z-index:-1; pointer-events:none; }
+
+  /* ===== 1 · Aube : le soleil se lève sous le texte ===== */
+  .aube .a1 { opacity:1; left:50%; bottom:-50vh; width:150vw; height:100vh; margin-left:-75vw; border-radius:50%;
+    background:radial-gradient(closest-side,#FFD2BF 0%,#FF8A5C 16%,#E5531F 30%,#9C3015 48%,rgba(60,22,12,.7) 66%,transparent 100%); animation:respire 9s ease-in-out infinite; }
+  .aube .a2 { opacity:1; left:50%; bottom:-30vh; width:70vw; height:52vh; margin-left:-35vw; border-radius:50%; background:radial-gradient(closest-side,rgba(255,236,224,.75),rgba(255,180,158,0)); filter:blur(30px); animation:respire 9s ease-in-out infinite reverse; }
+  .aube .a3 { opacity:1; inset:0; background:linear-gradient(180deg,#0D0B0A 0%,rgba(13,11,10,.85) 30%,rgba(13,11,10,0) 62%); }
+  @keyframes respire { 50% { transform:scale(1.04) translateY(-1.5%); } }
+
+  /* ===== 2 · Velours : dégradé fluide (mesh) qui ondule ===== */
+  .velours .a1, .velours .a2, .velours .a3, .velours .a4 { opacity:.85; border-radius:50%; filter:blur(90px); }
+  .velours .a1 { width:62vw; height:62vw; left:-14vw; bottom:-30vw; background:#D2401C; animation:d1 22s ease-in-out infinite alternate; }
+  .velours .a2 { width:52vw; height:52vw; right:-12vw; bottom:-22vw; background:#FF8A5C; opacity:.7; animation:d2 26s ease-in-out infinite alternate; }
+  .velours .a3 { width:46vw; height:46vw; left:28vw; bottom:-28vw; background:#5A2414; animation:d3 19s ease-in-out infinite alternate; }
+  .velours .a4 { width:40vw; height:40vw; left:8vw; top:-26vw; background:#3A1A10; opacity:.9; animation:d2 30s ease-in-out infinite alternate-reverse; }
+  .velours .a5 { opacity:1; inset:0; background:radial-gradient(60% 45% at 50% 42%,rgba(13,11,10,.72),rgba(13,11,10,0) 100%); }
+  @keyframes d1 { to { transform:translate(22vw,-10vw) scale(1.15); } }
+  @keyframes d2 { to { transform:translate(-20vw,-6vw) scale(.9); } }
+  @keyframes d3 { to { transform:translate(-12vw,-14vw) scale(1.2); } }
+
+  /* ===== 3 · Scène : un projecteur tombe sur le titre ===== */
+  .scene .a1 { opacity:1; left:50%; top:-4vh; width:80vw; height:108%; margin-left:-40vw; filter:blur(22px); transform-origin:50% 0; animation:balance 14s ease-in-out infinite; }
+  .scene .a1::before { content:""; position:absolute; inset:0; clip-path:polygon(45% 0,55% 0,96% 100%,4% 100%);
+    background:linear-gradient(180deg,rgba(255,226,210,.55),rgba(255,160,120,.22) 45%,rgba(210,64,28,.10) 80%,transparent); }
+  .scene .a1::after { content:""; position:absolute; inset:0; clip-path:polygon(48% 0,52% 0,70% 100%,30% 100%); background:linear-gradient(180deg,rgba(255,240,230,.4),transparent 75%); }
+  .scene .a2 { opacity:1; left:50%; bottom:-10vh; width:90vw; height:44vh; margin-left:-45vw; border-radius:50%; background:radial-gradient(closest-side,rgba(255,106,61,.75),rgba(210,64,28,.18) 55%,transparent); filter:blur(10px); }
+  .scene .a3 { opacity:1; left:50%; top:-60px; width:340px; height:120px; margin-left:-170px; border-radius:50%; background:radial-gradient(closest-side,rgba(255,226,210,.9),transparent); filter:blur(18px); }
+  .scene .a4 { opacity:.55; inset:0; background-image:radial-gradient(1.4px 1.4px at 20% 30%,#FFD2BF,transparent),radial-gradient(1.2px 1.2px at 63% 22%,#FFD2BF,transparent),radial-gradient(1px 1px at 44% 58%,#FFD2BF,transparent),radial-gradient(1.6px 1.6px at 55% 44%,#FFB49E,transparent),radial-gradient(1px 1px at 38% 16%,#fff,transparent),radial-gradient(1.3px 1.3px at 58% 70%,#FFB49E,transparent);
+    background-size:100% 100%; animation:poussiere 18s linear infinite; -webkit-mask:conic-gradient(from 180deg at 50% 0%,transparent 160deg,#000 180deg,transparent 200deg); mask:conic-gradient(from 180deg at 50% 0%,transparent 160deg,#000 180deg,transparent 200deg); }
+  @keyframes balance { 0%,100% { transform:rotate(-2.5deg); } 50% { transform:rotate(2.5deg); } }
+  @keyframes poussiere { to { transform:translateY(-8%); } }
+
+  /* ===== 4 · Aurore : rideaux de lumière qui ondulent ===== */
+  .aurore .a1, .aurore .a2 { opacity:1; left:-20%; right:-20%; bottom:-6vh; height:70vh; filter:blur(38px);
+    -webkit-mask:linear-gradient(180deg,transparent,#000 40%,#000 70%,transparent); mask:linear-gradient(180deg,transparent,#000 40%,#000 70%,transparent); }
+  .aurore .a1 { background:repeating-linear-gradient(100deg,rgba(210,64,28,0) 0 6%,rgba(255,106,61,.55) 9%,rgba(210,64,28,0) 13%,rgba(255,180,158,.35) 17%,rgba(210,64,28,0) 22%); animation:rideau 16s ease-in-out infinite alternate; }
+  .aurore .a2 { background:repeating-linear-gradient(80deg,rgba(90,36,20,0) 0 8%,rgba(210,64,28,.6) 12%,rgba(90,36,20,0) 18%); animation:rideau 22s ease-in-out infinite alternate-reverse; opacity:.8; }
+  .aurore .a3 { opacity:1; inset:0; background:linear-gradient(180deg,#0D0B0A 15%,rgba(13,11,10,.55) 45%,transparent 70%); }
+  @keyframes rideau { to { transform:translateX(12%) skewX(-6deg); } }
+
+  /* ===== 5 · Crème : version claire, papier qui rougit en bas ===== */
+  .creme { background:#F4F2EE; --texte:#121212; --doux:rgba(18,18,18,.64); --faible:rgba(18,18,18,.5); }
+  .creme .a1 { opacity:1; left:50%; bottom:-62vh; width:160vw; height:100vh; margin-left:-80vw; border-radius:50%;
+    background:radial-gradient(closest-side,#FF6A3D 0%,#FF8A5C 22%,#FFB49E 42%,#F7D9CB 62%,rgba(244,242,238,0) 100%); animation:respire 10s ease-in-out infinite; }
+  .creme .grain { mix-blend-mode:multiply; opacity:.1; }
+  .creme .btn--plein { background:#121212; color:#F4F2EE; } .creme .btn--plein:hover { background:#000; }
+  .creme .souligne { color:#D2401C; }
+  .head .logo-encre { display:none; } .creme .head .logo-papier { display:none; } .creme .head .logo-encre { display:block; }
+  .creme::after { background:linear-gradient(rgba(13,11,10,0),#0D0B0A); height:40px; }
+
+  /* Sélecteur de fond (pour choisir, retiré ensuite) */
+  .choix { position:fixed; z-index:100; left:50%; bottom:18px; transform:translateX(-50%); display:flex; gap:4px; padding:5px; border-radius:999px; background:rgba(20,16,14,.78); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 10px 40px -10px #000; }
+  .choix button { border:0; background:none; color:rgba(244,242,238,.6); font:600 13px "Schibsted Grotesk",sans-serif; padding:9px 14px; border-radius:999px; cursor:pointer; white-space:nowrap; }
+  .choix button[aria-pressed="true"] { background:#F4F2EE; color:#121212; }
+
+  @media (max-width:760px) {
+    .head nav { display:none; } .sur { display:none; } main { padding:10px var(--g) 120px; } h1 br { display:none; }
+    .promesse { font-size:16px; margin-top:18px; } .boutons { flex-direction:column; margin-top:24px; gap:12px; } .preuve { font-size:14px; } .preuve b { font-size:17px; }
+    .choix { left:10px; right:10px; transform:none; overflow-x:auto; justify-content:flex-start; } .choix button { padding:9px 11px; font-size:12.5px; }
+    .aube .a1 { width:240vw; margin-left:-120vw; bottom:-50vh; } .aube .a2 { width:120vw; margin-left:-60vw; }
+    .velours .a1 { width:120vw; height:120vw; } .velours .a2 { width:100vw; height:100vw; } .velours .a3 { width:90vw; height:90vw; } .velours .a4 { width:90vw; height:90vw; }
+    .creme .a1 { width:260vw; margin-left:-130vw; bottom:-55vh; }
+  }
+  @media (prefers-reduced-motion:reduce) { .fx > i, .apparait, .souligne path { animation:none !important; } .souligne path { stroke-dashoffset:0; } }
+</style>
+</head>
+<body>
+
+<section class="hero aube" id="hero">
+  <div class="fx" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <header><div class="head">
+    <a href="#"><img class="logo-papier" src="../../assets/logo/loseless-logo-horizontal-papier.svg" alt="Loseless" width="144" height="24"><img class="logo-encre" src="../../assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="144" height="24"></a>
+    <nav><a href="#">Comment ça marche</a><a href="#">Le modèle</a><a href="#">La preuve</a><a href="#">FAQ</a></nav>
+    <a class="btn btn--plein" href="../../reserver.html">Réserver un appel</a>
+  </div></header>
+
+  <main>
+    <p class="sur apparait">Agence d'affiliation pour business high-ticket</p>
+    <h1 class="apparait">On monétise votre audience. <br><span class="souligne">Vous encaissez.<svg viewBox="0 0 520 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 14C120 4 300 3 514 12"/></svg></span></h1>
+    <p class="promesse apparait">Une offre clé en main pour votre communauté, notre équipe de closers, le tunnel, l'espace membre. <strong>Vous ne créez rien et vous n'avancez rien</strong> : on se rémunère uniquement sur ce qu'on vous fait gagner.</p>
+    <div class="boutons apparait">
+      <p class="preuve"><b>+500K$</b> générés en 3 mois pour nos clients</p>
+      <a class="btn btn--plein btn--grand" href="../../reserver.html">Réserver un appel <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </main>
+</section>
+
+<nav class="choix" aria-label="Choisir le fond">
+  <button data-f="aube">1 · Aube</button><button data-f="velours">2 · Velours</button><button data-f="scene">3 · Scène</button><button data-f="aurore">4 · Aurore</button><button data-f="creme">5 · Crème</button>
+</nav>
+
+<footer class="hwf" id="pied" data-fond="#0D0B0A"></footer>
+
+<script>
+(function () {
+  var hero = document.getElementById('hero'), btns = document.querySelectorAll('.choix button'), FONDS = ['aube', 'velours', 'scene', 'aurore', 'creme'];
+  function choisir(f) {
+    FONDS.forEach(function (x) { hero.classList.toggle(x, x === f); });
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === f); });
+    history.replaceState(null, '', '#' + f);
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { choisir(b.dataset.f); }); });
+  addEventListener('keydown', function (e) { var n = +e.key; if (n >= 1 && n <= 5) choisir(FONDS[n - 1]); });
+  choisir(FONDS.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'aube');
+})();
+</script>
+<script src="pied.js"></script>
+</body>
+</html>
