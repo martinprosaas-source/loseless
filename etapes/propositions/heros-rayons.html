@@ -70,6 +70,7 @@
   .hwf { background:transparent !important; border-top:0 !important; z-index:1; }
   @media (max-width:760px) {
     .head nav { display:none; } .sur { display:none; } main { padding:10px var(--g) 120px; } h1 br { display:none; }
+    .sur { display:block !important; font-size:10.5px; letter-spacing:.12em; max-width:26em; margin:0 auto; text-wrap:balance; }
     .promesse { font-size:16px; margin-top:18px; } .boutons { flex-direction:column; margin-top:24px; gap:12px; } .preuve { font-size:14px; } .preuve b { font-size:17px; }
   }
   @media (prefers-reduced-motion:reduce) { .fx > i, .apparait, .souligne path { animation:none !important; } .souligne path { stroke-dashoffset:0; } }
@@ -77,6 +78,7 @@
   @media (max-width:760px) {
     .hero { min-height:0; }
     main { flex:none; justify-content:flex-start; padding:28px var(--g) 64px; }
+    .sur { display:block !important; font-size:10.5px; letter-spacing:.12em; max-width:26em; margin:0 auto; text-wrap:balance; }
     .promesse { font-size:16px; line-height:1.5; max-width:22em; } .promesse .pc { display:none; } .promesse .mob { display:inline; } .promesse strong { white-space:normal; }
     .hwf { height:calc(290px + 72vw) !important; }
     .hwf-top { row-gap:14px !important; padding-top:8px !important; }
@@ -94,11 +96,11 @@
   </div></header>
 
   <main>
-    <p class="sur apparait">Agence d'affiliation pour business high-ticket</p>
+    <p class="sur apparait">Agence d'affiliation pour créateurs et infopreneurs</p>
     <h1 class="apparait">On monétise votre audience. <br><span class="souligne"><span class="brille">Vous encaissez.</span><svg viewBox="0 0 520 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 14C120 4 300 3 514 12"/></svg></span></h1>
-    <p class="promesse apparait"><span class="pc">Une offre clé en main pour votre communauté, notre équipe de closers, le tunnel, l'espace membre. <strong>Vous ne créez rien et vous n'avancez rien</strong> : on se rémunère uniquement sur ce qu'on vous fait gagner.</span><span class="mob">On s'occupe de tout : l'offre, les closers, le tunnel, l'espace membre. <strong>Vous n'avancez rien</strong>, on est payés sur vos ventes.</span></p>
+    <p class="promesse apparait"><span class="pc">Une offre clé en main pour votre communauté : nos closers, le tunnel, l'espace membre. <strong>Vous ne créez rien et vous n'avancez rien</strong>, on est payés uniquement sur ce qu'on vous fait gagner.</span><span class="mob">On s'occupe de tout : l'offre, les closers, le tunnel, l'espace membre. <strong>Vous n'avancez rien</strong>, on est payés sur vos ventes.</span></p>
     <div class="boutons apparait">
-      <p class="preuve"><b>+500K$</b> générés en 3 mois pour nos clients</p>
+      <p class="preuve"><b>+600K$</b> générés en 3 mois pour nos clients</p>
       <a class="btn btn--plein btn--grand" href="../../reserver.html">Réserver un appel <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
   </main>
@@ -107,6 +109,13 @@
 
 <footer class="hwf" id="pied" data-fond="transparent" data-point="#1A0E0A" data-mobile="symbole"></footer>
 
+<script>
+// Titre alternatif à tester : ?titre=b
+if (new URLSearchParams(location.search).get('titre') === 'b') {
+  var h = document.querySelector('h1'), svg = h.querySelector('svg').outerHTML;
+  h.innerHTML = 'Vous avez l\'audience. <br><span class="souligne"><span class="brille">On s\'occupe du reste.</span>' + svg + '</span>';
+}
+</script>
 <script src="pied.js"></script>
 </body>
 </html>
