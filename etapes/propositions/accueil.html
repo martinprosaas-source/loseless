@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless · On monétise votre audience</title>
+<meta name="description" content="Agence d'affiliation pour créateurs et infopreneurs. Offre, closers, tunnel, espace membre : vous ne créez rien, vous n'avancez rien.">
+<link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="pied.css">
+<style>
+  :root { --nuit:#0D0B0A; --carte:#16110E; --ligne:rgba(244,242,238,.1); --texte:#F4F2EE; --doux:rgba(244,242,238,.66); --faible:rgba(244,242,238,.44); --vermillon:#D2401C; --braise:#FF6A3D; --peche:#FFB49E; --g:clamp(18px,4vw,40px); --max:1200px; }
+  * { box-sizing:border-box; }
+  html { overflow-x:clip; scroll-behavior:smooth; scroll-padding-top:80px; background:var(--nuit); }
+  body { margin:0; background:var(--nuit); color:var(--texte); font:400 16px/1.5 "Schibsted Grotesk",system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  img { display:block; max-width:100%; }
+  .grain { position:fixed; inset:0; z-index:100; pointer-events:none; opacity:.07; mix-blend-mode:overlay; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* ---------- Emplacements à compléter (bien visibles, à retirer à la livraison) ---------- */
+  .trou { position:relative; outline:1.5px dashed rgba(255,180,158,.55); outline-offset:3px; border-radius:6px; }
+  .trou::after { content:"À compléter"; position:absolute; top:10px; right:12px; z-index:3; padding:2px 7px; border-radius:999px; background:#FFB49E; color:#2A120A; font:700 9.5px/1.4 "Schibsted Grotesk",sans-serif; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; pointer-events:none; }
+  .trou-txt { color:var(--peche); background:rgba(255,180,158,.1); border-bottom:1px dashed rgba(255,180,158,.6); padding:0 3px; border-radius:3px; }
+
+  /* ---------- En-tête ---------- */
+  header { position:fixed; inset:0 0 auto; z-index:50; height:72px; transition:background .35s, box-shadow .35s, backdrop-filter .35s; }
+  header.colle { background:rgba(13,11,10,.72); -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3); box-shadow:0 1px 0 var(--ligne); }
+  .head { max-width:calc(var(--max) + 2*var(--g)); height:100%; margin:0 auto; padding:0 var(--g); display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .head img { height:24px; }
+  .head nav { display:flex; gap:30px; font-size:15px; color:var(--doux); }
+  .head nav a { transition:color .2s; } .head nav a:hover { color:var(--texte); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:44px; padding:0 20px; border-radius:999px; font-weight:600; font-size:15px; transition:transform .25s, background .25s; white-space:nowrap; }
+  .btn svg { width:16px; height:16px; transition:transform .25s; } .btn:hover svg { transform:translateX(3px); }
+  .btn--plein { background:var(--texte); color:#121212; } .btn--plein:hover { background:#fff; }
+  .btn--grand { height:58px; padding:0 30px; font-size:17px; }
+
+  /* ---------- Sections communes ---------- */
+  section { position:relative; }
+  .bloc { max-width:calc(var(--max) + 2*var(--g)); margin:0 auto; padding:clamp(80px,11vw,140px) var(--g) 0; }
+  .etiq { display:inline-flex; align-items:center; gap:10px; margin:0; font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--braise); }
+  .etiq::before { content:""; width:18px; height:1.5px; background:currentColor; }
+  h2 { margin:16px 0 0; font-size:clamp(34px,4.6vw,64px); line-height:1; letter-spacing:-.045em; font-weight:800; text-wrap:balance; }
+  h2 em { font-style:normal; color:var(--braise); }
+  .chapo { margin:18px 0 0; max-width:36em; font-size:clamp(16px,1.3vw,18px); color:var(--doux); text-wrap:pretty; }
+  .rv { opacity:0; transform:translateY(22px); transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+  .rv.vu { opacity:1; transform:none; }
+
+  /* ---------- 1 · Héros ---------- */
+  .hero { position:relative; min-height:100svh; display:flex; flex-direction:column; overflow-x:clip; }
+  .hero::before { content:""; position:absolute; left:50%; bottom:-30vh; width:130vw; height:60vh; margin-left:-65vw; border-radius:50%; background:radial-gradient(closest-side,rgba(210,64,28,.34),rgba(210,64,28,.1) 55%,transparent); pointer-events:none; animation:souffle 12s ease-in-out infinite; }
+  .hero main { position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:center; padding:110px var(--g) 90px; text-align:center; }
+  .sur { margin:0; font-size:13px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--faible); }
+  h1 { margin:18px auto 0; font-size:clamp(42px,6.6vw,98px); line-height:.96; letter-spacing:-.05em; font-weight:800; text-wrap:balance; }
+  .souligne { position:relative; display:inline-block; color:var(--braise); }
+  .souligne svg { position:absolute; left:-2%; bottom:-.16em; width:104%; height:.28em; overflow:visible; }
+  .souligne path { fill:none; stroke:var(--vermillon); stroke-width:6; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; animation:trace 1.1s 1s cubic-bezier(.6,0,.2,1) forwards; }
+  .brille { background:linear-gradient(100deg,#FF6A3D 0%,#FF6A3D 40%,#FFE1C9 50%,#FF6A3D 60%,#FF6A3D 100%); background-size:250% 100%; background-position:100% 0; -webkit-background-clip:text; background-clip:text; color:transparent; animation:reflet 5.5s 2.2s cubic-bezier(.45,0,.2,1) infinite; }
+  .promesse { margin:26px auto 0; max-width:40em; font-size:clamp(17px,1.4vw,19px); line-height:1.55; color:var(--faible); }
+  .promesse strong { color:var(--texte); font-weight:600; }
+  .promesse .mob { display:none; }
+  .boutons { display:flex; justify-content:center; align-items:center; gap:14px 26px; margin-top:32px; flex-wrap:wrap; }
+  .preuve-h { margin:0; font-size:16px; color:var(--doux); } .preuve-h b { color:var(--texte); font-weight:700; font-size:20px; letter-spacing:-.02em; margin-right:4px; }
+  .apparait { animation:monte .9s cubic-bezier(.2,.8,.2,1) both; }
+  .apparait:nth-child(2) { animation-delay:.1s; } .apparait:nth-child(3) { animation-delay:.2s; } .apparait:nth-child(4) { animation-delay:.3s; }
+  @keyframes monte { from { opacity:0; transform:translateY(16px); } }
+  @keyframes trace { to { stroke-dashoffset:0; } }
+  @keyframes reflet { 0% { background-position:100% 0; } 35%, 100% { background-position:-50% 0; } }
+  @keyframes souffle { 50% { transform:scale(1.06) translateY(-2%); opacity:.8; } }
+
+  /* ---------- 2 · Bande clients ---------- */
+  .clients { padding:8px 0 0; }
+  .clients { position:relative; z-index:2; }
+  .clients.trou::after { top:auto; bottom:-10px; right:50%; transform:translateX(50%); }
+  .clients p { margin:0 0 22px; padding:0 var(--g); text-align:center; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--faible); }
+  .defile { overflow:hidden; -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); padding:14px 0; }
+  .piste { display:flex; gap:14px; width:max-content; animation:defile 38s linear infinite; }
+  .defile:hover .piste { animation-play-state:paused; }
+  @keyframes defile { to { transform:translateX(-50%); } }
+  .client { display:flex; align-items:center; gap:12px; padding:10px 20px 10px 10px; border-radius:999px; background:var(--carte); box-shadow:inset 0 0 0 1px var(--ligne); }
+  .client .photo { width:44px; height:44px; border-radius:50%; flex:none; display:grid; place-items:center; background:linear-gradient(135deg,#3A2216,#20140F); color:var(--faible); font-size:11px; font-weight:600; outline:1.5px dashed rgba(255,180,158,.5); outline-offset:-1.5px; }
+  .client b { display:block; font-size:15px; } .client span { font-size:13.5px; color:var(--braise); font-weight:600; }
+
+  /* ---------- 3 · Comment ça marche ---------- */
+  .etapes { margin-top:52px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; counter-reset:e; }
+  .etape { position:relative; padding:26px 24px 28px; border-radius:22px; background:var(--carte); box-shadow:inset 0 0 0 1px var(--ligne); overflow:hidden; transition:transform .35s, box-shadow .35s; }
+  .etape:hover { transform:translateY(-4px); box-shadow:inset 0 0 0 1px rgba(255,106,61,.35); }
+  .etape .num { font-size:13px; font-weight:700; color:var(--braise); letter-spacing:.06em; }
+  .etape .ico { width:52px; height:52px; margin:22px 0 22px; border-radius:16px; display:grid; place-items:center; background:rgba(255,106,61,.1); color:var(--braise); }
+  .etape .ico svg { width:26px; height:26px; }
+  .etape h3 { margin:0; font-size:21px; line-height:1.15; letter-spacing:-.02em; }
+  .etape p { margin:10px 0 0; font-size:15px; color:var(--doux); }
+  .etape .quand { display:inline-block; margin-top:18px; padding:5px 11px; border-radius:999px; font-size:12.5px; font-weight:600; color:var(--peche); background:rgba(255,180,158,.08); }
+  .etape--fin { background:linear-gradient(160deg,#3A1A0E,#1C120D 70%); box-shadow:inset 0 0 0 1px rgba(255,106,61,.3); }
+  .fleche { display:none; position:absolute; top:34px; right:-9px; z-index:2; width:18px; height:18px; color:rgba(255,106,61,.6); }
+
+  /* ---------- 4 · La preuve ---------- */
+  .preuve-grille { margin-top:52px; display:grid; grid-template-columns:1.35fr 1fr; gap:14px; }
+  .carte { border-radius:24px; background:var(--carte); box-shadow:inset 0 0 0 1px var(--ligne); padding:26px; position:relative; overflow:hidden; }
+  .courbe-tete { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  .courbe-tete small { display:block; font-size:13px; color:var(--faible); }
+  .courbe-tete strong { display:block; margin-top:4px; font-size:clamp(38px,4vw,54px); line-height:1; letter-spacing:-.04em; }
+  .courbe-tete .hausse { padding:6px 12px; border-radius:999px; font-size:13px; font-weight:600; color:#7FE0A0; background:rgba(127,224,160,.1); }
+  .courbe { width:100%; height:auto; margin-top:22px; overflow:visible; }
+  .courbe .grille line { stroke:rgba(244,242,238,.07); }
+  .courbe .lib { fill:var(--faible); font-size:11px; font-family:inherit; }
+  .courbe .trait { fill:none; stroke:var(--braise); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .filigrane { position:absolute; left:50%; top:58%; transform:translate(-50%,-50%) rotate(-8deg); font-size:13px; font-weight:700; letter-spacing:.2em; color:rgba(255,180,158,.35); white-space:nowrap; pointer-events:none; }
+  .paiements { display:block; }
+  .paiements h3, .temoins h3 { margin:0; font-size:15px; font-weight:600; color:var(--doux); }
+  .captures { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; }
+  .capture { aspect-ratio:3/5; border-radius:14px; background:linear-gradient(170deg,#24180F,#140E0B); display:grid; place-items:center; text-align:center; padding:10px; font-size:12px; color:var(--faible); }
+  .temoins { margin-top:14px; }
+  .videos { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px; }
+  .video { position:relative; aspect-ratio:4/5; border-radius:20px; overflow:hidden; background:radial-gradient(120% 80% at 30% 20%,#4A2414,#16100C 70%); display:flex; flex-direction:column; justify-content:flex-end; padding:18px; }
+  .video .play { position:absolute; left:50%; top:45%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:rgba(244,242,238,.14); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); display:grid; place-items:center; transition:transform .3s, background .3s; }
+  .video:hover .play { transform:scale(1.08); background:rgba(255,106,61,.5); }
+  .video .play svg { width:22px; height:22px; margin-left:4px; }
+  .video b { font-size:16px; } .video span { font-size:13.5px; color:var(--doux); }
+
+  /* ---------- 5 · Le modèle ---------- */
+  .duo { margin-top:52px; display:grid; grid-template-columns:1fr 1.4fr; gap:14px; }
+  .col { border-radius:24px; padding:30px; background:var(--carte); box-shadow:inset 0 0 0 1px var(--ligne); }
+  .col--nous { background:linear-gradient(155deg,#3A1A0E,#1A110D 65%); box-shadow:inset 0 0 0 1px rgba(255,106,61,.3); }
+  .col h3 { margin:0; display:flex; align-items:baseline; justify-content:space-between; font-size:30px; letter-spacing:-.03em; }
+  .col h3 small { font-size:13px; font-weight:500; letter-spacing:0; color:var(--faible); }
+  .col ul { list-style:none; margin:22px 0 0; padding:0; display:grid; gap:2px; }
+  .col--nous ul { grid-template-columns:1fr 1fr; column-gap:18px; }
+  .col li { display:flex; align-items:center; gap:12px; padding:13px 0; border-top:1px solid var(--ligne); font-size:16px; }
+  .col li svg { flex:none; width:20px; height:20px; color:var(--braise); }
+  .col--vous li svg { color:var(--doux); }
+  .zero { margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); border-radius:24px; overflow:hidden; box-shadow:inset 0 0 0 1px var(--ligne); }
+  .zero div { padding:26px 28px; border-left:1px solid var(--ligne); }
+  .zero div:first-child { border-left:0; }
+  .zero b { display:block; font-size:clamp(30px,3.2vw,44px); line-height:1; letter-spacing:-.04em; }
+  .zero b em { font-style:normal; color:var(--braise); }
+  .zero span { display:block; margin-top:8px; font-size:15px; color:var(--doux); }
+
+  /* ---------- 6 · Pour qui ---------- */
+  .pourqui { margin-top:52px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .pq { border-radius:24px; padding:30px; background:var(--carte); box-shadow:inset 0 0 0 1px var(--ligne); }
+  .pq h3 { margin:0; font-size:22px; letter-spacing:-.02em; }
+  .pq ul { list-style:none; margin:20px 0 0; padding:0; }
+  .pq li { display:flex; gap:12px; padding:13px 0; border-top:1px solid var(--ligne); font-size:16px; line-height:1.4; }
+  .pq li i { flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:13px; font-weight:700; }
+  .pq--oui li i { background:rgba(127,224,160,.12); color:#7FE0A0; }
+  .pq--non li i { background:rgba(244,242,238,.08); color:var(--faible); }
+  .pq--non { opacity:.85; }
+
+  /* ---------- 7 · FAQ ---------- */
+  .faq { margin-top:44px; max-width:860px; }
+  .faq details { border-top:1px solid var(--ligne); }
+  .faq details:last-child { border-bottom:1px solid var(--ligne); }
+  .faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:24px 0; font-size:clamp(17px,1.6vw,21px); font-weight:600; letter-spacing:-.01em; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary i { flex:none; position:relative; width:32px; height:32px; border-radius:50%; box-shadow:inset 0 0 0 1px var(--ligne); transition:transform .35s, background .35s; }
+  .faq summary i::before, .faq summary i::after { content:""; position:absolute; left:50%; top:50%; width:12px; height:1.5px; margin:-.75px 0 0 -6px; background:currentColor; transition:transform .35s; }
+  .faq summary i::after { transform:rotate(90deg); }
+  .faq details[open] summary i { background:var(--braise); color:#121212; box-shadow:none; }
+  .faq details[open] summary i::after { transform:rotate(0); }
+  .faq .rep { padding:0 56px 26px 0; font-size:16.5px; color:var(--doux); max-width:44em; }
+  .faq .rep p { margin:0; }
+
+  /* ---------- 8 · Dernier appel + footer, dans le même dégradé ---------- */
+  .final { position:relative; margin-top:clamp(90px,12vw,150px); background:linear-gradient(180deg,#0D0B0A 0%,#170E0A 14%,#2E140B 30%,#55200F 48%,#842A13 66%,#AE3819 82%,#D24A22 100%); overflow:hidden; }
+  .final::before { content:""; position:absolute; left:50%; bottom:-20%; width:140%; height:60%; margin-left:-70%; border-radius:50%; background:radial-gradient(closest-side,rgba(255,170,130,.5),rgba(255,106,61,.2) 45%,transparent); animation:souffle 14s ease-in-out infinite; pointer-events:none; }
+  .appel { position:relative; z-index:1; text-align:center; padding:clamp(40px,6vw,80px) var(--g) clamp(90px,10vw,130px); }
+  .appel h2 { margin:0 auto; max-width:14em; font-size:clamp(40px,6vw,86px); }
+  .appel p { margin:20px auto 0; max-width:32em; font-size:clamp(16px,1.4vw,19px); color:var(--doux); }
+  .appel .btn { margin-top:34px; }
+  .final .hwf { position:relative; z-index:1; background:transparent !important; border-top:0 !important; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:980px) {
+    .etapes { grid-template-columns:1fr 1fr; } .fleche { display:none; }
+    .preuve-grille, .duo, .pourqui { grid-template-columns:1fr; }
+  }
+  @media (max-width:760px) {
+    .head nav { display:none; } header { height:64px; } .head .btn { height:40px; padding:0 16px; font-size:14px; }
+    .hero { min-height:0; } .hero main { flex:none; padding:104px var(--g) 56px; }
+    .sur { font-size:10.5px; letter-spacing:.12em; max-width:26em; margin:0 auto; text-wrap:balance; }
+    h1 br { display:none; }
+    .promesse { font-size:16px; line-height:1.5; max-width:22em; } .promesse .pc { display:none; } .promesse .mob { display:inline; }
+    .boutons { flex-direction:column; margin-top:24px; gap:12px; } .preuve-h { font-size:14px; } .preuve-h b { font-size:17px; }
+    .clients p { font-size:11px; letter-spacing:.1em; text-wrap:balance; }
+    .bloc { padding-top:76px; }
+    .etapes { grid-template-columns:1fr; margin-top:36px; } .etape { padding:22px; } .etape .ico { margin:16px 0; }
+    .preuve-grille, .duo, .pourqui { margin-top:36px; }
+    .carte, .col, .pq { padding:22px; border-radius:20px; }
+    .videos { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin:16px calc(-1 * var(--g)) 0; padding:0 var(--g) 6px; gap:12px; scrollbar-width:none; }
+    .videos::-webkit-scrollbar { display:none; }
+    .video { flex:0 0 72%; scroll-snap-align:center; }
+    .col--nous ul { grid-template-columns:1fr; }
+    .zero { grid-template-columns:1fr; } .zero div { border-left:0; border-top:1px solid var(--ligne); padding:20px 22px; } .zero div:first-child { border-top:0; }
+    .faq summary { padding:20px 0; } .faq .rep { padding-right:0; }
+    .final .hwf { height:calc(290px + 72vw) !important; }
+    .final .hwf-top { row-gap:14px !important; padding-top:8px !important; }
+  }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .rv { opacity:1; transform:none; } .souligne path { stroke-dashoffset:0; } }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header id="entete"><div class="head">
+  <a href="#haut" aria-label="Loseless, accueil"><img src="../../assets/logo/loseless-logo-horizontal-papier.svg" alt="Loseless" width="144" height="24"></a>
+  <nav aria-label="Navigation principale"><a href="#methode">Comment ça marche</a><a href="#modele">Le modèle</a><a href="#preuve">La preuve</a><a href="#faq">FAQ</a></nav>
+  <a class="btn btn--plein" href="../../reserver.html">Réserver un appel</a>
+</div></header>
+
+<!-- 1 · Héros -->
+<section class="hero" id="haut">
+  <main>
+    <p class="sur apparait">Agence d'affiliation pour créateurs et infopreneurs</p>
+    <h1 class="apparait">On monétise votre audience. <br><span class="souligne"><span class="brille">Vous encaissez.</span><svg viewBox="0 0 520 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 14C120 4 300 3 514 12"/></svg></span></h1>
+    <p class="promesse apparait"><span class="pc">Une offre clé en main pour votre communauté : nos closers, le tunnel, l'espace membre. <strong>Vous ne créez rien et vous n'avancez rien</strong>, on est payés uniquement sur ce qu'on vous fait gagner.</span><span class="mob">On s'occupe de tout : l'offre, les closers, le tunnel, l'espace membre. <strong>Vous n'avancez rien</strong>, on est payés sur vos ventes.</span></p>
+    <div class="boutons apparait">
+      <p class="preuve-h"><b class="trou-txt" data-config="chiffreHeros">+600K$</b> générés en 3 mois pour nos clients</p>
+      <a class="btn btn--plein btn--grand" href="../../reserver.html">Réserver un appel <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </main>
+</section>
+
+<!-- 2 · Bande clients -->
+<section class="clients trou" aria-label="Nos clients">
+  <p>Ils monétisent déjà leur audience avec nous</p>
+  <div class="defile"><div class="piste" id="piste"></div></div>
+</section>
+
+<!-- 3 · Comment ça marche -->
+<section id="methode"><div class="bloc">
+  <p class="etiq rv">Comment ça marche</p>
+  <h2 class="rv">De l'appel à <em>l'encaissement.</em></h2>
+  <p class="chapo rv">Quatre étapes, et vous n'intervenez que sur une seule.</p>
+  <div class="etapes">
+    <article class="etape rv">
+      <span class="num">01</span>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+      <h3>On s'appelle</h3>
+      <p>On découvre votre audience et on vérifie ensemble que ça peut marcher.</p>
+      <span class="quand">Jour 1</span>
+    </article>
+    <article class="etape rv">
+      <span class="num">02</span>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></div>
+      <h3>On monte tout</h3>
+      <p>L'offre, le tunnel de vente et l'espace membre. Vous validez, on construit.</p>
+      <span class="quand">Prêt en <span class="trou-txt" data-config="delaiLancement">[X jours]</span></span>
+    </article>
+    <article class="etape rv">
+      <span class="num">03</span>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h3l5 4V5L8 9H5a1 1 0 0 0-1 1z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg></div>
+      <h3>Vous lancez</h3>
+      <p>Quelques stories ou un live auprès de votre audience. C'est tout ce qu'on vous demande.</p>
+      <span class="quand">Votre seule étape</span>
+    </article>
+    <article class="etape etape--fin rv">
+      <span class="num">04</span>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+      <h3>Nos closers vendent, vous encaissez</h3>
+      <p>Chaque prospect est rappelé par notre équipe. Les ventes tombent, vous touchez votre part.</p>
+      <span class="quand">Chaque semaine</span>
+    </article>
+  </div>
+</div></section>
+
+<!-- 4 · La preuve -->
+<section id="preuve"><div class="bloc">
+  <p class="etiq rv">La preuve</p>
+  <h2 class="rv">Des chiffres, <em>pas des promesses.</em></h2>
+  <p class="chapo rv">Ce que nos clients ont réellement encaissé, avec leurs paiements et leurs mots.</p>
+  <div class="preuve-grille">
+    <div class="carte trou rv">
+      <div class="courbe-tete">
+        <div><small>Généré pour nos clients</small><strong id="totalCourbe">+600K$</strong></div>
+        <span class="hausse">en 3 mois</span>
+      </div>
+      <svg class="courbe" id="courbe" viewBox="0 0 600 250" aria-label="Courbe de croissance du chiffre généré"></svg>
+      <span class="filigrane">DONNÉES D'EXEMPLE</span>
+    </div>
+    <div class="carte paiements trou rv">
+      <h3>Captures de paiements</h3>
+      <div class="captures"><div class="capture">Capture<br>de paiement</div><div class="capture">Capture<br>de paiement</div><div class="capture">Capture<br>de paiement</div></div>
+    </div>
+  </div>
+  <div class="temoins rv">
+    <div class="carte trou">
+      <h3>Ils en parlent mieux que nous</h3>
+      <div class="videos">
+        <a class="video" href="#" aria-label="Lire le témoignage vidéo"><span class="play"><svg viewBox="0 0 24 24" fill="#F4F2EE"><path d="M7 4v16l13-8z"/></svg></span><b>Prénom</b><span>Créateur · niche</span></a>
+        <a class="video" href="#" aria-label="Lire le témoignage vidéo"><span class="play"><svg viewBox="0 0 24 24" fill="#F4F2EE"><path d="M7 4v16l13-8z"/></svg></span><b>Prénom</b><span>Infopreneur · niche</span></a>
+        <a class="video" href="#" aria-label="Lire le témoignage vidéo"><span class="play"><svg viewBox="0 0 24 24" fill="#F4F2EE"><path d="M7 4v16l13-8z"/></svg></span><b>Prénom</b><span>Créatrice · niche</span></a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5 · Le modèle -->
+<section id="modele"><div class="bloc">
+  <p class="etiq rv">Le modèle</p>
+  <h2 class="rv">Vous avez l'audience. <em>On fait le reste.</em></h2>
+  <p class="chapo rv">Qui fait quoi, et comment on est payés.</p>
+  <div class="duo">
+    <div class="col col--vous rv">
+      <h3>Vous <small>votre part</small></h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Votre audience</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Quelques stories ou un live</li>
+      </ul>
+    </div>
+    <div class="col col--nous rv">
+      <h3>Nous <small>tout le reste</small></h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>L'offre</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Le tunnel de vente</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>L'espace membre</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>L'équipe de closers</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Le CRM</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Le suivi des ventes</li>
+      </ul>
+    </div>
+  </div>
+  <div class="zero rv">
+    <div><b><em>0</em> avance</b><span>Vous ne sortez rien de votre poche.</span></div>
+    <div><b><em>0</em> frais fixe</b><span>Pas d'abonnement, pas de forfait.</span></div>
+    <div><b><em>%</em> sur vos gains</b><span>On prend un pourcentage sur ce qu'on vous fait gagner.</span></div>
+  </div>
+</div></section>
+
+<!-- 6 · Pour qui -->
+<section id="pourqui"><div class="bloc">
+  <p class="etiq rv">Pour qui</p>
+  <h2 class="rv">On ne travaille pas <em>avec tout le monde.</em></h2>
+  <p class="chapo rv">Pour que ça marche, il faut une audience qui vous fait confiance. Voici ce qu'on regarde.</p>
+  <div class="pourqui">
+    <div class="pq pq--oui trou rv">
+      <h3>C'est pour vous si…</h3>
+      <ul>
+        <li><i>✓</i><span><span class="trou-txt">[Critère : taille d'audience minimale]</span></span></li>
+        <li><i>✓</i><span><span class="trou-txt">[Critère : engagement ou vues moyennes]</span></span></li>
+        <li><i>✓</i><span><span class="trou-txt">[Critère : niches qui fonctionnent]</span></span></li>
+        <li><i>✓</i><span>Votre audience vous fait confiance et vous écoute</span></li>
+      </ul>
+    </div>
+    <div class="pq pq--non trou rv">
+      <h3>Ce n'est pas pour vous si…</h3>
+      <ul>
+        <li><i>✕</i><span><span class="trou-txt">[Critère : en dessous de la taille minimale]</span></span></li>
+        <li><i>✕</i><span>Vous ne voulez jamais parler de l'offre à votre audience</span></li>
+        <li><i>✕</i><span><span class="trou-txt">[Critère : niches exclues]</span></span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7 · FAQ -->
+<section id="faq"><div class="bloc">
+  <p class="etiq rv">FAQ</p>
+  <h2 class="rv">Vos questions, <em>nos réponses.</em></h2>
+  <div class="faq rv">
+    <details><summary>Je dois avancer de l'argent ?<i></i></summary><div class="rep"><p>Non. Zéro avance, zéro frais fixe. On est payés uniquement sur ce qu'on vous fait gagner.</p></div></details>
+    <details><summary>Combien vous prenez ?<i></i></summary><div class="rep"><p>Un pourcentage sur ce qu'on vous fait gagner, fixé à l'appel selon votre audience. Zéro avance, zéro frais fixe.</p></div></details>
+    <details><summary>Concrètement, qu'est-ce que je dois faire ?<i></i></summary><div class="rep"><p>Quelques stories ou un live auprès de votre audience. On gère tout le reste : l'offre, le tunnel, l'espace membre, les closers et le suivi des ventes.</p></div></details>
+    <details><summary>En combien de temps c'est lancé ?<i></i></summary><div class="rep"><p><span class="trou-txt">[Délai de lancement à compléter]</span> après notre premier appel.</p></div></details>
+    <details><summary>Mon audience est petite, ça marche quand même ?<i></i></summary><div class="rep"><p>Ce qui compte d'abord, c'est la confiance que votre audience vous accorde. On regarde vos chiffres ensemble pendant l'appel, et si ça ne peut pas marcher, on vous le dit franchement. <span class="trou-txt">[Seuil minimal à compléter]</span></p></div></details>
+    <details><summary>Ça peut abîmer mon image ?<i></i></summary><div class="rep"><p>Non. L'offre est construite avec vous, à votre image, et vous validez tout avant le lancement. Nos closers parlent à votre audience comme vous le feriez, sans forcer.</p></div></details>
+    <details><summary>Comment et quand je suis payé ?<i></i></summary><div class="rep"><p><span class="trou-txt">[À compléter : qui encaisse les ventes, à quelle fréquence, et comment on facture notre part]</span></p></div></details>
+  </div>
+</div></section>
+
+<!-- 8 · Dernier appel + footer, dans le même dégradé -->
+<div class="final">
+  <section class="appel">
+    <h2 class="rv">Votre audience vaut plus <em>que des likes.</em></h2>
+    <p class="rv">Un appel pour voir ce qu'elle peut vous rapporter. Zéro avance, zéro frais fixe.</p>
+    <a class="btn btn--plein btn--grand rv" href="../../reserver.html">Réserver un appel <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </section>
+  <footer class="hwf" id="pied" data-fond="transparent" data-point="#1A0E0A" data-mobile="symbole"></footer>
+</div>
+
+<script>
+// ============ À COMPLÉTER : remplacer par les vrais éléments ============
+var CONFIG = {
+  // Bande clients : photo (chemin), prénom, chiffre généré — avec leur accord
+  clients: [
+    { photo: '', prenom: 'Prénom', chiffre: '+— K$' }, { photo: '', prenom: 'Prénom', chiffre: '+— K$' },
+    { photo: '', prenom: 'Prénom', chiffre: '+— K$' }, { photo: '', prenom: 'Prénom', chiffre: '+— K$' },
+    { photo: '', prenom: 'Prénom', chiffre: '+— K$' }, { photo: '', prenom: 'Prénom', chiffre: '+— K$' }
+  ],
+  // Courbe de croissance : chiffre cumulé (en K$) par période — DONNÉES D'EXEMPLE
+  courbe: { libelles: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12'], valeurs: [8, 22, 41, 70, 104, 148, 196, 258, 330, 410, 502, 600] }
+};
+// ========================================================================
+
+(function () {
+  // Bande clients (doublée pour un défilement sans couture)
+  var piste = document.getElementById('piste'), html = '';
+  CONFIG.clients.concat(CONFIG.clients).forEach(function (c, i) {
+    var photo = c.photo ? '<img class="photo" src="' + c.photo + '" alt="">' : '<span class="photo">photo</span>';
+    html += '<div class="client"' + (i >= CONFIG.clients.length ? ' aria-hidden="true"' : '') + '>' + photo + '<div><b>' + c.prenom + '</b><span>' + c.chiffre + ' générés</span></div></div>';
+  });
+  piste.innerHTML = html;
+
+  // Courbe
+  var svg = document.getElementById('courbe'), v = CONFIG.courbe.valeurs, L = CONFIG.courbe.libelles;
+  var W = 600, H = 250, g = 14, d = 26, max = Math.max.apply(null, v) * 1.08, pts = v.map(function (y, i) { return [g + i * (W - 2 * g) / (v.length - 1), H - d - (y / max) * (H - d - 10)]; });
+  var chemin = pts.map(function (p, i) {
+    if (!i) return 'M' + p[0] + ' ' + p[1];
+    var a = pts[i - 1], cx = (a[0] + p[0]) / 2; return 'C' + cx + ' ' + a[1] + ' ' + cx + ' ' + p[1] + ' ' + p[0] + ' ' + p[1];
+  }).join(' ');
+  var grille = '';
+  for (var k = 0; k < 4; k++) { var yy = 10 + k * (H - d - 10) / 3; grille += '<line x1="0" x2="' + W + '" y1="' + yy + '" y2="' + yy + '"/>'; }
+  var libs = L.map(function (t, i) { return i % 2 ? '' : '<text class="lib" x="' + pts[i][0] + '" y="' + (H - 6) + '" text-anchor="middle">' + t + '</text>'; }).join('');
+  var fin = pts[pts.length - 1];
+  svg.innerHTML = '<defs><linearGradient id="aire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A3D" stop-opacity=".35"/><stop offset="1" stop-color="#FF6A3D" stop-opacity="0"/></linearGradient></defs>' +
+    '<g class="grille">' + grille + '</g>' + libs +
+    '<path d="' + chemin + ' L' + fin[0] + ' ' + (H - d) + ' L' + pts[0][0] + ' ' + (H - d) + 'Z" fill="url(#aire)" opacity="0" id="aireC"/>' +
+    '<path class="trait" id="traitC" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="' + chemin + '"/>' +
+    '<circle cx="' + fin[0] + '" cy="' + fin[1] + '" r="6" fill="#FF6A3D" opacity="0" id="pointC"/><circle cx="' + fin[0] + '" cy="' + fin[1] + '" r="14" fill="#FF6A3D" opacity="0" id="haloC"/>';
+  function dessineCourbe() {
+    var t = document.getElementById('traitC'), a = document.getElementById('aireC'), p = document.getElementById('pointC'), h = document.getElementById('haloC');
+    t.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(.6,0,.2,1)'; t.style.strokeDashoffset = 0;
+    a.style.transition = 'opacity 1.2s .9s'; a.style.opacity = 1;
+    p.style.transition = 'opacity .4s 1.7s'; p.style.opacity = 1; h.style.transition = 'opacity .4s 1.7s'; h.style.opacity = .25;
+  }
+
+  // Apparitions au défilement
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('vu'); io.unobserve(e.target);
+      if (e.target.querySelector && e.target.querySelector('#courbe')) dessineCourbe();
+    });
+  }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.rv').forEach(function (el, i) { el.style.transitionDelay = (el.parentElement.querySelectorAll('.rv').length > 1 ? (Array.prototype.indexOf.call(el.parentElement.children, el) % 4) * 0.07 : 0) + 's'; io.observe(el); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) dessineCourbe();
+
+  // En-tête qui se fige avec un fond flou après le héros
+  var entete = document.getElementById('entete');
+  function colle() { entete.classList.toggle('colle', scrollY > 40); }
+  addEventListener('scroll', colle, { passive: true }); colle();
+
+  // Une seule question ouverte à la fois dans la FAQ
+  document.querySelectorAll('.faq details').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) document.querySelectorAll('.faq details').forEach(function (o) { if (o !== d) o.open = false; }); });
+  });
+})();
+</script>
+<script src="pied.js"></script>
+</body>
+</html>
