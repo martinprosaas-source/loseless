@@ -81,6 +81,9 @@
   .aurore .a1 { background:repeating-linear-gradient(100deg,rgba(210,64,28,0) 0 6%,rgba(255,106,61,.55) 9%,rgba(210,64,28,0) 13%,rgba(255,180,158,.35) 17%,rgba(210,64,28,0) 22%); animation:rideau 16s ease-in-out infinite alternate; }
   .aurore .a2 { background:repeating-linear-gradient(80deg,rgba(90,36,20,0) 0 8%,rgba(210,64,28,.6) 12%,rgba(90,36,20,0) 18%); animation:rideau 22s ease-in-out infinite alternate-reverse; opacity:.8; }
   .aurore .a3 { opacity:1; inset:0; background:linear-gradient(180deg,#0D0B0A 15%,rgba(13,11,10,.55) 45%,transparent 70%); }
+  .fx canvas { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity 1.2s; }
+  .aurore.gl-ok .fx canvas { opacity:1; }
+  .aurore.gl-ok .a1, .aurore.gl-ok .a2, .aurore.gl-ok .a3 { opacity:0 !important; }
   @keyframes rideau { to { transform:translateX(12%) skewX(-6deg); } }
 
   /* ===== 5 · Crème : version claire, papier qui rougit en bas ===== */
@@ -112,7 +115,7 @@
 <body>
 
 <section class="hero aube" id="hero">
-  <div class="fx" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i></div>
+  <div class="fx" aria-hidden="true"><canvas id="gl"></canvas><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i></div>
   <div class="grain" aria-hidden="true"></div>
   <header><div class="head">
     <a href="#"><img class="logo-papier" src="../../assets/logo/loseless-logo-horizontal-papier.svg" alt="Loseless" width="144" height="24"><img class="logo-encre" src="../../assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="144" height="24"></a>
@@ -147,7 +150,65 @@
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { choisir(b.dataset.f); }); });
   addEventListener('keydown', function (e) { var n = +e.key; if (n >= 1 && n <= 5) choisir(FONDS[n - 1]); });
-  choisir(FONDS.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'aube');
+  choisir(FONDS.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'aurore');
+})();
+</script>
+<script>
+// ---- Aurore en WebGL : rideaux de lumière chaude ----
+(function () {
+  var hero = document.getElementById('hero'), cv = document.getElementById('gl');
+  var gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false, alpha: false });
+  if (!gl) return;
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  var FS = [
+    'precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;',
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+    'float fbm(vec2 p){float v=0.,a=.5;for(int k=0;k<5;k++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
+    // un rideau : arête basse ondulante, rayons verticaux, lumière qui s'éteint en montant
+    'vec3 rideau(vec2 p,float s,float base,float amp,float spd,vec3 cb,vec3 ch){',
+    '  float x=p.x+m.x*.05*spd;',
+    '  float edge=base+amp*(fbm(vec2(x*.8+s,t*.035*spd+s))-.5)+m.y*.02;',
+    '  float d=p.y-edge;',
+    '  float fold=fbm(vec2(x*2.1+s*3.-t*.05*spd,t*.04+s));',
+    '  float rays=.5+.5*n(vec2(x*46.+fold*12.,t*.12+s));rays=pow(rays,1.8);',
+    '  float body=smoothstep(-.025,.01,d)*exp(-max(d,0.)*3.4);',
+    '  float arete=exp(-abs(d)*70.)*(.3+fold);',
+    '  float I=body*(.25+fold)*(.4+.9*rays);',
+    '  return mix(cb,ch,clamp(d*2.4,0.,1.))*I+arete*cb*.55;',
+    '}',
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy/r;float asp=r.x/r.y;vec2 p=vec2((uv.x-.5)*max(asp,1.)+.5,uv.y);',
+    '  vec3 c=vec3(0.);',
+    '  c+=rideau(p,1.3,.2,.34,1.,vec3(1.,.5,.3),vec3(.78,.2,.08))*.62;',
+    '  c+=rideau(p,7.1,.3,.26,.7,vec3(.95,.3,.12),vec3(.32,.1,.04))*.5;',
+    '  c+=rideau(p,3.7,.08,.2,1.3,vec3(1.,.7,.55),vec3(.55,.16,.06))*.22;',
+    '  c*=smoothstep(.95,.3,uv.y);',
+    '  float tx=(uv.x-.5)/.36,ty=(uv.y-.52)/.24;c*=1.-.62*exp(-(tx*tx+ty*ty));',
+    '  c*=smoothstep(0.,.14,uv.y);',
+    '  c=1.-exp(-c*1.25);',
+    '  float g=h(gl_FragCoord.xy+fract(t))*.03;',
+    '  gl_FragColor=vec4(vec3(.051,.043,.039)+c+g-.015,1.);',
+    '}'].join('\n');
+  function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(o)); return null; } return o; }
+  var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); if (!v || !f) return;
+  var pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); gl.useProgram(pr);
+  var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  var la = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+  var ur = gl.getUniformLocation(pr, 'r'), ut = gl.getUniformLocation(pr, 't'), um = gl.getUniformLocation(pr, 'm');
+  var echelle = innerWidth < 760 ? .5 : .6, mx = 0, my = 0, tx = 0, ty = 0, visible = true, t0 = performance.now();
+  function taille() { var w = hero.clientWidth, hh = hero.clientHeight; cv.width = Math.round(w * echelle); cv.height = Math.round(hh * echelle); gl.viewport(0, 0, cv.width, cv.height); }
+  taille(); addEventListener('resize', taille);
+  hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1; });
+  new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(hero);
+  function rendu(now) {
+    mx += (tx - mx) * .03; my += (ty - my) * .03;
+    gl.uniform2f(ur, cv.width, cv.height); gl.uniform1f(ut, calme ? 40 : 30 + (now - t0) / 1000); gl.uniform2f(um, mx, -my);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  rendu(t0); hero.classList.add('gl-ok');
+  if (!calme) (function boucle(now) { if (visible && hero.classList.contains('aurore')) rendu(now); requestAnimationFrame(boucle); })(t0);
 })();
 </script>
 <script src="pied.js"></script>
