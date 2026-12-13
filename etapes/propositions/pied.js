@@ -9,6 +9,7 @@ var PIED_HTML = "\n  <canvas aria-hidden=\"true\"></canvas>\n  <span class=\"hwf
   if (!root) return;
   if (!root.querySelector('canvas')) root.innerHTML = PIED_HTML;
   root = document.getElementById('pied'), canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d');
+  if (root.dataset.trame === 'non') { document.getElementById('hautDePage').addEventListener('click', function () { if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.6 }); else scrollTo({ top: 0, behavior: 'smooth' }); }); return; }
   var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FOND = root.dataset.fond || '#0D0B0A', ENCRE = [246, 241, 235], ACCENT = [210, 64, 28], CHAUD = [255, 106, 61];
   var GAP = 6, RAYON = 90, CROP = .2, GRAIN = .5;
