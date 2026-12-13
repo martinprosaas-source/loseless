@@ -73,6 +73,13 @@
     .promesse { font-size:16px; margin-top:18px; } .boutons { flex-direction:column; margin-top:24px; gap:12px; } .preuve { font-size:14px; } .preuve b { font-size:17px; }
   }
   @media (prefers-reduced-motion:reduce) { .fx > i, .apparait, .souligne path { animation:none !important; } .souligne path { stroke-dashoffset:0; } }
+  @media (max-width:760px) {
+    .hero { min-height:0; }
+    main { flex:none; justify-content:flex-start; padding:28px var(--g) 64px; }
+    .promesse { font-size:15.5px; line-height:1.5; }
+    .hwf { height:calc(290px + 72vw) !important; }
+    .hwf-top { row-gap:14px !important; padding-top:8px !important; }
+  }
 </style>
 </head>
 <body>
@@ -97,7 +104,7 @@
 </section>
 
 
-<footer class="hwf" id="pied" data-fond="transparent" data-point="#1A0E0A"></footer>
+<footer class="hwf" id="pied" data-fond="transparent" data-point="#1A0E0A" data-mobile="symbole"></footer>
 
 <script src="pied.js"></script>
 </body>

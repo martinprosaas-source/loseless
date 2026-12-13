@@ -16,6 +16,7 @@ var PIED_HTML = "\n  <canvas aria-hidden=\"true\"></canvas>\n  <span class=\"hwf
   var w = 0, h = 0, dpr = 1, px = -1e5, py = -1e5, raf = 0, visible = true, eveil = true, onde = { x: 0, y: 0, t: -1 };
   var points = new Float32Array(0), n = 0, grain = null, logo = new Image(), pret = false;
   logo.src = new URL('../../assets/logo/loseless-logo-horizontal-papier.svg', ICI).href;
+  var symb = new Image(); if (root.dataset.mobile === 'symbole') { symb.src = new URL('../../assets/logo/lossless-symbole-papier.svg', ICI).href; symb.onload = function () { mise(); reveil(); }; }
 
   function rayonPoint(c, gap) { c = c < 0 ? 0 : c > 1 ? 1 : c; return Math.sqrt(c) * gap * .56; }
   function pas(x, y, vx, vy, hx, hy, px, py, r) {
@@ -33,8 +34,12 @@ var PIED_HTML = "\n  <canvas aria-hidden=\"true\"></canvas>\n  <span class=\"hwf
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     var m = document.createElement('canvas'); m.width = w; m.height = h;
     var mc = m.getContext('2d', { willReadFrequently: true });
-    var lw = w * .96, lh = lw * 724 / 4293;
-    mc.drawImage(logo, (w - lw) / 2, h + lh * CROP - lh, lw, lh);
+    if (w < 720 && root.dataset.mobile === 'symbole' && symb.complete && symb.naturalWidth) {
+      var sz = Math.min(w * .8, h * .62); mc.drawImage(symb, (w - sz) / 2, h - sz * .78, sz, sz);
+    } else {
+      var lw = w * .96, lh = lw * 724 / 4293;
+      mc.drawImage(logo, (w - lw) / 2, h + lh * CROP - lh, lw, lh);
+    }
     var img = mc.getImageData(0, 0, w, h).data;
     var gap = GAP, cols = Math.ceil(w / gap), rows = Math.ceil(h / gap), tmp = [];
     for (var gy = 0; gy < rows; gy++) for (var gx = 0; gx < cols; gx++) {
