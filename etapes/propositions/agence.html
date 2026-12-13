@@ -84,7 +84,9 @@
   .ruban .hl { margin:0 var(--g); }
   .ruban-piste { display:flex; width:max-content; padding:26px 0; will-change:transform; }
   .ruban-it { display:inline-flex; align-items:baseline; gap:16px; padding-right:56px; font:500 clamp(26px,3vw,46px)/1 var(--sans); letter-spacing:-.035em; white-space:nowrap; }
-  .ruban-it em { font:italic 400 .62em/1 var(--serif); letter-spacing:0; color:var(--fg3); }
+  .ruban-ligne { display:flex; align-items:center; }
+  .ruban-lib { flex:none; width:clamp(150px,14vw,210px); margin:0; padding:0 24px 0 var(--g); font:500 15px/1.35 var(--sans); color:var(--fg2); }
+  .ruban-fen { flex:1; min-width:0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
   .ruban-it::after { content:""; align-self:center; width:9px; height:9px; margin-left:40px; border-radius:50%; background:var(--vermillon); }
 
   /* ---------- 3 · Méthode : frise qui défile à l'horizontale ---------- */
@@ -195,6 +197,9 @@
 
   /* ---------- Mobile ---------- */
   @media (max-width:900px) {
+    .ruban-ligne { flex-direction:column; align-items:stretch; }
+    .ruban-lib { width:auto; padding:22px var(--g) 0; font-size:14px; }
+    .ruban-fen { -webkit-mask-image:none; mask-image:none; }
     header nav { display:none; } header .wrap { height:70px; }
     .hero { padding-top:128px; }
     .hero h1 { font-size:clamp(42px,11.6vw,90px); }
@@ -252,9 +257,9 @@
 </section>
 
 <!-- 2 · Ruban clients -->
-<section class="ruban" data-theme="clair" aria-label="Ce que nos clients ont généré">
+<section class="ruban" data-theme="clair" aria-label="Nos clients">
   <div class="hl"></div>
-  <div style="overflow:hidden"><div class="ruban-piste" id="ruban"></div></div>
+  <div class="ruban-ligne"><p class="ruban-lib">Ils nous ont confié leur audience</p><div class="ruban-fen"><div class="ruban-piste" id="ruban"></div></div></div>
   <div class="hl"></div>
 </section>
 
@@ -413,9 +418,8 @@
 <script>
 // ============ À COMPLÉTER : vrais éléments ============
 var CONFIG = {
-  clients: [ // prénom + chiffre généré, avec leur accord
-    { prenom: 'Gaspard Grosjean', chiffre: '+200K$' }, { prenom: 'Anthony Sirius', chiffre: '+100K$' },
-    { prenom: 'Mexed', chiffre: '+100K$' }, { prenom: 'Marcus Lawrence', chiffre: '+100K$' }
+  clients: [ // noms affichés dans le ruban, avec leur accord
+    'Gaspard Grosjean', 'Anthony Sirius', 'Mexed', 'Marcus Lawrence', 'Oran', 'Anthony Omenya', 'ScaleX'
   ],
   // chiffre cumulé en K$ par semaine (DONNÉES D'EXEMPLE)
   courbe: [8, 22, 41, 70, 104, 148, 196, 258, 330, 410, 502, 600]
@@ -427,7 +431,7 @@ var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Ruban : contenu
 (function () {
-  var html = CONFIG.clients.map(function (c) { return '<span class="ruban-it">' + c.prenom + ' <em>a généré</em> ' + c.chiffre + '</span>'; }).join('');
+  var html = CONFIG.clients.map(function (c) { return '<span class="ruban-it">' + c + '</span>'; }).join('');
   document.getElementById('ruban').innerHTML = html + html + html;
 })();
 
