@@ -35,7 +35,7 @@ PAIRS = [
 
     # --- 1 · héros
     ('<h1 class="dec h-long">Les plus grands logiciels. <span class="ligne">Vendus à votre audience.</span> <span class="acc">Vous encaissez.</span></h1>',
-     '<h1 class="dec h-long">The software everyone uses. <span class="ligne">Sold to your audience.</span> <span class="acc">You get paid.</span></h1>'),
+     '<h1 class="dec h-long h-en">The software everyone uses. <span class="ligne">Sold to your audience.</span> <span class="acc">You get paid.</span></h1>'),
     ('<p class="sur apparait">Partenaire Affiliate Consulting · Agence d\'affiliation clé en main</p>',
      '<p class="sur apparait">Affiliate Consulting partner · <span class="nw">Done-for-you</span> affiliate agency</p>'),
     ('<p class="promesse">Votre audience reçoit une formation offerte et s\'abonne au logiciel. À&nbsp;chaque abonnement, <strong>vous touchez une commission</strong>.</p>',
