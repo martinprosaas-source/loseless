@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless · On monétise votre audience</title>
+<meta name="description" content="Agence d'affiliation et de growth pour créateurs et infopreneurs. On crée une formation adaptée à votre niche et vous touchez une commission sur chaque abonnement.">
+<link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..500;1,8..60,400&display=swap">
+<link rel="stylesheet" href="pied.css">
+<style>
+  :root {
+    --papier:#F4F2EE; --nuit:#0D0B0A; --encre:#141312; --vermillon:#D2401C;
+    --sans:"Schibsted Grotesk",system-ui,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+    --g:clamp(20px,3.4vw,48px); --col:20px; --ease:cubic-bezier(.16,1,.3,1);
+  }
+  * { box-sizing:border-box; }
+  html { overflow-x:clip; }
+  html.lenis, html.lenis body { height:auto; }
+  .lenis.lenis-smooth { scroll-behavior:auto !important; }
+  body { margin:0; background:var(--papier); color:var(--encre); font:400 17px/1.55 var(--serif); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; transition:background-color .8s var(--ease); }
+  body.sombre { background:var(--nuit); }
+  a { color:inherit; text-decoration:none; }
+  ::selection { background:var(--vermillon); color:#fff; }
+
+  /* Thème par section : couleurs fixes, le fond du body fait la transition */
+  body { --bg:#F4F2EE; --fg:#141312; --fg2:rgba(20,19,18,.62); --fg3:rgba(20,19,18,.42); --ligne:rgba(20,19,18,.14); --plein:#141312; --sur-plein:#F4F2EE; --cadre:#E7E3DC; color:var(--fg); }
+  body.sombre { --bg:#0D0B0A; --fg:#F4F2EE; --fg2:rgba(244,242,238,.62); --fg3:rgba(244,242,238,.4); --ligne:rgba(244,242,238,.14); --plein:#F4F2EE; --sur-plein:#141312; --cadre:#1B1714; }
+  body, main *, header, header * { transition:color .8s var(--ease), background-color .8s var(--ease), border-color .8s var(--ease), fill .8s var(--ease), stroke .8s var(--ease); }
+
+  .wrap { max-width:1440px; margin:0 auto; padding:0 var(--g); }
+  .grille { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--col); }
+  .sec { position:relative; padding:clamp(110px,13vw,200px) 0; }
+  .lib { font:italic 400 16px/1.4 var(--serif); color:var(--fg3); }
+  h1, h2, h3 { margin:0; font-family:var(--sans); font-weight:600; letter-spacing:-.04em; }
+  h2 { font-size:clamp(40px,5.6vw,92px); line-height:.95; }
+  .hl { height:1px; background:var(--ligne); transform-origin:left; }
+  [hidden] { display:none !important; }
+  .l-masque { overflow:hidden; }
+
+  /* Bouton : le texte roule au survol */
+  .btn { position:relative; display:inline-flex; align-items:center; gap:14px; height:56px; padding:0 26px 0 28px; border-radius:999px; background:var(--plein); color:var(--sur-plein); font:500 16px/1 var(--sans); letter-spacing:-.01em; overflow:hidden; isolation:isolate; }
+  .btn::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--vermillon); transform:translateY(101%); border-radius:inherit; transition:transform .6s var(--ease); }
+  .btn:hover::before { transform:none; }
+  .btn:hover { color:#fff; }
+  .roule { position:relative; display:block; overflow:hidden; white-space:nowrap; height:1.1em; line-height:1.1; }
+  .roule span { display:block; transition:transform .6s var(--ease); }
+  .roule span + span { position:absolute; inset:100% 0 auto; }
+  .btn:hover .roule span, a:hover > .roule span { transform:translateY(-100%); }
+  .btn i { width:8px; height:8px; border-radius:50%; background:var(--vermillon); transition:background .3s; }
+  .btn:hover i { background:#fff; }
+
+  /* ---------- En-tête : s'inverse selon le fond ---------- */
+  header { position:fixed; inset:0 0 auto; z-index:60; color:var(--fg); transition:transform .7s var(--ease), background-color .8s var(--ease), color .8s var(--ease); }
+  header.fond { background:var(--bg); }
+  header.cache { transform:translateY(-100%); }
+  header .encre { display:block; } header .papier { display:none; }
+  body.sombre header .encre { display:none; } body.sombre header .papier { display:block; }
+  header .wrap { height:84px; display:flex; align-items:center; justify-content:space-between; }
+  header img { height:23px; display:block; }
+  header nav { display:flex; gap:34px; font:500 15px/1 var(--sans); }
+  header nav a, .h-appel { opacity:.9; }
+  .h-appel { font:500 15px/1 var(--sans); display:inline-flex; gap:8px; align-items:center; }
+
+  /* ---------- 1 · Héros ---------- */
+  .hero { padding:clamp(150px,17vh,210px) 0 clamp(32px,4vw,64px); }
+  .hero h1 { font-size:clamp(50px,8.6vw,148px); line-height:.9; letter-spacing:-.052em; font-weight:600; }
+  .hero h1 .acc { display:block; color:var(--vermillon); }
+  .hero-bas { margin-top:clamp(40px,5vw,72px); padding-top:26px; position:relative; align-items:start; row-gap:28px; }
+  .hero-bas > .hl { position:absolute; left:0; right:0; top:0; }
+  .hero .sur { grid-column:1 / span 4; margin:0; font:500 14px/1.45 var(--sans); color:var(--fg2); max-width:18em; }
+  .hero .droite { grid-column:7 / span 6; }
+  .promesse { margin:0; font-size:clamp(18px,1.45vw,22px); line-height:1.5; color:var(--fg2); max-width:30em; }
+  .promesse strong { font-weight:500; color:var(--fg); }
+  .promesse .mob { display:none; }
+  .actions { display:flex; align-items:center; gap:28px; margin-top:34px; flex-wrap:wrap; }
+  .preuve-h { margin:0; font:500 15px/1.35 var(--sans); color:var(--fg2); }
+  .preuve-h b { display:block; font-size:26px; font-weight:600; letter-spacing:-.03em; color:var(--fg); }
+
+
+  /* ---------- 2 · Ruban clients ---------- */
+  .ruban { padding:clamp(70px,8vw,120px) 0 0; }
+  .ruban .hl { margin:0 var(--g); }
+  .ruban-piste { display:flex; width:max-content; padding:26px 0; will-change:transform; }
+  .ruban-it { display:inline-flex; align-items:baseline; gap:16px; padding-right:56px; font:500 clamp(26px,3vw,46px)/1 var(--sans); letter-spacing:-.035em; white-space:nowrap; }
+  .ruban-ligne { display:flex; align-items:center; }
+  .ruban-lib { flex:none; width:clamp(150px,14vw,210px); margin:0; padding:0 24px 0 var(--g); font:500 15px/1.35 var(--sans); color:var(--fg2); }
+  .ruban-fen { flex:1; min-width:0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+  .ruban-it::after { content:""; align-self:center; width:9px; height:9px; margin-left:40px; border-radius:50%; background:var(--vermillon); }
+
+  /* ---------- 3 · Méthode : frise qui défile à l'horizontale ---------- */
+  .methode { overflow:hidden; }
+  .methode-epingle { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:120px 0 70px; }
+  .piste { display:flex; align-items:stretch; padding-left:var(--g); will-change:transform; }
+  .intro { flex:0 0 min(560px,42vw); padding-right:clamp(40px,6vw,110px); display:flex; flex-direction:column; justify-content:space-between; }
+  .intro p { margin:28px 0 0; font-size:19px; color:var(--fg2); max-width:22em; }
+  .intro .lib { margin-top:auto; padding-top:40px; display:flex; align-items:center; gap:12px; }
+  .intro .lib svg { width:22px; animation:pousse 1.8s var(--ease) infinite; }
+  @keyframes pousse { 50% { transform:translateX(6px); } }
+  .piste::after { content:""; flex:0 0 calc(var(--g) * 2); }
+  .pas { position:relative; flex:0 0 clamp(320px,31vw,470px); padding:0 clamp(28px,3vw,48px) 0 0; margin-right:clamp(28px,3vw,48px); }
+  .pas-haut { position:relative; height:1px; background:var(--ligne); margin-bottom:36px; }
+  .pas-haut::before { content:""; position:absolute; left:0; top:-5px; width:11px; height:11px; border-radius:50%; background:var(--nuit); box-shadow:inset 0 0 0 1.5px var(--fg); }
+  .pas--vous .pas-haut::before { background:var(--vermillon); box-shadow:none; }
+  .pas .quand { font:500 14px/1 var(--sans); color:var(--fg3); }
+  .pas--vous .quand { color:var(--vermillon); }
+  .pas h3 { margin-top:18px; font-size:clamp(32px,3vw,48px); line-height:1; letter-spacing:-.04em; }
+  .pas p { margin:20px 0 0; font-size:18px; color:var(--fg2); max-width:20em; }
+  .pas .visuel { margin-top:34px; aspect-ratio:4/3; border-radius:6px; overflow:hidden; background:var(--cadre); }
+  .pas .visuel img { width:100%; height:100%; object-fit:cover; display:block; }
+  .avance { margin:64px var(--g) 0; height:1px; background:var(--ligne); position:relative; }
+  .avance i { position:absolute; inset:0; background:var(--fg); transform-origin:left; transform:scaleX(0); }
+
+  /* ---------- 4 · Preuve ---------- */
+  .compteur { grid-column:1 / span 8; font:600 clamp(96px,17vw,280px)/.82 var(--sans); letter-spacing:-.065em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .compteur-texte { grid-column:9 / span 4; align-self:end; }
+  .compteur-texte p { margin:0; font-size:20px; color:var(--fg2); }
+  .compteur-texte p b { display:block; font:500 22px/1.25 var(--sans); letter-spacing:-.02em; color:var(--fg); margin-bottom:10px; }
+  .x { color:var(--vermillon); }
+  .modele-sous { grid-column:1 / span 8; margin:22px 0 0; font:italic 400 clamp(20px,1.8vw,26px)/1.3 var(--serif); color:var(--fg2); }
+  /* Preuve : citations, captures, équipe (emplacements remplis par CONFIG) */
+  .citations { display:grid; grid-template-columns:1fr 1fr; gap:0 var(--col); margin-top:clamp(80px,9vw,140px); }
+  .cit { position:relative; margin:0; padding-top:30px; }
+  .cit > .hl { position:absolute; left:0; right:0; top:0; }
+  .cit blockquote { margin:0; font:italic 400 clamp(22px,2.1vw,32px)/1.3 var(--serif); letter-spacing:-.01em; }
+  .cit figcaption { margin-top:20px; font:500 15px/1.3 var(--sans); } .cit figcaption span { color:var(--fg3); font-weight:400; margin-left:8px; }
+  .vide { color:var(--fg3); }
+  .paiements { display:grid; grid-template-columns:repeat(12,1fr); gap:0 var(--col); margin-top:clamp(70px,8vw,120px); align-items:start; }
+  .paiements .lib { grid-column:1 / span 4; margin:0; }
+  .caps { grid-column:6 / span 7; display:grid; grid-template-columns:repeat(3,1fr); gap:var(--col); }
+  .cap { position:relative; aspect-ratio:9/16; border-radius:6px; overflow:hidden; background:var(--cadre); display:grid; place-items:center; }
+  .cap img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cap span { font:500 13px/1.3 var(--sans); color:var(--fg3); text-align:center; padding:0 12px; }
+  .equipe-zone { padding-top:clamp(80px,9vw,140px); }
+  .equipe { position:relative; display:flex; align-items:center; justify-content:space-between; gap:24px 48px; flex-wrap:wrap; margin-top:0; padding-top:28px; }
+  .equipe > .hl { position:absolute; left:0; right:0; top:0; }
+  .eq-lib { margin:0; font:500 15px/1.3 var(--sans); color:var(--fg2); }
+  .eq-gens { display:flex; gap:20px 48px; flex-wrap:wrap; }
+  .pers { display:flex; align-items:center; gap:14px; }
+  .pers .ph { position:relative; flex:none; width:56px; height:56px; border-radius:50%; overflow:hidden; background:var(--cadre); display:grid; place-items:center; font:600 18px/1 var(--sans); color:var(--fg3); }
+  .pers .ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .pers p { margin:0; font:500 16px/1.25 var(--sans); } .pers p span { display:block; font-weight:400; font-size:14px; color:var(--fg3); }
+  .faits { display:grid; grid-template-columns:repeat(3,1fr); gap:0 var(--col); margin:clamp(72px,8vw,120px) 0 0; padding:0; list-style:none; }
+  .faits li { position:relative; padding-top:28px; }
+  .faits li .hl { position:absolute; left:0; right:0; top:0; }
+  .faits b { display:block; font:600 clamp(48px,6vw,92px)/.9 var(--sans); letter-spacing:-.055em; font-variant-numeric:tabular-nums; }
+  .faits li > span { display:block; max-width:30ch; margin-top:16px; color:var(--fg2); }
+
+  /* ---------- 5 · Modèle ---------- */
+  .modele-titre { grid-column:1 / span 8; }
+  /* Qui fait quoi : tableau des rôles */
+  .qfq { grid-column:1 / -1; margin-top:clamp(70px,8vw,120px); }
+  .qfq-ligne { position:relative; display:grid; grid-template-columns:minmax(0,1fr) 130px 130px; align-items:center; padding:24px 0; transition:opacity .35s; }
+  .qfq-ligne > .hl { position:absolute; left:0; right:0; top:0; }
+  .qfq-tete { padding:0 0 18px; font:500 14px/1 var(--sans); color:var(--fg3); }
+  .qfq-tete span { text-align:center; } .qfq-tete .t { text-align:left; } .qfq-tete .moi { color:var(--vermillon); }
+  .qfq .t { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,4fr); align-items:baseline; gap:24px; }
+  .qfq .t b { font:500 clamp(22px,2.3vw,36px)/1.05 var(--sans); letter-spacing:-.035em; }
+  .qfq .t em { font:italic 400 16px/1.3 var(--serif); color:var(--fg3); }
+  .qfq .c { justify-self:center; width:6px; height:6px; border-radius:50%; background:var(--ligne); }
+  .qfq .c.vous-fait { width:14px; height:14px; background:var(--vermillon); }
+  .qfq .c.nous-fait { width:14px; height:14px; background:var(--fg); }
+  .qfq:hover .tache:not(:hover) { opacity:.38; }
+  .qfq-total { padding-top:28px; }
+  .qfq-total .t { font:500 14px/1 var(--sans); color:var(--fg3); }
+  .qfq-total strong { justify-self:center; font:600 clamp(40px,4.4vw,68px)/.9 var(--sans); letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
+  .qfq-total strong.moi { color:var(--vermillon); }
+  .phrase { grid-column:1 / span 11; margin:clamp(100px,11vw,170px) 0 0; font:500 clamp(30px,3.9vw,62px)/1.08 var(--sans); letter-spacing:-.04em; }
+  .phrase .w { opacity:.16; }
+
+  /* ---------- 6 · Pour qui ---------- */
+  .pq-titre { grid-column:1 / span 9; }
+  .pq-intro { grid-column:1 / span 5; margin:30px 0 0; font-size:19px; color:var(--fg2); }
+  .pq-col { margin-top:clamp(70px,7vw,110px); }
+  .pq-oui { grid-column:1 / span 6; } .pq-non { grid-column:8 / span 5; }
+  .pq-col ul { list-style:none; margin:0; padding:0; }
+  .pq-col li { position:relative; display:flex; gap:20px; padding:20px 0; font:500 clamp(19px,1.6vw,24px)/1.3 var(--sans); letter-spacing:-.02em; }
+  .pq-col li .hl { position:absolute; left:0; right:0; top:0; }
+  .pq-col li i { flex:none; width:20px; font-style:normal; color:var(--vermillon); }
+  .pq-non li { color:var(--fg3); } .pq-non li i { color:var(--fg3); }
+  .pq-det { font:italic 400 .86em/1.3 var(--serif); color:var(--fg3); letter-spacing:0; }
+
+  /* ---------- 7 · FAQ ---------- */
+  .faq-gauche { grid-column:1 / span 4; position:sticky; top:130px; align-self:start; }
+  .faq-gauche h2 { font-size:clamp(40px,4.4vw,72px); }
+  .faq-gauche p { margin:26px 0 30px; color:var(--fg2); max-width:18em; }
+  .faq { grid-column:6 / span 7; }
+  .faq details { position:relative; }
+  .faq details > .hl { position:absolute; left:0; right:0; top:0; }
+  .faq details:last-child { border-bottom:1px solid var(--ligne); }
+  .faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:24px; padding:30px 0; font:500 clamp(19px,1.7vw,25px)/1.25 var(--sans); letter-spacing:-.025em; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary i { position:relative; flex:none; width:16px; height:16px; }
+  .faq summary i::before, .faq summary i::after { content:""; position:absolute; left:0; right:0; top:50%; height:1.5px; margin-top:-.75px; background:currentColor; transition:transform .6s var(--ease); }
+  .faq summary i::after { transform:rotate(90deg); }
+  .faq details.ouvert summary i::after { transform:rotate(0); }
+  .faq summary { transition:color .3s; } .faq summary:hover { color:var(--vermillon); }
+  .faq .rep { overflow:hidden; }
+  .faq .rep p { margin:0; padding:0 70px 32px 0; font-size:18px; color:var(--fg2); max-width:36em; }
+
+  /* ---------- 8 · Dernier appel ---------- */
+  .final h2 { grid-column:1 / -1; font-size:clamp(50px,7.4vw,128px); line-height:.9; letter-spacing:-.055em; }
+  .final h2 .acc { display:block; color:var(--vermillon); }
+  .final-bas { grid-column:1 / -1; display:flex; justify-content:space-between; align-items:end; gap:30px; margin-top:clamp(50px,6vw,90px); padding-top:28px; position:relative; flex-wrap:wrap; }
+  .final-bas > .hl { position:absolute; left:0; right:0; top:0; }
+  .final-bas p { margin:0; font-size:20px; color:var(--fg2); max-width:22em; }
+
+  .pied-zone .hwf { --hwf-fond:#0D0B0A; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:900px) {
+    .ruban-ligne { flex-direction:column; align-items:stretch; }
+    .ruban-lib { width:auto; padding:22px var(--g) 0; font-size:14px; }
+    .ruban-fen { -webkit-mask-image:none; mask-image:none; }
+    header nav { display:none; } header .wrap { height:70px; }
+    .hero { padding-top:128px; }
+    .hero h1 { font-size:clamp(42px,11.6vw,90px); }
+    .hero .sur, .hero .droite { grid-column:1 / -1; }
+    .promesse { font-size:18px; } .promesse .pc { display:none; } .promesse .mob { display:inline; }
+    .actions { gap:22px; margin-top:28px; }
+    .methode-epingle { min-height:0; padding:0; }
+    .piste { flex-direction:column; padding:0 var(--g); transform:none !important; }
+    .intro { flex:none; padding:0 0 56px; } .intro .lib { display:none; }
+    .pas { flex:none; margin:0 0 54px; padding:0 0 0 30px; }
+    .pas-haut { position:absolute; left:5px; top:6px; bottom:-54px; width:1px; height:auto; margin:0; }
+    .pas:last-child .pas-haut { bottom:0; }
+    .pas-haut::before { left:-5px; top:0; }
+    .avance { display:none; }
+    .compteur, .compteur-texte { grid-column:1 / -1; } .compteur-texte { margin-top:28px; }
+    .faits { grid-template-columns:1fr; gap:36px; }
+    .modele-sous { grid-column:1 / -1; }
+    .citations { grid-template-columns:1fr; gap:40px; }
+    .paiements .lib, .caps { grid-column:1 / -1; } .caps { margin-top:22px; }
+    .equipe { flex-direction:column; align-items:flex-start; }
+    .modele-titre, .phrase { grid-column:1 / -1; }
+    .qfq { margin-top:52px; }
+    .qfq-ligne { grid-template-columns:minmax(0,1fr) 54px 66px; padding:18px 0; }
+    .qfq .t { display:block; } .qfq .t em { display:block; margin-top:5px; font-size:15px; }
+    .qfq .t b { font-size:21px; }
+    .qfq-tete { font-size:13px; }
+    .pq-titre, .pq-intro, .pq-oui, .pq-non { grid-column:1 / -1; } .pq-non { margin-top:48px; }
+    .faq-gauche, .faq { grid-column:1 / -1; } .faq-gauche { position:static; margin-bottom:40px; }
+    .faq .rep p { padding-right:0; }
+    .final h2 { grid-column:1 / -1; font-size:clamp(40px,11vw,90px); }
+  }
+  @media (prefers-reduced-motion:reduce) { .phrase .w { opacity:1; } }
+  /* Proposition 2 : le mot qui change, clients visibles dès le premier écran */
+  .hero-m { display:flex; flex-direction:column; justify-content:flex-end; min-height:calc(100svh - 104px); padding:130px 0 clamp(40px,5vw,72px); box-sizing:border-box; }
+  .hm-grille { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--col); align-items:end; width:100%; box-sizing:border-box; }
+  .hero .hm-titre { grid-column:1 / span 8; margin:0; font-size:clamp(44px,8.3vw,120px); line-height:.92; letter-spacing:-.052em; font-weight:600; }
+  .hm-l { display:block; overflow:hidden; padding-bottom:.06em; margin-bottom:-.06em; }
+  .hm-l > span { display:inline-block; white-space:nowrap; }
+  .hm-l.acc { color:var(--vermillon); }
+  .tourne { position:relative; display:inline-block; vertical-align:bottom; text-align:left; }
+  .tourne .mot { display:inline-block; white-space:nowrap; }
+  .hm-l .pt { color:var(--vermillon); }
+  .hm-cote { grid-column:9 / span 4; padding-bottom:.6em; }
+  .hm-cote .sur { margin:0 0 22px; font:500 14px/1.45 var(--sans); color:var(--fg2); }
+  .hm-cote .promesse { font-size:clamp(17px,1.3vw,20px); }
+  .hm-cote .actions { margin-top:28px; }
+  .hm-cote .preuve-h { margin-top:26px; padding-top:18px; border-top:1px solid var(--ligne); }
+  .hero-m + .ruban { padding-top:0; }
+  @media (max-width:900px) {
+    .hero-m { min-height:0; padding-top:120px; }
+    .hero .hm-titre, .hm-cote { grid-column:1 / -1; }
+    .hero .hm-titre { font-size:clamp(36px,11.4vw,84px); }
+    .hm-cote { padding:36px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a href="#haut" aria-label="Loseless, accueil"><img class="encre" src="../../assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="140" height="23"><img class="papier" src="../../assets/logo/loseless-logo-horizontal-papier.svg" alt="" width="140" height="23"></a>
+  <nav aria-label="Navigation principale"><a href="#methode">Comment ça marche</a><a href="#modele">Le modèle</a><a href="#preuve">La preuve</a><a href="#faq">FAQ</a></nav>
+  <a class="h-appel" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span></a>
+</div></header>
+
+<main>
+<!-- 1 · Héros (proposition 2 : le mot qui change) -->
+<section class="hero hero-m" id="haut" data-theme="clair">
+  <div class="wrap hm-grille">
+    <h1 class="hm-titre" aria-label="On monétise votre audience. Vous encaissez.">
+      <span class="hm-l"><span>On monétise</span></span>
+      <span class="hm-l"><span>votre <span class="tourne" id="tourne"><span class="mot">audience</span></span><span class="pt">.</span></span></span>
+      <span class="hm-l acc"><span>Vous encaissez.</span></span>
+    </h1>
+    <div class="hm-cote">
+      <p class="sur apparait">Agence d'affiliation et de growth pour créateurs et infopreneurs</p>
+      <p class="promesse apparait">On crée une formation adaptée à votre niche, liée à un logiciel IA partenaire. À&nbsp;chaque abonnement, <strong>vous touchez une commission</strong>.</p>
+      <div class="actions apparait">
+        <a class="btn" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span><i></i></a>
+      </div>
+      <div class="apparait"><p class="preuve-h"><b>+600K$</b>générés en 3 mois pour nos clients</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Ruban clients -->
+<section class="ruban" data-theme="clair" aria-label="Nos clients">
+  <div class="hl"></div>
+  <div class="ruban-ligne"><p class="ruban-lib">Ils nous ont confié leur audience</p><div class="ruban-fen"><div class="ruban-piste" id="ruban"></div></div></div>
+  <div class="hl"></div>
+</section>
+
+<!-- 3 · Comment ça marche -->
+<section class="sec methode" id="methode" data-theme="sombre">
+  <div class="methode-epingle">
+    <div class="piste" id="piste">
+      <div class="intro">
+        <div>
+          <h2 class="dec">De l'appel à l'encaissement.</h2>
+          <p>Quatre temps. Vous n'intervenez que sur un seul.</p>
+        </div>
+        <span class="lib">Faites défiler <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"/></svg></span>
+      </div>
+      <article class="pas">
+        <div class="pas-haut"></div>
+        <span class="quand">Jour 1</span>
+        <h3>On s'appelle</h3>
+        <p>On découvre votre audience et on vérifie ensemble que ça peut marcher.</p>
+      </article>
+      <article class="pas">
+        <div class="pas-haut"></div>
+        <span class="quand">Prêt en <span class="x" data-config="delai">[X] jours</span></span>
+        <h3>On monte tout</h3>
+        <p>Une formation adaptée à votre niche, le tunnel de vente et l'espace membre. Vous validez, on construit.</p>
+      </article>
+      <article class="pas pas--vous">
+        <div class="pas-haut"></div>
+        <span class="quand">Votre seule étape</span>
+        <h3>Vous lancez</h3>
+        <p>Quelques stories ou un live auprès de votre audience. C'est tout ce qu'on vous demande.</p>
+      </article>
+      <article class="pas">
+        <div class="pas-haut"></div>
+        <span class="quand">Chaque semaine</span>
+        <h3>On vend et on optimise</h3>
+        <p>Notre équipe rappelle chaque prospect, on analyse les ventes chaque semaine et on améliore le tunnel. Vous touchez votre part.</p>
+      </article>
+    </div>
+    <div class="avance"><i id="avance"></i></div>
+  </div>
+</section>
+
+<!-- 4 · La preuve -->
+<section class="sec" id="preuve" data-theme="clair">
+  <div class="wrap">
+    <div class="grille">
+      <div class="compteur" aria-label="Plus de 600 000 dollars"><span>+</span><span id="compteur">600</span><span>K$</span></div>
+      <div class="compteur-texte apparait"><p><b>Générés pour nos clients en 3 mois.</b>Des ventes réelles, encaissées par des créateurs qui n'ont rien avancé.</p></div>
+    </div>
+    <ul class="faits">
+      <li><div class="hl"></div><b><span class="nb" data-nb="7">7</span></b><span>créateurs et infopreneurs nous ont confié leur audience</span></li>
+      <li><div class="hl"></div><b><span class="nb" data-nb="0">0</span>$</b><span>avancé par nos clients pour lancer leur offre</span></li>
+      <li><div class="hl"></div><b><span class="nb" data-nb="100">100</span>%</b><span>de notre rémunération dépend de vos ventes</span></li>
+    </ul>
+    <!-- Citations et captures : masquées tant que le vrai contenu n'est pas là (retirer « hidden ») -->
+    <div class="citations" id="citations" hidden></div>
+    <div class="paiements" hidden>
+      <p class="lib apparait">Paiements reçus par nos clients, montants floutés</p>
+      <div class="caps" id="caps"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Le modèle -->
+<section class="sec" id="modele" data-theme="sombre">
+  <div class="wrap grille">
+    <h2 class="modele-titre dec">Vous avez l'audience. On fait le reste.</h2>
+    <p class="modele-sous apparait">On gagne seulement si vous gagnez.</p>
+    <div class="qfq" role="table" aria-label="Qui fait quoi">
+      <div class="qfq-ligne qfq-tete" role="row"><span class="t" role="columnheader">Qui fait quoi</span><span class="moi" role="columnheader">Vous</span><span role="columnheader">Loseless</span></div>
+      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>Votre audience</b><em>vous l'avez déjà</em></div><i class="c vous-fait" role="cell" aria-label="Vous"></i><i class="c" role="cell"></i></div>
+      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>Quelques stories ou un live</b><em>pour lancer l'offre</em></div><i class="c vous-fait" role="cell" aria-label="Vous"></i><i class="c" role="cell"></i></div>
+      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>L'offre</b><em>une formation adaptée à votre niche</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
+      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>Le tunnel de vente</b><em>de la story au paiement</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
+      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>L'espace membre</b><em>pour vos clients</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
+      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>L'équipe de vente</b><em>rappels, CRM et suivi des ventes chaque semaine</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
+      <div class="qfq-ligne qfq-total" role="row"><div class="hl"></div><span class="t" role="cell">Au total</span><strong class="moi" role="cell"><span class="nb-q" data-nb="2">2</span></strong><strong role="cell"><span class="nb-q" data-nb="4">4</span></strong></div>
+    </div>
+    <p class="phrase" id="phrase">Zéro avance. Zéro frais fixe. On prend un pourcentage sur ce qu'on vous fait gagner, rien d'autre.</p>
+  </div>
+</section>
+
+<!-- 6 · Pour qui -->
+<section class="sec" id="pourqui" data-theme="clair">
+  <div class="wrap grille">
+    <h2 class="pq-titre dec">On ne travaille pas avec tout le monde.</h2>
+    <p class="pq-intro apparait">Pour que ça marche, il faut un business qui tourne déjà et une audience qui vous fait confiance. Voici ce qu'on regarde avant de dire oui.</p>
+    <div class="pq-col pq-oui">
+      <div class="qui">C'est pour vous si</div>
+      <ul>
+        <li><div class="hl"></div><i>+</i><span>10K$ de chiffre d'affaires par mois minimum <span class="pq-det">avec votre écosystème</span></span></li>
+        <li><div class="hl"></div><i>+</i><span>100 leads par mois minimum</span></li>
+        <li><div class="hl"></div><i>+</i><span>Toutes les niches <span class="pq-det">surtout e-commerce, IA et SaaS</span></span></li>
+        <li><div class="hl"></div><i>+</i><span>Votre audience vous fait confiance</span></li>
+      </ul>
+    </div>
+    <div class="pq-col pq-non">
+      <div class="qui">Pas pour vous si</div>
+      <ul>
+        <li><div class="hl"></div><i>−</i><span>Moins de 10K$ de chiffre d'affaires par mois</span></li>
+        <li><div class="hl"></div><i>−</i><span>Moins de 100 leads par mois</span></li>
+        <li><div class="hl"></div><i>−</i><span>Vous ne voulez jamais parler de l'offre</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · FAQ -->
+<section class="sec" id="faq" data-theme="sombre">
+  <div class="wrap grille">
+    <div class="faq-gauche">
+      <h2 class="dec">Vos questions.</h2>
+      <p>Une autre question ? On y répond pendant l'appel.</p>
+      <a class="btn" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span><i></i></a>
+    </div>
+    <div class="faq">
+      <details><div class="hl"></div><summary>Vous vendez quoi à mon audience ?<i></i></summary><div class="rep"><p>Une formation clé en main, adaptée à votre niche. Votre audience paie juste l'abonnement à un logiciel IA partenaire, et vous touchez une commission sur chaque abonnement. On vous présente tout en détail pendant l'appel.</p></div></details>
+      <details><div class="hl"></div><summary>Je dois avancer de l'argent ?<i></i></summary><div class="rep"><p>Non, vous n'avancez rien. On est payés uniquement sur ce qu'on vous fait gagner.</p></div></details>
+      <details><div class="hl"></div><summary>Combien vous prenez ?<i></i></summary><div class="rep"><p>Un pourcentage sur ce qu'on vous fait gagner, fixé à l'appel selon votre audience.</p></div></details>
+      <details><div class="hl"></div><summary>Concrètement, qu'est-ce que je dois faire ?<i></i></summary><div class="rep"><p>Quelques stories ou un live auprès de votre audience. On gère tout le reste : l'offre, le tunnel, l'espace membre, la vente et le suivi des chiffres.</p></div></details>
+      <details><div class="hl"></div><summary>En combien de temps c'est lancé ?<i></i></summary><div class="rep"><p><span class="x" data-config="delai">[X] jours</span> après notre premier appel.</p></div></details>
+      <details><div class="hl"></div><summary>Mon audience est petite, ça marche quand même ?<i></i></summary><div class="rep"><p>Le nombre d'abonnés compte moins que votre business : on demande au minimum 10K$ de chiffre d'affaires et 100 leads par mois. On regarde vos chiffres ensemble pendant l'appel, et si ça ne peut pas marcher, on vous le dit franchement.</p></div></details>
+      <details><div class="hl"></div><summary>Ça peut abîmer mon image ?<i></i></summary><div class="rep"><p>Non. L'offre est adaptée à votre niche et à votre image, et vous validez tout avant le lancement. Notre équipe parle à votre audience comme vous le feriez, sans forcer.</p></div></details>
+      <details><div class="hl"></div><summary>Comment et quand je suis payé ?<i></i></summary><div class="rep"><p>Les ventes sont versées directement sur votre compte par la plateforme partenaire, chaque semaine. Vous nous reversez ensuite notre part, sur facture.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- Qui est derrière Loseless : masqué tant que photos et rôles ne sont pas là (retirer « hidden ») -->
+<section class="equipe-zone" data-theme="clair" hidden>
+  <div class="wrap">
+    <div class="equipe">
+      <div class="hl"></div>
+      <p class="eq-lib">Qui est derrière Loseless</p>
+      <div class="eq-gens" id="equipe"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Dernier appel -->
+<section class="sec final" data-theme="clair">
+  <div class="wrap grille">
+    <h2 class="dec">On monétise votre communauté. <span class="acc">Zéro avance, zéro frais fixe.</span></h2>
+    <div class="final-bas">
+      <div class="hl"></div>
+      <p class="apparait">Un appel de 30 minutes pour voir ce que votre communauté peut vous rapporter.</p>
+      <a class="btn apparait" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span><i></i></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="pied-zone" data-theme="sombre"><footer class="hwf" id="pied" data-fond="#0D0B0A" data-mobile="symbole"></footer></div>
+
+<script src="../../vendor/gsap.min.js"></script>
+<script src="../../vendor/ScrollTrigger.min.js"></script>
+<script src="../../vendor/SplitText.min.js"></script>
+<script src="../../vendor/lenis.min.js"></script>
+<script>
+// ============ À COMPLÉTER : vrais éléments ============
+var CONFIG = {
+  clients: [ // noms affichés dans le ruban, avec leur accord
+    'Gaspard Grosjean', 'Anthony Sirius', 'Mexed', 'Marcus Lawrence', 'Oran', 'Anthony Omenya', 'ScaleX'
+  ],
+  delai: '[X] jours', // délai de lancement, ex. '14 jours'
+  // Citations clients (avec leur accord). Laisser texte vide = emplacement visible.
+  citations: [
+    { prenom: 'Prénom', qui: 'Créateur, niche', texte: '' },
+    { prenom: 'Prénom', qui: 'Infopreneur, niche', texte: '' }
+  ],
+  // Captures de paiements, montants floutés : chemins d'images ('' = emplacement)
+  paiements: ['', '', ''],
+  equipe: [
+    { prenom: 'Hugo', role: 'Rôle à préciser', photo: '' },
+    { prenom: 'Martin', role: 'Rôle à préciser', photo: '' }
+  ]
+};
+// =====================================================
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
+var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Ruban : contenu
+(function () {
+  var html = CONFIG.clients.map(function (c) { return '<span class="ruban-it">' + c + '</span>'; }).join('');
+  document.getElementById('ruban').innerHTML = html + html + html;
+})();
+
+
+// Emplacements remplis depuis CONFIG
+(function () {
+  document.querySelectorAll('[data-config="delai"]').forEach(function (e) { e.textContent = CONFIG.delai; if (!/\[X\]/.test(CONFIG.delai)) e.classList.remove('x'); });
+  document.getElementById('citations').innerHTML = CONFIG.citations.map(function (c) {
+    return '<figure class="cit"><div class="hl"></div><blockquote class="apparait' + (c.texte ? '' : ' vide') + '">« ' + (c.texte || 'Citation du client à venir.') + ' »</blockquote><figcaption class="apparait">' + c.prenom + '<span>' + c.qui + '</span></figcaption></figure>';
+  }).join('');
+  document.getElementById('caps').innerHTML = CONFIG.paiements.map(function (src) {
+    return '<div class="cap apparait">' + (src ? '<img src="' + src + '" alt="Paiement reçu, montant flouté" loading="lazy">' : '<span>Capture floutée à venir</span>') + '</div>';
+  }).join('');
+  document.getElementById('equipe').innerHTML = CONFIG.equipe.map(function (m) {
+    return '<div class="pers apparait"><span class="ph">' + (m.photo ? '<img src="' + m.photo + '" alt="' + m.prenom + '">' : m.prenom.charAt(0)) + '</span><p>' + m.prenom + '<span>' + m.role + '</span></p></div>';
+  }).join('');
+})();
+
+// FAQ : ouverture animée, une seule à la fois
+(function () {
+  var items = document.querySelectorAll('.faq details');
+  function fermer(d) { var r = d.querySelector('.rep'); d.classList.remove('ouvert'); gsap.to(r, { height: 0, duration: .55, ease: 'power3.inOut', onComplete: function () { d.open = false; } }); }
+  items.forEach(function (d) {
+    d.querySelector('summary').addEventListener('click', function (e) {
+      e.preventDefault();
+      if (d.classList.contains('ouvert')) return fermer(d);
+      items.forEach(function (o) { if (o !== d && o.classList.contains('ouvert')) fermer(o); });
+      d.open = true; d.classList.add('ouvert');
+      gsap.fromTo(d.querySelector('.rep'), { height: 0 }, { height: 'auto', duration: .7, ease: 'expo.out' });
+    });
+  });
+})();
+
+// Fond qui change de couleur selon la section
+(function () {
+  var zones = document.querySelectorAll('[data-theme]'), entete = document.querySelector('header'), dernierY = 0;
+  function maj() {
+    var m = innerHeight * .5, theme = 'clair';
+    zones.forEach(function (z) { var r = z.getBoundingClientRect(); if (r.top <= m && r.bottom > m) theme = z.dataset.theme; });
+    document.body.classList.toggle('sombre', theme === 'sombre');
+    var y = scrollY;
+    entete.classList.toggle('fond', y > 30);
+    if (Math.abs(y - dernierY) > 6) { entete.classList.toggle('cache', y > dernierY && y > 400); dernierY = y; }
+  }
+  addEventListener('scroll', maj, { passive: true }); addEventListener('resize', maj); maj();
+})();
+
+if (!calme) {
+  // Défilement fluide
+  var lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+  window.__lenis = lenis;
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function (e) { var t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { duration: 1.6 }); } }); });
+
+  // Ruban : vitesse qui suit le défilement
+  (function () {
+    var piste = document.getElementById('ruban'), x = 0, vit = 0;
+    gsap.ticker.add(function () {
+      var tiers = piste.scrollWidth / 3; vit += ((lenis.velocity || 0) * .35 - vit) * .08;
+      x -= .6 + Math.abs(vit); if (-x >= tiers) x += tiers; piste.style.transform = 'translate3d(' + x + 'px,0,0)';
+    });
+  })();
+
+  document.fonts.ready.then(function () {
+    // Titres : lignes qui montent derrière un masque
+    document.querySelectorAll('.dec').forEach(function (el) {
+      var hero = !!el.closest('.hero');
+      SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: function (self) {
+        return gsap.from(self.lines, { yPercent: 105, duration: hero ? 1.3 : 1.1, ease: 'expo.out', stagger: .09, delay: hero ? .15 : 0,
+          scrollTrigger: hero ? null : { trigger: el, start: 'top 86%', once: true } });
+      } });
+    });
+    // Textes secondaires
+    gsap.utils.toArray('.apparait').forEach(function (el) {
+      var hero = !!el.closest('.hero');
+      gsap.from(el, { y: 28, opacity: 0, duration: 1.1, ease: 'expo.out', delay: hero ? .65 : 0, scrollTrigger: hero ? null : { trigger: el, start: 'top 88%', once: true } });
+    });
+    // Filets qui se tracent
+    gsap.utils.toArray('.hl').forEach(function (el) {
+      var hero = !!el.closest('.hero');
+      gsap.from(el, { scaleX: 0, duration: 1.4, ease: 'expo.inOut', delay: hero ? .5 : 0, scrollTrigger: hero ? null : { trigger: el, start: 'top 92%', once: true } });
+    });
+    // Lignes « Nous », « Vous », pour qui : le texte suit le filet
+    // Qui fait quoi : la ligne arrive, puis la pastille de celui qui s'en charge
+    gsap.utils.toArray('.qfq .tache').forEach(function (r) {
+      var st = { trigger: r, start: 'top 90%', once: true };
+      gsap.from(r.querySelector('.t'), { y: 26, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: st });
+      gsap.from(r.querySelectorAll('.c'), { scale: 0, duration: .7, ease: 'back.out(2.2)', delay: .25, scrollTrigger: st });
+    });
+    gsap.utils.toArray('.nb-q').forEach(function (e) {
+      var o = { v: 0 }, fin = +e.dataset.nb; e.textContent = '0';
+      gsap.to(o, { v: fin, duration: 1.2, ease: 'power2.out', scrollTrigger: { trigger: '.qfq-total', start: 'top 90%', once: true }, onUpdate: function () { e.textContent = Math.round(o.v); } });
+    });
+    gsap.utils.toArray('.pq-col li').forEach(function (li) {
+      var kids = Array.prototype.filter.call(li.children, function (k) { return !k.classList.contains('hl'); });
+      gsap.from(kids, { y: 26, opacity: 0, duration: 1, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: li, start: 'top 90%', once: true } });
+    });
+
+    // Compteur
+    var n = { v: 0 };
+    gsap.to(n, { v: 600, duration: 2.4, ease: 'expo.out', scrollTrigger: { trigger: '.compteur', start: 'top 80%', once: true },
+      onUpdate: function () { document.getElementById('compteur').textContent = Math.round(n.v); } });
+    gsap.from('.compteur', { yPercent: 18, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.compteur', start: 'top 85%', once: true } });
+
+    // Courbe tracée au défilement
+    gsap.utils.toArray('.faits .nb').forEach(function (e) {
+      var o = { v: 0 }, fin = +e.dataset.nb; if (!fin) return; e.textContent = '0';
+      gsap.to(o, { v: fin, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: '.faits', start: 'top 85%', once: true }, onUpdate: function () { e.textContent = Math.round(o.v); } });
+    });
+    gsap.from('.faits b, .faits li > span', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '.faits', start: 'top 85%', once: true } });
+
+
+    // Phrase du modèle : les mots s'allument au fil du défilement
+    SplitText.create('#phrase', { type: 'words', wordsClass: 'w' });
+    gsap.to('#phrase .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '#phrase', start: 'top 82%', end: 'bottom 48%', scrub: true } });
+
+    // Méthode : frise épinglée qui défile à l'horizontale (ordinateur)
+    gsap.matchMedia().add('(min-width: 901px)', function () {
+      var piste = document.getElementById('piste');
+      var dist = function () { return piste.scrollWidth - innerWidth; };
+      var tw = gsap.to(piste, { x: function () { return -dist(); }, ease: 'none',
+        scrollTrigger: { trigger: '.methode-epingle', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
+      gsap.to('#avance', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.methode-epingle', start: 'top top', end: function () { return '+=' + dist(); }, scrub: 1 } });
+      gsap.utils.toArray('.pas').forEach(function (p) {
+        gsap.from(p.querySelectorAll('.quand, h3, p'), { x: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06,
+          scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 88%', toggleActions: 'play none none reverse' } });
+        gsap.from(p.querySelector('.pas-haut'), { scaleX: 0, transformOrigin: 'left', duration: 1.2, ease: 'expo.inOut',
+          scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 95%', toggleActions: 'play none none reverse' } });
+      });
+    });
+    gsap.matchMedia().add('(max-width: 900px)', function () {
+      gsap.utils.toArray('.pas').forEach(function (p) {
+        gsap.from(p.children, { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: p, start: 'top 85%', once: true } });
+      });
+    });
+
+    ScrollTrigger.refresh();
+  });
+}
+// Proposition 2 : entrée du titre puis mot qui change
+(function () {
+  var lignes = document.querySelectorAll('.hm-l > span');
+  if (!calme) gsap.from(lignes, { yPercent: 108, duration: 1.3, ease: 'expo.out', stagger: .09, delay: .15 });
+  var mots = ['audience', 'Instagram', 'chaîne', 'TikTok', 'newsletter'], i = 0;
+  var boite = document.getElementById('tourne'); if (!boite || calme) return;
+  function mesure(t) { var s = document.createElement('span'); s.className = 'mot'; s.style.visibility = 'hidden'; s.style.position = 'absolute'; s.textContent = t; boite.appendChild(s); var w = s.offsetWidth; s.remove(); return w; }
+  boite.style.width = mesure(mots[0]) + 'px';
+  setInterval(function () {
+    var ancien = boite.querySelector('.mot'); i = (i + 1) % mots.length;
+    var neuf = document.createElement('span'); neuf.className = 'mot'; neuf.textContent = mots[i];
+    neuf.style.position = 'absolute'; neuf.style.left = '0'; neuf.style.top = '0';
+    boite.appendChild(neuf);
+    gsap.timeline().to(boite, { width: mesure(mots[i]), duration: .7, ease: 'expo.inOut' }, 0)
+      .to(ancien, { yPercent: -110, duration: .7, ease: 'expo.inOut' }, 0)
+      .fromTo(neuf, { yPercent: 110 }, { yPercent: 0, duration: .7, ease: 'expo.inOut' }, 0)
+      .call(function () { ancien.remove(); neuf.style.position = ''; });
+  }, 2600);
+})();
+</script>
+<script src="pied.js"></script>
+</body>
+</html>
