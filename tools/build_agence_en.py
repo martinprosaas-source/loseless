@@ -44,10 +44,8 @@ PAIRS = [
      '<p class="preuve-h"><b>$600K+</b>generated for our clients in 3 months</p>'),
 
     # --- 2 · bande partenaires, ruban
-    ('aria-label="Nos partenaires"', 'aria-label="Our partners"'),
-    ('<p class="pt-lib apparait">En partenariat avec <b>Affiliate Consulting</b></p>',
-     '<p class="pt-lib apparait">In partnership with <b>Affiliate Consulting</b></p>'),
-    ('aria-label="Nos clients"', 'aria-label="Our clients"'),
+    ('aria-label="Nos partenaires et nos clients"', 'aria-label="Our partners and clients"'),
+    ('<p class="pt-lib">En partenariat avec</p>', '<p class="pt-lib">In partnership with</p>'),
     ('<p class="ruban-lib">Ils nous ont confié leur audience</p>',
      '<p class="ruban-lib">They trusted us with their audience</p>'),
 

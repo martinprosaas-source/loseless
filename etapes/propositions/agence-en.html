@@ -89,16 +89,27 @@
   .hero h1.h-long { font-size:clamp(44px,7.4vw,106px); line-height:.92; }
   .hero h1 .ligne { display:block; }
   .hero h1.h-en { font-size:clamp(44px,6.7vw,96px); }
-  /* Bande partenaires */
-  .partenaires { padding:clamp(56px,6vw,90px) 0 0; }
-  .pt-ligne { display:flex; align-items:center; justify-content:space-between; gap:28px 56px; padding-top:28px; }
-  .pt-lib { margin:0; flex:none; font:500 15px/1.35 var(--sans); color:var(--fg2); }
-  .pt-lib b { display:block; font-weight:600; color:var(--fg); }
-  .pt-logos { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:20px clamp(32px,5vw,80px); margin:0; padding:0; list-style:none; }
-  .pt-logos li { display:flex; align-items:center; gap:10px; font:600 clamp(22px,2.2vw,32px)/1 var(--sans); letter-spacing:-.04em; color:var(--fg); opacity:.5; filter:grayscale(1); transition:opacity .4s var(--ease); }
-  .pt-logos li:hover { opacity:.9; }
+  /* Partenaires + clients : une grille à filets, puis le ruban calé sur les mêmes colonnes */
+  .partenaires { padding:clamp(64px,7vw,110px) 0 0; }
+  .pt-grille, .pt-clients { display:grid; grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr)); }
+  .pt-grille { border-top:1px solid var(--ligne); border-bottom:1px solid var(--ligne); }
+  .pt-logos { display:contents; }
+  .pt-intro, .pt-logos li { display:flex; flex-direction:column; justify-content:space-between; gap:18px; min-height:clamp(150px,12.5vw,184px); padding:clamp(26px,2.6vw,38px) clamp(18px,2vw,30px); box-sizing:border-box; }
+  .pt-intro { padding-left:0; }
+  .pt-lib { margin:0; font:500 14px/1.3 var(--sans); color:var(--fg2); }
+  .pt-ac { display:inline-flex; align-items:baseline; gap:10px; font:600 clamp(20px,1.75vw,26px)/1.1 var(--sans); letter-spacing:-.03em; }
+  .pt-ac span { font-weight:400; color:var(--fg3); transition:transform .4s var(--ease), color .4s var(--ease); }
+  .pt-ac:hover span { transform:translateY(3px); color:var(--vermillon); }
+  .pt-logos li { position:relative; border-left:1px solid var(--ligne); transition:background-color .5s var(--ease); }
+  .pt-logos li:hover { background:var(--cadre); }
+  .pt-marque { display:flex; align-items:center; gap:10px; font:600 clamp(20px,1.75vw,26px)/1 var(--sans); letter-spacing:-.04em; opacity:.5; transition:opacity .45s var(--ease); }
+  .pt-logos li:hover .pt-marque { opacity:1; }
+  .pt-logos small { font:500 13px/1.35 var(--sans); color:var(--fg3); }
   .pt-logos img, .ni-logo img { display:block; width:auto; filter:brightness(0); }
-  .pt-logos .lg-mot { height:clamp(22px,2vw,28px); } .pt-logos .lg-ic { height:clamp(22px,2vw,28px); }
+  .pt-logos .lg-mot, .pt-logos .lg-ic { height:clamp(22px,1.9vw,27px); }
+  .pt-clients { align-items:center; border-bottom:1px solid var(--ligne); }
+  .pt-clients .ruban-lib { margin:0; padding:0 24px 0 0; font:500 14px/1.35 var(--sans); color:var(--fg2); }
+  .pt-clients .ruban-fen { grid-column:2 / -1; }
   .ni-logo { display:flex; align-items:center; gap:12px; }
   .ni-logo .lg-mot { height:clamp(26px,2.3vw,34px); } .ni-logo .lg-ic { height:clamp(26px,2.3vw,34px); }
   /* Affiliate Consulting */
@@ -130,14 +141,10 @@
   .ni p { margin:10px 0 0; font-size:clamp(17px,1.3vw,19px); line-height:1.4; }
   .ni .vide { color:var(--fg3); }
   .ni-note { margin:clamp(32px,3.5vw,48px) 0 0; font:italic 400 clamp(20px,1.8vw,26px)/1.3 var(--serif); color:var(--fg2); }
-  .ruban { padding:clamp(70px,8vw,120px) 0 0; }
-  .ruban .hl { margin:0 var(--g); }
-  .ruban-piste { display:flex; width:max-content; padding:26px 0; will-change:transform; }
-  .ruban-it { display:inline-flex; align-items:baseline; gap:16px; padding-right:56px; font:500 clamp(26px,3vw,46px)/1 var(--sans); letter-spacing:-.035em; white-space:nowrap; }
-  .ruban-ligne { display:flex; align-items:center; }
-  .ruban-lib { flex:none; width:clamp(150px,14vw,210px); margin:0; padding:0 24px 0 var(--g); font:500 15px/1.35 var(--sans); color:var(--fg2); }
-  .ruban-fen { flex:1; min-width:0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
-  .ruban-it::after { content:""; align-self:center; width:9px; height:9px; margin-left:40px; border-radius:50%; background:var(--vermillon); }
+  .ruban-piste { display:flex; width:max-content; padding:30px 0; will-change:transform; }
+  .ruban-it { display:inline-flex; align-items:baseline; gap:16px; padding-right:44px; font:500 clamp(22px,2.1vw,32px)/1 var(--sans); letter-spacing:-.03em; white-space:nowrap; }
+  .ruban-fen { min-width:0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
+  .ruban-it::after { content:""; align-self:center; width:6px; height:6px; margin-left:44px; border-radius:50%; background:var(--vermillon); }
 
   /* ---------- 3 · Méthode : frise qui défile à l'horizontale ---------- */
   .methode { overflow:hidden; }
@@ -260,18 +267,24 @@
 
   /* ---------- Mobile ---------- */
   @media (max-width:900px) {
-    .ruban-ligne { flex-direction:column; align-items:stretch; }
-    .pt-ligne { flex-direction:column; align-items:flex-start; }
     .ac-texte, .ac-photos { grid-column:1 / -1; } .ac-texte { position:static; }
     .ac-photos { margin-top:48px; gap:12px; } .ac-ph2 { margin-top:56px; }
     .ac-chiffres { grid-template-columns:1fr 1fr; gap:36px 16px; margin-top:72px; }
     .ac-chiffres b { font-size:clamp(36px,11vw,56px); } .ac-chiffres li > span { font-size:14px; }
-    .pt-logos { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:20px 16px; } .pt-logos li { font-size:19px; gap:7px; } .pt-logos .lg-mot, .pt-logos .lg-ic { height:19px; }
+    .pt-grille { grid-template-columns:1fr 1fr; }
+    .pt-intro { grid-column:1 / -1; min-height:0; padding:24px 0; border-bottom:1px solid var(--ligne); }
+    .pt-logos li { min-height:118px; padding:22px 16px; }
+    .pt-logos li:nth-child(odd) { border-left:0; padding-left:0; }
+    .pt-logos li:nth-child(n+3) { border-top:1px solid var(--ligne); }
+    .pt-marque { font-size:20px; gap:8px; } .pt-logos .lg-mot, .pt-logos .lg-ic { height:20px; }
+    .pt-logos small { font-size:12px; }
+    .pt-clients { grid-template-columns:1fr; }
+    .pt-clients .ruban-lib { padding:22px 0 0; }
+    .pt-clients .ruban-fen { grid-column:1; margin:0 calc(-1 * var(--g)); -webkit-mask-image:none; mask-image:none; }
+    .ruban-piste { padding:20px 0 24px; }
     .ni-grille { grid-template-columns:1fr 1fr; gap:12px; }
     .ni { min-height:220px; padding:20px; } .ni p { font-size:15px; } .ni-logo { font-size:21px; gap:8px; } .ni-logo .lg-mot, .ni-logo .lg-ic { height:22px; }
     .hero h1.h-long { font-size:clamp(38px,11vw,86px); }
-    .ruban-lib { width:auto; padding:22px var(--g) 0; font-size:14px; }
-    .ruban-fen { -webkit-mask-image:none; mask-image:none; }
     header nav { display:none; } header .wrap { height:70px; } .h-droite { gap:16px; }
     .hero { padding-top:128px; }
     .hero h1 { font-size:clamp(42px,11.6vw,90px); }
@@ -333,22 +346,18 @@
   </div>
 </section>
 
-<!-- 2 · Bande partenaires -->
-<section class="partenaires" data-theme="clair" aria-label="Our partners">
+<!-- 2 · Partenaires + clients -->
+<section class="partenaires" data-theme="clair" aria-label="Our partners and clients">
   <div class="wrap">
-    <div class="hl"></div>
-    <div class="pt-ligne">
-      <p class="pt-lib apparait">In partnership with <b>Affiliate Consulting</b></p>
+    <div class="pt-grille">
+      <div class="pt-intro apparait"><p class="pt-lib">In partnership with</p><a class="pt-ac" href="#partenaire">Affiliate Consulting <span aria-hidden="true">↓</span></a></div>
       <ul class="pt-logos" id="ptLogos"></ul>
     </div>
+    <div class="pt-clients">
+      <p class="ruban-lib">They trusted us with their audience</p>
+      <div class="ruban-fen"><div class="ruban-piste" id="ruban"></div></div>
+    </div>
   </div>
-</section>
-
-<!-- 2 bis · Ruban clients -->
-<section class="ruban" data-theme="clair" aria-label="Our clients">
-  <div class="hl"></div>
-  <div class="ruban-ligne"><p class="ruban-lib">They trusted us with their audience</p><div class="ruban-fen"><div class="ruban-piste" id="ruban"></div></div></div>
-  <div class="hl"></div>
 </section>
 
 <!-- 2 ter · Affiliate Consulting -->
@@ -584,7 +593,7 @@ var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Emplacements remplis depuis CONFIG
 (function () {
   function marque(p) { if (!p.logo) return p.nom; return p.marque ? '<img class="lg-mot" src="' + p.logo + '" alt="' + p.nom + '">' : '<img class="lg-ic" src="' + p.logo + '" alt=""><span>' + p.nom + '</span>'; }
-  document.getElementById('ptLogos').innerHTML = CONFIG.partenaires.map(function (p) { return '<li class="apparait">' + marque(p) + '</li>'; }).join('');
+  document.getElementById('ptLogos').innerHTML = CONFIG.partenaires.map(function (p) { return '<li><span class="pt-marque">' + marque(p) + '</span><small>' + (p.niches || '').split(' · ').map(function (n) { return '<span class="nw">' + n + '</span>'; }).join(' · ') + '</small></li>'; }).join('');
   document.getElementById('niGrille').innerHTML = CONFIG.partenaires.map(function (p) {
     return '<article class="ni apparait"><div class="ni-logo">' + marque(p) + '</div><p class="ni-niches' + (p.niches ? '' : ' vide') + '">' + (p.niches || 'Niches TBD') + '</p><p class="' + (p.phrase ? '' : 'vide') + '">' + (p.phrase || 'Description coming soon.') + '</p></article>';
   }).join('');
@@ -693,6 +702,9 @@ if (!calme) {
       var o = { v: 0 }, fin = +e.dataset.nb; if (!fin) return; e.textContent = '0';
       gsap.to(o, { v: fin, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: '.faits', start: 'top 85%', once: true }, onUpdate: function () { e.textContent = Math.round(o.v); } });
     });
+    // Partenaires : les cases apparaissent une à une
+    gsap.from('.pt-logos li', { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, delay: .2, scrollTrigger: { trigger: '.pt-grille', start: 'top 92%', once: true } });
+
     // Affiliate Consulting : photos qui se dévoilent + parallaxe, chiffres qui montent
     gsap.utils.toArray('.ac-cadre').forEach(function (c, i) {
       gsap.fromTo(c, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'expo.inOut', delay: i * .12, scrollTrigger: { trigger: c, start: 'top 88%', once: true } });
