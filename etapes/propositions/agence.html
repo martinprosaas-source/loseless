@@ -6,6 +6,7 @@
 <title>Loseless · Les plus grands logiciels, vendus à votre audience</title>
 <meta name="description" content="Partenaire Affiliate Consulting, agence d'affiliation clé en main. Votre audience reçoit une formation offerte et s'abonne au logiciel (Base44, Shopify, Xero, Revolut). À chaque abonnement, vous touchez une commission.">
 <link rel="icon" href="../../favicon.svg">
+<link rel="alternate" hreflang="fr" href="agence.html"><link rel="alternate" hreflang="en" href="agence-en.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..500;1,8..60,400&display=swap">
 <link rel="stylesheet" href="pied.css">
@@ -62,6 +63,10 @@
   header nav { display:flex; gap:34px; font:500 15px/1 var(--sans); }
   header nav a, .h-appel { opacity:.9; }
   .h-appel { font:500 15px/1 var(--sans); display:inline-flex; gap:8px; align-items:center; }
+  .nw { white-space:nowrap; }
+  .h-droite { display:flex; align-items:center; gap:26px; }
+  .h-langue { font:500 13px/1 var(--sans); letter-spacing:.04em; padding:7px 9px; border:1px solid var(--ligne); border-radius:999px; opacity:.75; transition:opacity .3s var(--ease), border-color .3s var(--ease); }
+  .h-langue:hover { opacity:1; border-color:var(--fg); }
 
   /* ---------- 1 · Héros ---------- */
   .hero { padding:clamp(150px,17vh,210px) 0 clamp(32px,4vw,64px); }
@@ -266,7 +271,7 @@
     .hero h1.h-long { font-size:clamp(38px,11vw,86px); }
     .ruban-lib { width:auto; padding:22px var(--g) 0; font-size:14px; }
     .ruban-fen { -webkit-mask-image:none; mask-image:none; }
-    header nav { display:none; } header .wrap { height:70px; }
+    header nav { display:none; } header .wrap { height:70px; } .h-droite { gap:16px; }
     .hero { padding-top:128px; }
     .hero h1 { font-size:clamp(42px,11.6vw,90px); }
     .hero .sur, .hero .droite { grid-column:1 / -1; }
@@ -305,7 +310,7 @@
 <header><div class="wrap">
   <a href="#haut" aria-label="Loseless, accueil"><img class="encre" src="../../assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="140" height="23"><img class="papier" src="../../assets/logo/loseless-logo-horizontal-papier.svg" alt="" width="140" height="23"></a>
   <nav aria-label="Navigation principale"><a href="#partenaire">Partenaire</a><a href="#methode">Comment ça marche</a><a href="#modele">Le modèle</a><a href="#preuve">La preuve</a><a href="#faq">FAQ</a></nav>
-  <a class="h-appel" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span></a>
+  <div class="h-droite"><a class="h-langue" href="agence-en.html" hreflang="en" lang="en" aria-label="English version">EN</a><a class="h-appel" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span></a></div>
 </div></header>
 
 <main>
