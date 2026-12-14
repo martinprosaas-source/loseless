@@ -144,6 +144,8 @@
   .ruban-piste { display:flex; width:max-content; padding:30px 0; will-change:transform; }
   .ruban-it { display:inline-flex; align-items:baseline; gap:16px; padding-right:44px; font:500 clamp(22px,2.1vw,32px)/1 var(--sans); letter-spacing:-.03em; white-space:nowrap; }
   .ruban-fen { min-width:0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
+  .ruban-it .cl-ph { align-self:center; width:1.7em; height:1.7em; border-radius:50%; object-fit:cover; filter:grayscale(1); transition:filter .5s var(--ease); }
+  .ruban-it:hover .cl-ph { filter:none; }
   .ruban-it::after { content:""; align-self:center; width:6px; height:6px; margin-left:44px; border-radius:50%; background:var(--vermillon); }
 
   /* ---------- 3 · Méthode : frise qui défile à l'horizontale ---------- */
@@ -555,8 +557,15 @@
 <script>
 // ============ À COMPLÉTER : vrais éléments ============
 var CONFIG = {
-  clients: [ // noms affichés dans le ruban, avec leur accord
-    'Gaspard Grosjean', 'Anthony Sirius', 'Mexed', 'Marcus Lawrence', 'Oran', 'Anthony Omenya', 'ScaleX'
+  // Clients du ruban (avec leur accord). photo = chemin d'une photo carrée, ex. '../../assets/clients/gaspard.jpg' ('' = nom seul)
+  clients: [
+    { nom: 'Gaspard Grosjean', photo: '' },
+    { nom: 'Anthony Sirius', photo: '' },
+    { nom: 'Mexed', photo: '' },
+    { nom: 'Marcus Lawrence', photo: '' },
+    { nom: 'Oran', photo: '' },
+    { nom: 'Anthony Omenya', photo: '' },
+    { nom: 'ScaleX', photo: '' }
   ],
   delai: '[X] days',
   // Partenaires : logo = chemin d'un SVG (affiché en niveaux de gris) ; vide = nom écrit
@@ -585,7 +594,7 @@ var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Ruban : contenu
 (function () {
-  var html = CONFIG.clients.map(function (c) { return '<span class="ruban-it">' + c + '</span>'; }).join('');
+  var html = CONFIG.clients.map(function (c) { return '<span class="ruban-it">' + (c.photo ? '<img class="cl-ph" src="' + c.photo + '" alt="" loading="lazy">' : '') + c.nom + '</span>'; }).join('');
   document.getElementById('ruban').innerHTML = html + html + html;
 })();
 
