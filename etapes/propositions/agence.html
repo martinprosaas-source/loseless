@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loseless · On monétise votre audience</title>
-<meta name="description" content="Agence d'affiliation et de growth pour créateurs et infopreneurs. On crée une formation adaptée à votre niche et vous touchez une commission sur chaque abonnement.">
+<title>Loseless · Les logiciels que tout le monde utilise, vendus à votre audience</title>
+<meta name="description" content="Partenaire Affiliate Consulting, agence d'affiliation clé en main. Votre audience reçoit une formation offerte et s'abonne au logiciel (Base44, Shopify, Xero, Revo). À chaque abonnement, vous touchez une commission.">
 <link rel="icon" href="../../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..500;1,8..60,400&display=swap">
@@ -80,6 +80,28 @@
 
 
   /* ---------- 2 · Ruban clients ---------- */
+  /* Héros à 3 lignes */
+  .hero h1.h-long { font-size:clamp(40px,5.5vw,96px); line-height:.94; }
+  .hero h1 .ligne { display:block; }
+  /* Bande partenaires */
+  .partenaires { padding:clamp(56px,6vw,90px) 0 0; }
+  .pt-ligne { display:flex; align-items:center; justify-content:space-between; gap:28px 56px; padding-top:28px; }
+  .pt-lib { margin:0; flex:none; font:500 15px/1.35 var(--sans); color:var(--fg2); }
+  .pt-lib b { display:block; font-weight:600; color:var(--fg); }
+  .pt-logos { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:20px clamp(32px,5vw,80px); margin:0; padding:0; list-style:none; }
+  .pt-logos li { font:600 clamp(22px,2.2vw,32px)/1 var(--sans); letter-spacing:-.04em; color:var(--fg); opacity:.5; filter:grayscale(1); transition:opacity .4s var(--ease); }
+  .pt-logos li:hover { opacity:.9; }
+  .pt-logos img { display:block; height:clamp(22px,2.2vw,30px); width:auto; }
+  /* Un logiciel pour chaque niche */
+  .ni-grille { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--col); margin-top:clamp(48px,5.5vw,88px); }
+  .ni { position:relative; display:flex; flex-direction:column; min-height:clamp(260px,22vw,330px); padding:clamp(24px,2.2vw,34px); border-radius:6px; background:var(--cadre); transition:translate .5s var(--ease); }
+  .ni:hover { translate:0 -6px; }
+  .ni-logo { font:600 clamp(26px,2.4vw,36px)/1 var(--sans); letter-spacing:-.04em; filter:grayscale(1); }
+  .ni-logo img { display:block; height:clamp(24px,2.2vw,32px); width:auto; }
+  .ni .ni-niches { margin:auto 0 0; padding-top:40px; font:500 13px/1.4 var(--sans); letter-spacing:.02em; color:var(--fg3); }
+  .ni p { margin:10px 0 0; font-size:clamp(17px,1.3vw,19px); line-height:1.4; }
+  .ni .vide { color:var(--fg3); }
+  .ni-note { margin:clamp(32px,3.5vw,48px) 0 0; font:italic 400 clamp(20px,1.8vw,26px)/1.3 var(--serif); color:var(--fg2); }
   .ruban { padding:clamp(70px,8vw,120px) 0 0; }
   .ruban .hl { margin:0 var(--g); }
   .ruban-piste { display:flex; width:max-content; padding:26px 0; will-change:transform; }
@@ -211,6 +233,11 @@
   /* ---------- Mobile ---------- */
   @media (max-width:900px) {
     .ruban-ligne { flex-direction:column; align-items:stretch; }
+    .pt-ligne { flex-direction:column; align-items:flex-start; }
+    .pt-logos { justify-content:space-between; width:100%; gap:14px 20px; } .pt-logos li { font-size:21px; }
+    .ni-grille { grid-template-columns:1fr 1fr; gap:12px; }
+    .ni { min-height:220px; padding:20px; } .ni p { font-size:15px; } .ni-logo { font-size:24px; }
+    .hero h1.h-long { font-size:clamp(34px,9.6vw,80px); }
     .ruban-lib { width:auto; padding:22px var(--g) 0; font-size:14px; }
     .ruban-fen { -webkit-mask-image:none; mask-image:none; }
     header nav { display:none; } header .wrap { height:70px; }
@@ -259,12 +286,12 @@
 <!-- 1 · Héros -->
 <section class="hero" id="haut" data-theme="clair">
   <div class="wrap">
-    <h1 class="dec">On monétise votre audience. <span class="acc">Vous encaissez.</span></h1>
+    <h1 class="dec h-long">Les logiciels que tout le monde utilise. <span class="ligne">Vendus à votre audience.</span> <span class="acc">Vous encaissez.</span></h1>
     <div class="grille hero-bas">
       <div class="hl"></div>
-      <p class="sur apparait">Agence d'affiliation et de growth pour créateurs et infopreneurs</p>
+      <p class="sur apparait">Partenaire Affiliate Consulting · Agence d'affiliation clé en main</p>
       <div class="droite apparait">
-        <p class="promesse">On crée une formation adaptée à votre niche, liée à un logiciel IA partenaire. À&nbsp;chaque abonnement, <strong>vous touchez une commission</strong>.</p>
+        <p class="promesse">Votre audience reçoit une formation offerte et s'abonne au logiciel. À&nbsp;chaque abonnement, <strong>vous touchez une commission</strong>. L'offre, le tunnel, l'équipe de vente&nbsp;: on s'occupe de tout.</p>
         <div class="actions">
           <a class="btn" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span><i></i></a>
           <p class="preuve-h"><b>+600K$</b>générés en 3 mois pour nos clients</p>
@@ -274,11 +301,31 @@
   </div>
 </section>
 
-<!-- 2 · Ruban clients -->
+<!-- 2 · Bande partenaires -->
+<section class="partenaires" data-theme="clair" aria-label="Nos partenaires">
+  <div class="wrap">
+    <div class="hl"></div>
+    <div class="pt-ligne">
+      <p class="pt-lib apparait">En partenariat avec <b>Affiliate Consulting</b></p>
+      <ul class="pt-logos" id="ptLogos"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2 bis · Ruban clients -->
 <section class="ruban" data-theme="clair" aria-label="Nos clients">
   <div class="hl"></div>
   <div class="ruban-ligne"><p class="ruban-lib">Ils nous ont confié leur audience</p><div class="ruban-fen"><div class="ruban-piste" id="ruban"></div></div></div>
   <div class="hl"></div>
+</section>
+
+<!-- 2 ter · Un logiciel pour chaque niche -->
+<section class="sec niches" id="logiciels" data-theme="clair">
+  <div class="wrap">
+    <h2 class="dec">Un logiciel pour chaque niche.</h2>
+    <div class="ni-grille" id="niGrille"></div>
+    <p class="ni-note apparait">On choisit avec vous le logiciel qui colle à votre audience.</p>
+  </div>
 </section>
 
 <!-- 3 · Comment ça marche -->
@@ -301,8 +348,8 @@
       <article class="pas">
         <div class="pas-haut"></div>
         <span class="quand">Prêt en <span class="x" data-config="delai">[X] jours</span></span>
-        <h3>On monte tout</h3>
-        <p>Une formation adaptée à votre niche, le tunnel de vente et l'espace membre. Vous validez, on construit.</p>
+        <h3>On choisit le logiciel et on monte tout</h3>
+        <p>La formation, le tunnel de vente et l'espace membre. Vous validez, on construit.</p>
       </article>
       <article class="pas pas--vous">
         <div class="pas-haut"></div>
@@ -395,7 +442,8 @@
       <a class="btn" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span><i></i></a>
     </div>
     <div class="faq">
-      <details><div class="hl"></div><summary>Vous vendez quoi à mon audience ?<i></i></summary><div class="rep"><p>Une formation clé en main, adaptée à votre niche. Votre audience paie juste l'abonnement à un logiciel IA partenaire, et vous touchez une commission sur chaque abonnement. On vous présente tout en détail pendant l'appel.</p></div></details>
+      <details><div class="hl"></div><summary>Vous vendez quoi à mon audience ?<i></i></summary><div class="rep"><p>Une formation offerte, adaptée à votre niche, et l'abonnement à un logiciel partenaire&nbsp;: Base44, Shopify, Xero ou Revo. Vous touchez une commission sur chaque abonnement.</p></div></details>
+      <details><div class="hl"></div><summary>Pourquoi passer par vous plutôt qu'en direct ?<i></i></summary><div class="rep"><p>Un lien d'affiliation seul ne vend pas. Nous, on construit l'offre, le tunnel et l'espace membre, et notre équipe appelle chaque prospect. Vous n'avez rien à faire, et vous touchez vos commissions.</p></div></details>
       <details><div class="hl"></div><summary>Je dois avancer de l'argent ?<i></i></summary><div class="rep"><p>Non, vous n'avancez rien. On est payés uniquement sur ce qu'on vous fait gagner.</p></div></details>
       <details><div class="hl"></div><summary>Combien vous prenez ?<i></i></summary><div class="rep"><p>Un pourcentage sur ce qu'on vous fait gagner, fixé à l'appel selon votre audience.</p></div></details>
       <details><div class="hl"></div><summary>Concrètement, qu'est-ce que je dois faire ?<i></i></summary><div class="rep"><p>Quelques stories ou un live auprès de votre audience. On gère tout le reste : l'offre, le tunnel, l'espace membre, la vente et le suivi des chiffres.</p></div></details>
@@ -443,7 +491,14 @@ var CONFIG = {
   clients: [ // noms affichés dans le ruban, avec leur accord
     'Gaspard Grosjean', 'Anthony Sirius', 'Mexed', 'Marcus Lawrence', 'Oran', 'Anthony Omenya', 'ScaleX'
   ],
-  delai: '[X] jours', // délai de lancement, ex. '14 jours'
+  delai: '[X] jours',
+  // Partenaires : logo = chemin d'un SVG (affiché en niveaux de gris) ; vide = nom écrit
+  partenaires: [
+    { nom: 'Base44', logo: '', niches: 'IA · Business · Agences', phrase: 'Créer des sites et des applications avec l\'IA.' },
+    { nom: 'Shopify', logo: '', niches: 'E-commerce', phrase: 'Lancer et faire tourner une boutique en ligne.' },
+    { nom: 'Xero', logo: '', niches: 'Entrepreneurs · Freelances', phrase: 'Gérer sa compta et ses factures simplement.' },
+    { nom: 'Revo', logo: '', niches: '', phrase: '' } // niches et phrase à préciser
+  ], // délai de lancement, ex. '14 jours'
   // Citations clients (avec leur accord). Laisser texte vide = emplacement visible.
   citations: [
     { prenom: 'Prénom', qui: 'Créateur, niche', texte: '' },
@@ -470,6 +525,11 @@ var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Emplacements remplis depuis CONFIG
 (function () {
+  function marque(p, cls) { return p.logo ? '<img src="' + p.logo + '" alt="' + p.nom + '">' : p.nom; }
+  document.getElementById('ptLogos').innerHTML = CONFIG.partenaires.map(function (p) { return '<li class="apparait">' + marque(p) + '</li>'; }).join('');
+  document.getElementById('niGrille').innerHTML = CONFIG.partenaires.map(function (p) {
+    return '<article class="ni apparait"><div class="ni-logo">' + marque(p) + '</div><p class="ni-niches' + (p.niches ? '' : ' vide') + '">' + (p.niches || 'Niches à préciser') + '</p><p class="' + (p.phrase ? '' : 'vide') + '">' + (p.phrase || 'Phrase à venir.') + '</p></article>';
+  }).join('');
   document.querySelectorAll('[data-config="delai"]').forEach(function (e) { e.textContent = CONFIG.delai; if (!/\[X\]/.test(CONFIG.delai)) e.classList.remove('x'); });
   document.getElementById('citations').innerHTML = CONFIG.citations.map(function (c) {
     return '<figure class="cit"><div class="hl"></div><blockquote class="apparait' + (c.texte ? '' : ' vide') + '">« ' + (c.texte || 'Citation du client à venir.') + ' »</blockquote><figcaption class="apparait">' + c.prenom + '<span>' + c.qui + '</span></figcaption></figure>';
