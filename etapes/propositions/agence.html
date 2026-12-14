@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loseless · Les logiciels que tout le monde utilise, vendus à votre audience</title>
-<meta name="description" content="Partenaire Affiliate Consulting, agence d'affiliation clé en main. Votre audience reçoit une formation offerte et s'abonne au logiciel (Base44, Shopify, Xero, Revo). À chaque abonnement, vous touchez une commission.">
+<meta name="description" content="Partenaire Affiliate Consulting, agence d'affiliation clé en main. Votre audience reçoit une formation offerte et s'abonne au logiciel (Base44, Shopify, Xero, Revolut). À chaque abonnement, vous touchez une commission.">
 <link rel="icon" href="../../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..500;1,8..60,400&display=swap">
@@ -89,15 +89,37 @@
   .pt-lib { margin:0; flex:none; font:500 15px/1.35 var(--sans); color:var(--fg2); }
   .pt-lib b { display:block; font-weight:600; color:var(--fg); }
   .pt-logos { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:20px clamp(32px,5vw,80px); margin:0; padding:0; list-style:none; }
-  .pt-logos li { font:600 clamp(22px,2.2vw,32px)/1 var(--sans); letter-spacing:-.04em; color:var(--fg); opacity:.5; filter:grayscale(1); transition:opacity .4s var(--ease); }
+  .pt-logos li { display:flex; align-items:center; gap:10px; font:600 clamp(22px,2.2vw,32px)/1 var(--sans); letter-spacing:-.04em; color:var(--fg); opacity:.5; filter:grayscale(1); transition:opacity .4s var(--ease); }
   .pt-logos li:hover { opacity:.9; }
-  .pt-logos img { display:block; height:clamp(22px,2.2vw,30px); width:auto; }
+  .pt-logos img, .ni-logo img { display:block; width:auto; filter:brightness(0); }
+  .pt-logos .lg-mot { height:clamp(22px,2vw,28px); } .pt-logos .lg-ic { height:clamp(22px,2vw,28px); }
+  .ni-logo { display:flex; align-items:center; gap:12px; }
+  .ni-logo .lg-mot { height:clamp(26px,2.3vw,34px); } .ni-logo .lg-ic { height:clamp(26px,2.3vw,34px); }
+  /* Affiliate Consulting */
+  .ac-haut { align-items:start; }
+  .ac-texte { grid-column:1 / span 5; position:sticky; top:120px; }
+  .ac-lib { margin:0 0 26px; font:500 14px/1.3 var(--sans); color:var(--fg2); display:flex; align-items:center; gap:12px; }
+  .ac-lib::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--vermillon); }
+  .ac-chapo { margin:34px 0 0; font-size:clamp(20px,1.7vw,25px); line-height:1.4; color:var(--fg); }
+  .ac-p { margin:20px 0 0; color:var(--fg2); max-width:30em; }
+  .ac-lien { display:inline-flex; gap:8px; margin-top:34px; padding-bottom:4px; border-bottom:1px solid var(--ligne); font:500 15px/1 var(--sans); transition:border-color .4s var(--ease); }
+  .ac-lien:hover { border-color:var(--fg); }
+  .ac-photos { grid-column:7 / span 6; display:grid; grid-template-columns:1fr 1fr; gap:var(--col); }
+  .ac-ph { margin:0; } .ac-ph2 { margin-top:clamp(80px,10vw,160px); }
+  .ac-cadre { overflow:hidden; border-radius:6px; aspect-ratio:3/4; background:var(--cadre); }
+  .ac-cadre img { display:block; width:100%; height:115%; object-fit:cover; filter:grayscale(1) contrast(1.05); will-change:transform; }
+  .ac-ph figcaption { margin-top:14px; font:400 13px/1.4 var(--sans); color:var(--fg3); }
+  .ac-chiffres { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 var(--col); margin:clamp(90px,10vw,150px) 0 0; padding:0; list-style:none; }
+  .ac-chiffres li { position:relative; padding-top:28px; }
+  .ac-chiffres li > .hl { position:absolute; left:0; right:0; top:0; }
+  .ac-chiffres b { display:block; font:600 clamp(44px,5vw,80px)/1 var(--sans); letter-spacing:-.05em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .ac-chiffres li > span { display:block; margin-top:14px; max-width:17em; font-size:16px; line-height:1.45; color:var(--fg2); }
+  .ac-source { margin:28px 0 0; font:400 13px/1.4 var(--sans); color:var(--fg3); }
   /* Un logiciel pour chaque niche */
   .ni-grille { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--col); margin-top:clamp(48px,5.5vw,88px); }
   .ni { position:relative; display:flex; flex-direction:column; min-height:clamp(260px,22vw,330px); padding:clamp(24px,2.2vw,34px); border-radius:6px; background:var(--cadre); transition:translate .5s var(--ease); }
   .ni:hover { translate:0 -6px; }
   .ni-logo { font:600 clamp(26px,2.4vw,36px)/1 var(--sans); letter-spacing:-.04em; filter:grayscale(1); }
-  .ni-logo img { display:block; height:clamp(24px,2.2vw,32px); width:auto; }
   .ni .ni-niches { margin:auto 0 0; padding-top:40px; font:500 13px/1.4 var(--sans); letter-spacing:.02em; color:var(--fg3); }
   .ni p { margin:10px 0 0; font-size:clamp(17px,1.3vw,19px); line-height:1.4; }
   .ni .vide { color:var(--fg3); }
@@ -234,9 +256,13 @@
   @media (max-width:900px) {
     .ruban-ligne { flex-direction:column; align-items:stretch; }
     .pt-ligne { flex-direction:column; align-items:flex-start; }
-    .pt-logos { justify-content:space-between; width:100%; gap:14px 20px; } .pt-logos li { font-size:21px; }
+    .ac-texte, .ac-photos { grid-column:1 / -1; } .ac-texte { position:static; }
+    .ac-photos { margin-top:48px; gap:12px; } .ac-ph2 { margin-top:56px; }
+    .ac-chiffres { grid-template-columns:1fr 1fr; gap:36px 16px; margin-top:72px; }
+    .ac-chiffres b { font-size:clamp(36px,11vw,56px); } .ac-chiffres li > span { font-size:14px; }
+    .pt-logos { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:20px 16px; } .pt-logos li { font-size:19px; gap:7px; } .pt-logos .lg-mot, .pt-logos .lg-ic { height:19px; }
     .ni-grille { grid-template-columns:1fr 1fr; gap:12px; }
-    .ni { min-height:220px; padding:20px; } .ni p { font-size:15px; } .ni-logo { font-size:24px; }
+    .ni { min-height:220px; padding:20px; } .ni p { font-size:15px; } .ni-logo { font-size:21px; gap:8px; } .ni-logo .lg-mot, .ni-logo .lg-ic { height:22px; }
     .hero h1.h-long { font-size:clamp(34px,9.6vw,80px); }
     .ruban-lib { width:auto; padding:22px var(--g) 0; font-size:14px; }
     .ruban-fen { -webkit-mask-image:none; mask-image:none; }
@@ -278,7 +304,7 @@
 
 <header><div class="wrap">
   <a href="#haut" aria-label="Loseless, accueil"><img class="encre" src="../../assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="140" height="23"><img class="papier" src="../../assets/logo/loseless-logo-horizontal-papier.svg" alt="" width="140" height="23"></a>
-  <nav aria-label="Navigation principale"><a href="#methode">Comment ça marche</a><a href="#modele">Le modèle</a><a href="#preuve">La preuve</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Navigation principale"><a href="#partenaire">Partenaire</a><a href="#methode">Comment ça marche</a><a href="#modele">Le modèle</a><a href="#preuve">La preuve</a><a href="#faq">FAQ</a></nav>
   <a class="h-appel" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span></a>
 </div></header>
 
@@ -319,7 +345,33 @@
   <div class="hl"></div>
 </section>
 
-<!-- 2 ter · Un logiciel pour chaque niche -->
+<!-- 2 ter · Affiliate Consulting -->
+<section class="sec ac" id="partenaire" data-theme="sombre">
+  <div class="wrap">
+    <div class="grille ac-haut">
+      <div class="ac-texte">
+        <p class="ac-lib apparait">Notre partenaire</p>
+        <h2 class="dec">Affiliate Consulting.</h2>
+        <p class="ac-chapo apparait">La firme qui relie les créateurs aux logiciels que tout le monde utilise&nbsp;: Shopify, Wix, Base44, Xero, Revolut. Des accords directs avec les marques, à de meilleurs taux.</p>
+        <p class="ac-p apparait">Loseless est leur partenaire. Leurs accords, notre exécution&nbsp;: on installe ces offres auprès de votre audience, de la formation offerte jusqu'à la vente.</p>
+        <a class="ac-lien apparait" href="https://affiliateconsulting.com" target="_blank" rel="noopener">affiliateconsulting.com <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="ac-photos">
+        <figure class="ac-ph ac-ph1"><div class="ac-cadre"><img src="../../assets/partenaires/ac-shopify-toronto.jpg" alt="Ramin Popal, cofondateur d'Affiliate Consulting, au siège de Shopify à Toronto" loading="lazy" width="900" height="1200"></div><figcaption>Ramin Popal, cofondateur, au siège de Shopify à Toronto</figcaption></figure>
+        <figure class="ac-ph ac-ph2"><div class="ac-cadre"><img src="../../assets/partenaires/ac-evenement-new-york.jpg" alt="Événement créateurs Base44 d'Affiliate Consulting au siège de Wix à New York" loading="lazy" width="900" height="1200"></div><figcaption>Leur événement créateurs Base44, au siège de Wix à New York</figcaption></figure>
+      </div>
+    </div>
+    <ul class="ac-chiffres">
+      <li><div class="hl"></div><b><span class="nb" data-nb="100">100</span>M$+</b><span>de ventes générées, produits digitaux et affiliation</span></li>
+      <li><div class="hl"></div><b><span class="nb" data-nb="25">25</span>M$+</b><span>versés aux créateurs en 6 mois environ</span></li>
+      <li><div class="hl"></div><b><span class="nb" data-nb="1000">1&nbsp;000</span>+</b><span>créateurs dans leur réseau</span></li>
+      <li><div class="hl"></div><b>N°<span class="nb" data-nb="1">1</span></b><span>affilié mondial de plusieurs marques, dont Wix et Base44</span></li>
+    </ul>
+    <p class="ac-source apparait">Chiffres publiés par Affiliate Consulting.</p>
+  </div>
+</section>
+
+<!-- 2 quater · Un logiciel pour chaque niche -->
 <section class="sec niches" id="logiciels" data-theme="clair">
   <div class="wrap">
     <h2 class="dec">Un logiciel pour chaque niche.</h2>
@@ -442,7 +494,7 @@
       <a class="btn" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span><i></i></a>
     </div>
     <div class="faq">
-      <details><div class="hl"></div><summary>Vous vendez quoi à mon audience ?<i></i></summary><div class="rep"><p>Une formation offerte, adaptée à votre niche, et l'abonnement à un logiciel partenaire&nbsp;: Base44, Shopify, Xero ou Revo. Vous touchez une commission sur chaque abonnement.</p></div></details>
+      <details><div class="hl"></div><summary>Vous vendez quoi à mon audience ?<i></i></summary><div class="rep"><p>Une formation offerte, adaptée à votre niche, et l'abonnement à un logiciel partenaire&nbsp;: Base44, Shopify, Xero ou Revolut. Vous touchez une commission sur chaque abonnement.</p></div></details>
       <details><div class="hl"></div><summary>Pourquoi passer par vous plutôt qu'en direct ?<i></i></summary><div class="rep"><p>Un lien d'affiliation seul ne vend pas. Nous, on construit l'offre, le tunnel et l'espace membre, et notre équipe appelle chaque prospect. Vous n'avez rien à faire, et vous touchez vos commissions.</p></div></details>
       <details><div class="hl"></div><summary>Je dois avancer de l'argent ?<i></i></summary><div class="rep"><p>Non, vous n'avancez rien. On est payés uniquement sur ce qu'on vous fait gagner.</p></div></details>
       <details><div class="hl"></div><summary>Combien vous prenez ?<i></i></summary><div class="rep"><p>Un pourcentage sur ce qu'on vous fait gagner, fixé à l'appel selon votre audience.</p></div></details>
@@ -493,11 +545,11 @@ var CONFIG = {
   ],
   delai: '[X] jours',
   // Partenaires : logo = chemin d'un SVG (affiché en niveaux de gris) ; vide = nom écrit
-  partenaires: [
-    { nom: 'Base44', logo: '', niches: 'IA · Business · Agences', phrase: 'Créer des sites et des applications avec l\'IA.' },
-    { nom: 'Shopify', logo: '', niches: 'E-commerce', phrase: 'Lancer et faire tourner une boutique en ligne.' },
-    { nom: 'Xero', logo: '', niches: 'Entrepreneurs · Freelances', phrase: 'Gérer sa compta et ses factures simplement.' },
-    { nom: 'Revo', logo: '', niches: '', phrase: '' } // niches et phrase à préciser
+  partenaires: [ // logos récupérés sur affiliateconsulting.com, affichés en niveaux de gris
+    { nom: 'Base44', logo: '../../assets/partenaires/base44.svg', marque: true, niches: 'IA · Business · Agences', phrase: 'Créer des sites et des applications avec l\'IA.' },
+    { nom: 'Shopify', logo: '../../assets/partenaires/shopify.svg', niches: 'E-commerce', phrase: 'Lancer et faire tourner une boutique en ligne.' },
+    { nom: 'Xero', logo: '../../assets/partenaires/xero.svg', niches: 'Entrepreneurs · Freelances', phrase: 'Gérer sa compta et ses factures simplement.' },
+    { nom: 'Revolut', logo: '../../assets/partenaires/revolut.svg', niches: 'Entrepreneurs · E-commerce', phrase: 'Un compte pro pour encaisser et payer partout.' } // à valider par Martin
   ], // délai de lancement, ex. '14 jours'
   // Citations clients (avec leur accord). Laisser texte vide = emplacement visible.
   citations: [
@@ -525,7 +577,7 @@ var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Emplacements remplis depuis CONFIG
 (function () {
-  function marque(p, cls) { return p.logo ? '<img src="' + p.logo + '" alt="' + p.nom + '">' : p.nom; }
+  function marque(p) { if (!p.logo) return p.nom; return p.marque ? '<img class="lg-mot" src="' + p.logo + '" alt="' + p.nom + '">' : '<img class="lg-ic" src="' + p.logo + '" alt=""><span>' + p.nom + '</span>'; }
   document.getElementById('ptLogos').innerHTML = CONFIG.partenaires.map(function (p) { return '<li class="apparait">' + marque(p) + '</li>'; }).join('');
   document.getElementById('niGrille').innerHTML = CONFIG.partenaires.map(function (p) {
     return '<article class="ni apparait"><div class="ni-logo">' + marque(p) + '</div><p class="ni-niches' + (p.niches ? '' : ' vide') + '">' + (p.niches || 'Niches à préciser') + '</p><p class="' + (p.phrase ? '' : 'vide') + '">' + (p.phrase || 'Phrase à venir.') + '</p></article>';
@@ -635,6 +687,16 @@ if (!calme) {
       var o = { v: 0 }, fin = +e.dataset.nb; if (!fin) return; e.textContent = '0';
       gsap.to(o, { v: fin, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: '.faits', start: 'top 85%', once: true }, onUpdate: function () { e.textContent = Math.round(o.v); } });
     });
+    // Affiliate Consulting : photos qui se dévoilent + parallaxe, chiffres qui montent
+    gsap.utils.toArray('.ac-cadre').forEach(function (c, i) {
+      gsap.fromTo(c, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'expo.inOut', delay: i * .12, scrollTrigger: { trigger: c, start: 'top 88%', once: true } });
+      gsap.fromTo(c.querySelector('img'), { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    gsap.utils.toArray('.ac-chiffres .nb').forEach(function (e) {
+      var o = { v: 0 }, fin = +e.dataset.nb; if (fin < 2) return; e.textContent = '0';
+      gsap.to(o, { v: fin, duration: 2, ease: 'expo.out', scrollTrigger: { trigger: '.ac-chiffres', start: 'top 85%', once: true }, onUpdate: function () { e.textContent = String(Math.round(o.v)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0'); } });
+    });
+    gsap.from('.ac-chiffres b, .ac-chiffres li > span', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '.ac-chiffres', start: 'top 85%', once: true } });
     gsap.from('.faits b, .faits li > span', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '.faits', start: 'top 85%', once: true } });
 
 
