@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless · Book a call</title>
+<meta name="description" content="Book a 30-minute call with Loseless. We go over your numbers together and tell you straight whether it can work.">
+<link rel="icon" href="../../favicon.svg">
+<link rel="alternate" hreflang="fr" href="reserver.html"><link rel="alternate" hreflang="en" href="reserver-en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..500;1,8..60,400&display=swap">
+<link rel="stylesheet" href="pied.css">
+<style>
+  :root {
+    --papier:#F4F2EE; --nuit:#0D0B0A; --encre:#141312; --vermillon:#D2401C;
+    --sans:"Schibsted Grotesk",system-ui,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+    --g:clamp(20px,3.4vw,48px); --col:20px; --ease:cubic-bezier(.16,1,.3,1);
+    --fg:#141312; --fg2:rgba(20,19,18,.62); --fg3:rgba(20,19,18,.42); --ligne:rgba(20,19,18,.14); --cadre:#E7E3DC;
+  }
+  * { box-sizing:border-box; }
+  html { overflow-x:clip; }
+  body { margin:0; background:var(--papier); color:var(--fg); font:400 17px/1.55 var(--serif); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  a { color:inherit; text-decoration:none; }
+  ::selection { background:var(--vermillon); color:#fff; }
+  [hidden] { display:none !important; }
+  .wrap { max-width:1440px; margin:0 auto; padding:0 var(--g); }
+  .grille { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--col); }
+  h1, h2 { margin:0; font-family:var(--sans); font-weight:600; letter-spacing:-.045em; line-height:.95; }
+  .hl { height:1px; background:var(--ligne); transform-origin:left; }
+  .nw { white-space:nowrap; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* Bouton : le texte roule au survol */
+  .btn { position:relative; display:inline-flex; align-items:center; gap:14px; height:56px; padding:0 26px 0 28px; border:0; border-radius:999px; background:var(--encre); color:var(--papier); font:500 16px/1 var(--sans); letter-spacing:-.01em; overflow:hidden; isolation:isolate; cursor:pointer; }
+  .btn::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--vermillon); transform:translateY(101%); border-radius:inherit; transition:transform .6s var(--ease); }
+  .btn:hover::before, .btn:focus-visible::before { transform:none; }
+  .btn:hover, .btn:focus-visible { color:#fff; }
+  .roule { position:relative; display:block; overflow:hidden; white-space:nowrap; height:1.1em; line-height:1.1; }
+  .roule span { display:block; transition:transform .6s var(--ease); }
+  .roule span + span { position:absolute; inset:100% 0 auto; }
+  .roule .long { display:inline; }
+  .btn:hover .roule span, a:hover > .roule span { transform:translateY(-100%); }
+  .btn i { width:8px; height:8px; border-radius:50%; background:var(--vermillon); transition:background .3s; }
+  .btn:hover i { background:#fff; }
+
+  /* En-tête */
+  header { position:fixed; inset:0 0 auto; z-index:60; background:var(--papier); transition:box-shadow .5s var(--ease); }
+  header.fond { box-shadow:0 1px 0 var(--ligne); }
+  header .wrap { height:84px; display:flex; align-items:center; justify-content:space-between; }
+  header img { height:23px; display:block; }
+  .h-droite { display:flex; align-items:center; gap:26px; }
+  .h-langue { font:500 13px/1 var(--sans); letter-spacing:.04em; padding:7px 9px; border:1px solid var(--ligne); border-radius:999px; opacity:.75; transition:opacity .3s var(--ease), border-color .3s var(--ease); }
+  .h-langue:hover { opacity:1; border-color:var(--fg); }
+  .h-retour { font:500 15px/1 var(--sans); opacity:.9; display:inline-flex; gap:8px; align-items:center; }
+
+  /* Mise en page */
+  .resa { padding:clamp(140px,15vh,190px) 0 clamp(90px,10vw,150px); }
+  .gauche { grid-column:1 / span 5; position:sticky; top:130px; align-self:start; }
+  .droite { grid-column:7 / span 6; }
+  .sur-titre { position:relative; margin:0 0 clamp(26px,2.6vw,38px); padding-left:20px; font:500 15px/1.4 var(--sans); color:var(--fg); }
+  .sur-titre::before { content:""; position:absolute; left:0; top:.45em; width:8px; height:8px; border-radius:50%; background:var(--vermillon); }
+  .sur-titre span { color:var(--fg3); }
+  h1, h2 { font-size:clamp(46px,5.6vw,88px); } h2:focus { outline:none; }
+  .lead { margin:clamp(24px,2.4vw,34px) 0 0; font-size:clamp(18px,1.45vw,21px); line-height:1.5; color:var(--fg2); max-width:26em; }
+  .appel { margin:0; padding:0; list-style:none; }
+  .appel-lib { margin:clamp(44px,4.5vw,64px) 0 14px; font:500 14px/1.3 var(--sans); color:var(--fg3); }
+  .appel li { position:relative; display:grid; grid-template-columns:34px 1fr; padding:18px 0; }
+  .appel li > .hl { position:absolute; left:0; right:0; top:0; }
+  .appel li > b { font:500 14px/1.6 var(--sans); color:var(--vermillon); font-variant-numeric:tabular-nums; }
+  .appel strong { display:block; font:500 19px/1.3 var(--sans); letter-spacing:-.02em; }
+  .appel em { display:block; margin-top:3px; font:italic 400 16px/1.4 var(--serif); color:var(--fg3); }
+  .preuve { margin:clamp(30px,3vw,44px) 0 0; font:500 15px/1.4 var(--sans); color:var(--fg2); }
+  .preuve b { color:var(--fg); font-weight:600; letter-spacing:-.02em; }
+
+  /* Formulaire */
+  .champs { display:grid; grid-template-columns:1fr 1fr; gap:34px var(--col); }
+  .ch { position:relative; min-width:0; }
+  .ch--plein { grid-column:1 / -1; }
+  .ch label, .ch legend { display:block; padding:0; margin:0 0 10px; font:500 14px/1.3 var(--sans); color:var(--fg2); }
+  .ch .opt { color:var(--fg3); font-weight:400; }
+  .ch fieldset { margin:0; padding:0; border:0; min-width:0; }
+  .saisie { display:block; width:100%; padding:6px 0 12px; border:0; border-bottom:1px solid var(--ligne); border-radius:0; background:transparent; color:var(--fg); font:500 20px/1.3 var(--sans); letter-spacing:-.02em; outline:none; transition:border-color .35s var(--ease); -webkit-appearance:none; appearance:none; }
+  .saisie::placeholder { color:var(--fg3); font-weight:400; }
+  .saisie:focus { border-color:var(--fg); }
+  textarea.saisie { resize:vertical; min-height:96px; font:400 18px/1.45 var(--serif); letter-spacing:0; }
+  .tel { display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:end; }
+  .tel select { width:auto; padding-right:22px; cursor:pointer; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23141312' stroke-width='1.4'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") right 2px top 45% no-repeat; }
+  .aide { margin:8px 0 0; font:400 13px/1.4 var(--sans); color:var(--fg3); }
+  .puces { display:flex; flex-wrap:wrap; gap:8px; }
+  .puce { position:relative; }
+  .puce input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .puce span { display:inline-flex; align-items:center; height:42px; padding:0 17px; border:1px solid var(--ligne); border-radius:999px; font:500 15px/1 var(--sans); letter-spacing:-.01em; white-space:nowrap; transition:background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
+  .puce:hover span { border-color:var(--fg); }
+  .puce input:checked + span { background:var(--encre); border-color:var(--encre); color:var(--papier); }
+  .puce input:focus-visible + span { outline:2px solid var(--vermillon); outline-offset:2px; }
+  .err { margin:8px 0 0; font:500 13px/1.4 var(--sans); color:var(--vermillon); }
+  .ch.faux .saisie { border-color:var(--vermillon); }
+  .ch.faux .puce span { border-color:rgba(210,64,28,.45); }
+  .note { grid-column:1 / -1; margin:-10px 0 0; padding:16px 18px; border-radius:6px; background:var(--cadre); font:400 16px/1.5 var(--serif); color:var(--fg2); }
+  .note b { font:500 15px/1.4 var(--sans); color:var(--fg); }
+  .envoi { position:relative; display:flex; align-items:center; gap:28px; flex-wrap:wrap; margin-top:46px; padding-top:30px; }
+  .envoi > .hl { position:absolute; left:0; right:0; top:0; }
+  .envoi p { margin:0; font:500 14px/1.4 var(--sans); color:var(--fg3); }
+  .confid { margin:18px 0 0; font:400 13px/1.45 var(--sans); color:var(--fg3); }
+
+  /* Étape 2 : agenda */
+  .agenda-haut { align-items:end; row-gap:24px; }
+  .agenda-haut .titre { grid-column:1 / span 7; }
+  .agenda-haut .cote { grid-column:9 / span 4; }
+  .agenda-haut .lead { margin:0; }
+  .modif { display:inline-flex; gap:8px; margin-top:18px; padding:0 0 3px; border:0; border-bottom:1px solid var(--ligne); background:none; color:var(--fg); font:500 15px/1 var(--sans); cursor:pointer; transition:border-color .4s var(--ease); }
+  .modif:hover { border-color:var(--fg); }
+  .cal { margin-top:clamp(40px,4.5vw,64px); min-height:640px; border-radius:6px; background:#fff; overflow:hidden; }
+  .cal .charge { margin:0; padding:40px 32px; font:500 15px/1.4 var(--sans); color:var(--fg3); }
+  .secours { margin:18px 0 0; font:400 14px/1.45 var(--sans); color:var(--fg3); }
+  .secours a { color:var(--fg); border-bottom:1px solid var(--ligne); }
+
+  .pied-zone .hwf { --hwf-fond:#0D0B0A; }
+
+  /* Mobile */
+  @media (max-width:900px) {
+    header .wrap { height:70px; } .h-droite { gap:16px; }
+    .resa { padding-top:118px; }
+    /* Mobile : titre, puis le formulaire, puis le déroulé de l'appel */
+    .gauche { display:contents; }
+    .gauche > *, .droite { grid-column:1 / -1; }
+    .droite { order:1; margin-top:44px; }
+    .gauche .appel-lib, .gauche .appel, .gauche .preuve { order:2; }
+    .gauche .appel-lib { margin-top:64px; }
+    .champs { grid-template-columns:1fr; gap:30px; }
+    .sur-titre { font-size:14px; }
+    .agenda-haut .titre, .agenda-haut .cote { grid-column:1 / -1; }
+    .cal { margin:32px calc(-1 * var(--g)) 0; border-radius:0; min-height:560px; }
+    .h-retour .roule .long { display:none; }
+  }
+  @media (max-width:420px) { .puce span { height:40px; padding:0 14px; font-size:14px; } }
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a href="agence-en.html" aria-label="Loseless, home"><img src="../../assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="140" height="23"></a>
+  <div class="h-droite"><a class="h-langue" href="reserver.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a><a class="h-retour" href="agence-en.html"><span aria-hidden="true">←</span> <span class="roule"><span>Back<span class="long"> to site</span></span><span aria-hidden="true">Back<span class="long"> to site</span></span></span></a></div>
+</div></header>
+
+<main>
+<!-- Étape 1 : formulaire -->
+<section class="resa" id="etape-form">
+  <div class="wrap grille">
+    <div class="gauche">
+      <p class="sur-titre apparait">Step 1 of 2 <span>· Your business</span></p>
+      <h1 class="dec">Tell us about your audience.</h1>
+      <p class="lead apparait">A few questions before you pick a time. We show up to the call already knowing your numbers, and get straight to the point.</p>
+      <p class="appel-lib apparait">The call, in three steps</p>
+      <ol class="appel">
+        <li><div class="hl"></div><b>01</b><div><strong>30 minutes, on video</strong><em>free, no strings attached</em></div></li>
+        <li><div class="hl"></div><b>02</b><div><strong>We go over your numbers together</strong><em>audience, leads, revenue</em></div></li>
+        <li><div class="hl"></div><b>03</b><div><strong>We tell you straight whether it can work</strong><em>and which software fits your audience</em></div></li>
+      </ol>
+      <p class="preuve apparait"><b>$450K+</b> generated for our clients since September · Affiliate Consulting partner</p>
+    </div>
+
+    <div class="droite">
+      <form id="form" class="apparait" novalidate>
+        <div class="champs">
+          <div class="ch">
+            <label for="f-nom">Full name</label>
+            <input class="saisie" id="f-nom" name="nom" type="text" autocomplete="name" required aria-describedby="f-nom-err">
+            <p class="err" id="f-nom-err" hidden></p>
+          </div>
+          <div class="ch">
+            <label for="f-email">Email</label>
+            <input class="saisie" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="err" id="f-email-err" hidden></p>
+          </div>
+          <div class="ch">
+            <label for="f-tel">WhatsApp number</label>
+            <div class="tel">
+              <select class="saisie" id="f-ind" name="indicatif" aria-label="Country code" autocomplete="tel-country-code"><option value="+1" selected>+1</option><option value="+44">+44</option><option value="+33">+33</option><option value="+32">+32</option><option value="+41">+41</option><option value="+352">+352</option><option value="+34">+34</option><option value="+39">+39</option><option value="+49">+49</option><option value="+212">+212</option><option value="+213">+213</option><option value="+216">+216</option><option value="+221">+221</option><option value="+225">+225</option><option value="+971">+971</option><option value="+52">+52</option><option value="autre">Other</option></select>
+              <input class="saisie" id="f-tel" name="tel" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="555 123 4567" required aria-describedby="f-tel-aide f-tel-err">
+            </div>
+            <p class="aide" id="f-tel-aide">That’s where we’ll reach you.</p>
+            <p class="err" id="f-tel-err" hidden></p>
+          </div>
+          <div class="ch">
+            <label for="f-compte">Instagram or website</label>
+            <input class="saisie" id="f-compte" name="compte" type="text" placeholder="@yourbrand" autocapitalize="off" required aria-describedby="f-compte-err">
+            <p class="err" id="f-compte-err" hidden></p>
+          </div>
+
+          <div class="ch ch--plein" data-groupe="niche">
+            <fieldset><legend>Your niche</legend>
+              <div class="puces">
+                <label class="puce"><input type="radio" name="niche" value="E-commerce" required><span>E-commerce</span></label>
+                <label class="puce"><input type="radio" name="niche" value="IA et business"><span>AI and business</span></label>
+                <label class="puce"><input type="radio" name="niche" value="SaaS et tech"><span>SaaS and tech</span></label>
+                <label class="puce"><input type="radio" name="niche" value="Finance et entrepreneuriat"><span>Finance and entrepreneurship</span></label>
+                <label class="puce"><input type="radio" name="niche" value="Autre"><span>Other</span></label>
+              </div>
+            </fieldset>
+            <p class="err" hidden></p>
+          </div>
+          <div class="ch ch--plein" data-groupe="audience">
+            <fieldset><legend>Audience size <span class="opt">· across all platforms</span></legend>
+              <div class="puces">
+                <label class="puce"><input type="radio" name="audience" value="Moins de 10K" required><span>Under 10K</span></label>
+                <label class="puce"><input type="radio" name="audience" value="10K à 50K"><span>10K to 50K</span></label>
+                <label class="puce"><input type="radio" name="audience" value="50K à 200K"><span>50K to 200K</span></label>
+                <label class="puce"><input type="radio" name="audience" value="200K à 1M"><span>200K to 1M</span></label>
+                <label class="puce"><input type="radio" name="audience" value="Plus de 1M"><span>Over 1M</span></label>
+              </div>
+            </fieldset>
+            <p class="err" hidden></p>
+          </div>
+          <div class="ch ch--plein" data-groupe="ca">
+            <fieldset><legend>Monthly revenue</legend>
+              <div class="puces">
+                <label class="puce"><input type="radio" name="ca" value="Moins de 10K$" data-sous required><span>Under $10K</span></label>
+                <label class="puce"><input type="radio" name="ca" value="10K à 30K$"><span>$10K to $30K</span></label>
+                <label class="puce"><input type="radio" name="ca" value="30K à 100K$"><span>$30K to $100K</span></label>
+                <label class="puce"><input type="radio" name="ca" value="Plus de 100K$"><span>Over $100K</span></label>
+              </div>
+            </fieldset>
+            <p class="err" hidden></p>
+          </div>
+          <div class="ch ch--plein" data-groupe="leads">
+            <fieldset><legend>Leads per month</legend>
+              <div class="puces">
+                <label class="puce"><input type="radio" name="leads" value="Moins de 100" data-sous required><span>Under 100</span></label>
+                <label class="puce"><input type="radio" name="leads" value="100 à 300"><span>100 to 300</span></label>
+                <label class="puce"><input type="radio" name="leads" value="300 à 1 000"><span>300 to 1,000</span></label>
+                <label class="puce"><input type="radio" name="leads" value="Plus de 1 000"><span>Over 1,000</span></label>
+              </div>
+            </fieldset>
+            <p class="err" hidden></p>
+          </div>
+          <p class="note" id="note" hidden><b>We mostly work with businesses doing at least $10K a month and 100 leads.</b> Book anyway: we’ll look at your numbers and tell you straight whether it can work.</p>
+
+          <div class="ch ch--plein">
+            <label for="f-mot">Where are you at today? <span class="opt">· optional</span></label>
+            <textarea class="saisie" id="f-mot" name="mot" rows="3" placeholder="What you sell, who to, and what you’d like to launch."></textarea>
+          </div>
+        </div>
+
+        <div class="envoi">
+          <div class="hl"></div>
+          <button class="btn" type="submit"><span class="roule"><span>Pick my time</span><span aria-hidden="true">Pick my time</span></span><i></i></button>
+          <p>Next step: the calendar.</p>
+        </div>
+        <p class="confid">Your answers are only used to prepare the call.</p>
+      </form>
+      <noscript><p class="lead">This form needs JavaScript. You can also <a href="https://cal.com/lossless/30min">book directly on Cal.com</a>.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- Étape 2 : agenda Cal.com -->
+<section class="resa" id="etape-agenda" hidden>
+  <div class="wrap">
+    <div class="grille agenda-haut">
+      <div class="titre">
+        <p class="sur-titre">Step 2 of 2 <span>· Your time</span></p>
+        <h2 id="t-agenda" tabindex="-1">Pick a time.</h2>
+      </div>
+      <div class="cote">
+        <p class="lead">We go over your numbers together and tell you straight whether it can work for you.</p>
+        <button class="modif" type="button" id="modif"><span aria-hidden="true">←</span> Edit my answers</button>
+      </div>
+    </div>
+    <div class="cal" id="cal"><p class="charge">Loading the calendar…</p></div>
+    <p class="secours">Calendar not showing? <a href="https://cal.com/lossless/30min" target="_blank" rel="noopener">Book directly on Cal.com</a></p>
+  </div>
+</section>
+</main>
+
+<div class="pied-zone"><footer class="hwf" id="pied" data-fond="#0D0B0A" data-mobile="symbole"></footer></div>
+
+<script src="../../vendor/gsap.min.js"></script>
+<script src="../../vendor/SplitText.min.js"></script>
+<script>
+// Lien Cal.com de l'événement (compte « lossless »). Événement anglais à créer : voir la page anglaise.
+var CAL_LIEN = 'lossless/30min';
+var TXT = {
+  requis: 'This field is required.',
+  choisir: 'Please pick an answer.',
+  email: 'This email doesn’t look right.',
+  tel: 'This number doesn’t look right.',
+  notes: { tel: 'WhatsApp', compte: 'Instagram / site', niche: 'Niche', audience: 'Audience', ca: 'CA mensuel', leads: 'Leads / mois', mot: 'Où il en est' }
+};
+
+var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var form = document.getElementById('form');
+var etape1 = document.getElementById('etape-form'), etape2 = document.getElementById('etape-agenda');
+
+// ---------- Validation ----------
+function boite(ch) { return ch.querySelector('.err'); }
+function erreur(ch, msg) {
+  ch.classList.toggle('faux', !!msg);
+  var b = boite(ch); b.textContent = msg || ''; b.hidden = !msg;
+  ch.querySelectorAll('input,select,textarea').forEach(function (e) { e.setAttribute('aria-invalid', msg ? 'true' : 'false'); });
+}
+function verifier(ch) {
+  if (ch.dataset.groupe) return form.querySelector('input[name="' + ch.dataset.groupe + '"]:checked') ? '' : TXT.choisir;
+  var el = ch.querySelector('input[required]'); if (!el) return '';
+  var v = el.value.trim();
+  if (!v) return TXT.requis;
+  if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return TXT.email;
+  if (el.type === 'tel' && v.replace(/\D/g, '').length < 6) return TXT.tel;
+  return '';
+}
+var champs = [].filter.call(form.querySelectorAll('.ch'), function (ch) { return ch.dataset.groupe || ch.querySelector('input[required]'); });
+var essaye = false;
+champs.forEach(function (ch) {
+  function vivant() { if (essaye || ch.classList.contains('faux')) erreur(ch, verifier(ch)); }
+  ch.addEventListener('input', vivant); ch.addEventListener('change', vivant);
+  var t = ch.querySelector('.saisie[required]');
+  if (t) t.addEventListener('blur', function () { if (t.value.trim()) erreur(ch, verifier(ch)); });
+});
+
+// Petite note si le business est sous nos critères (on laisse réserver quand même)
+var note = document.getElementById('note');
+form.addEventListener('change', function () {
+  var sous = !!form.querySelector('input[data-sous]:checked');
+  if (sous === !note.hidden) return;
+  note.hidden = !sous;
+  if (sous && !calme) gsap.from(note, { y: 12, opacity: 0, duration: .7, ease: 'expo.out' });
+});
+
+function notes(d) {
+  var ind = d.get('indicatif') === 'autre' ? '' : d.get('indicatif') + ' ';
+  var l = [[TXT.notes.tel, (ind + d.get('tel')).trim()], [TXT.notes.compte, d.get('compte')], [TXT.notes.niche, d.get('niche')], [TXT.notes.audience, d.get('audience')],
+    [TXT.notes.ca, d.get('ca')], [TXT.notes.leads, d.get('leads')], [TXT.notes.mot, (d.get('mot') || '').trim()]];
+  return l.filter(function (x) { return x[1]; }).map(function (x) { return x[0] + ' : ' + x[1]; }).join('\n');
+}
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault(); essaye = true;
+  var premier = null;
+  champs.forEach(function (ch) { var m = verifier(ch); erreur(ch, m); if (m && !premier) premier = ch; });
+  if (premier) {
+    var cible = premier.querySelector('input,select');
+    window.scrollTo({ top: premier.getBoundingClientRect().top + scrollY - 140, behavior: calme ? 'auto' : 'smooth' });
+    if (cible) cible.focus({ preventScroll: true });
+    return;
+  }
+  var d = new FormData(form);
+  versAgenda({ name: d.get('nom').trim(), email: d.get('email').trim(), notes: notes(d) });
+});
+
+// ---------- Étape 2 : agenda Cal.com pré-rempli ----------
+var calPret = false;
+function lancerCal(pre) {
+  if (!calPret) {
+    calPret = true;
+    (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    Cal('init', '30min', { origin: 'https://app.cal.com' });
+    Cal.ns['30min']('ui', { theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': '#141312' }, dark: { 'cal-brand': '#141312' } }, hideEventTypeDetails: false, layout: 'month_view' });
+    Cal.ns['30min']('on', { action: 'linkReady', callback: function () { var c = document.querySelector('.cal .charge'); if (c) c.remove(); } });
+  } else {
+    document.getElementById('cal').innerHTML = '';
+  }
+  Cal.ns['30min']('inline', { elementOrSelector: '#cal', calLink: CAL_LIEN,
+    config: Object.assign({ layout: 'month_view', useSlotsViewOnSmallScreen: 'true', theme: 'light' }, pre) });
+}
+
+function montrer(cache, montre, focus) {
+  function bascule() {
+    cache.hidden = true; montre.hidden = false; window.scrollTo(0, 0);
+    if (focus) focus.focus({ preventScroll: true });
+    if (calme) return;
+    gsap.from(montre.querySelectorAll('.sur-titre, h1, h2, .lead, .modif, .cal, .gauche, .droite'), { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06 });
+  }
+  if (calme) return bascule();
+  gsap.to(cache, { opacity: 0, y: -20, duration: .45, ease: 'power2.in', onComplete: function () { bascule(); gsap.set(cache, { clearProps: 'all' }); } });
+}
+function versAgenda(pre) { lancerCal(pre); montrer(etape1, etape2, document.getElementById('t-agenda')); }
+document.getElementById('modif').addEventListener('click', function () { montrer(etape2, etape1, document.getElementById('f-nom')); });
+
+// En-tête : filet sous l'en-tête dès qu'on défile
+(function () {
+  var h = document.querySelector('header');
+  function maj() { h.classList.toggle('fond', scrollY > 20); }
+  addEventListener('scroll', maj, { passive: true }); maj();
+})();
+
+// ---------- Apparition ----------
+if (!calme) {
+  gsap.registerPlugin(SplitText);
+  document.fonts.ready.then(function () {
+    document.querySelectorAll('.dec').forEach(function (el) {
+      SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: function (self) {
+        return gsap.from(self.lines, { yPercent: 105, duration: 1.3, ease: 'expo.out', stagger: .09, delay: .1 });
+      } });
+    });
+    gsap.from('.apparait', { y: 28, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .07, delay: .45 });
+    gsap.from('#etape-form .hl', { scaleX: 0, duration: 1.4, ease: 'expo.inOut', stagger: .08, delay: .4 });
+    gsap.from('.appel li > b, .appel li > div:not(.hl)', { y: 18, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06, delay: .6 });
+  });
+}
+</script>
+<script src="pied.js"></script>
+</body>
+</html>

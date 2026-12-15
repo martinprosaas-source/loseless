@@ -29,7 +29,7 @@ PAIRS = [
     ('>La preuve</a>', '>Proof</a>'),
     ('<a class="h-langue" href="agence-en.html" hreflang="en" lang="en" aria-label="English version">EN</a>',
      '<a class="h-langue" href="agence.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>'),
-    ('href="../../reserver.html"', 'href="../../en/reserver.html"'),
+    ('href="reserver.html"', 'href="reserver-en.html"'),
     ('<span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span>',
      '<span>Book a call</span><span aria-hidden="true">Book a call</span>'),
 
