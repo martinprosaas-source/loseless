@@ -32,7 +32,7 @@
 
   .wrap { max-width:1440px; margin:0 auto; padding:0 var(--g); }
   .grille { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--col); }
-  .sec { position:relative; padding:clamp(110px,13vw,200px) 0; }
+  .sec { position:relative; padding:clamp(82px,9.75vw,150px) 0; }
   .lib { font:italic 400 16px/1.4 var(--serif); color:var(--fg3); }
   h1, h2, h3 { margin:0; font-family:var(--sans); font-weight:600; letter-spacing:-.04em; }
   h2 { font-size:clamp(40px,5.6vw,92px); line-height:.95; }
@@ -74,7 +74,8 @@
   .hero h1 .acc { display:block; color:var(--vermillon); }
   .hero-bas { margin-top:clamp(40px,5vw,72px); padding-top:26px; position:relative; align-items:start; row-gap:28px; }
   .hero-bas > .hl { position:absolute; left:0; right:0; top:0; }
-  .hero .sur { grid-column:1 / span 4; margin:0; font:500 14px/1.45 var(--sans); color:var(--fg2); max-width:18em; }
+  .sur-titre { position:relative; margin:0 0 clamp(26px,2.6vw,38px); padding-left:20px; font:500 15px/1.4 var(--sans); color:var(--fg); }
+  .sur-titre::before { content:""; position:absolute; left:0; top:.45em; width:8px; height:8px; border-radius:50%; background:var(--vermillon); }
   .hero .droite { grid-column:7 / span 6; }
   .promesse { margin:0; font-size:clamp(18px,1.45vw,22px); line-height:1.5; color:var(--fg2); max-width:30em; }
   .promesse strong { font-weight:500; color:var(--fg); }
@@ -100,12 +101,13 @@
   .pt-ac { display:inline-flex; align-items:baseline; gap:10px; font:600 clamp(20px,1.75vw,26px)/1.1 var(--sans); letter-spacing:-.03em; }
   .pt-ac span { font-weight:400; color:var(--fg3); transition:transform .4s var(--ease), color .4s var(--ease); }
   .pt-ac:hover span { transform:translateY(3px); color:var(--vermillon); }
-  .pt-logos li { position:relative; border-left:1px solid var(--ligne); transition:background-color .5s var(--ease); }
+  .pt-logos li { justify-content:center; position:relative; border-left:1px solid var(--ligne); transition:background-color .5s var(--ease); }
   .pt-logos li:hover { background:var(--cadre); }
   .pt-marque { display:flex; align-items:center; gap:10px; font:600 clamp(20px,1.75vw,26px)/1 var(--sans); letter-spacing:-.04em; opacity:.5; transition:opacity .45s var(--ease); }
   .pt-logos li:hover .pt-marque { opacity:1; }
-  .pt-logos small { font:500 13px/1.35 var(--sans); color:var(--fg3); }
-  .pt-logos img, .ni-logo img { display:block; width:auto; filter:brightness(0); }
+  .pt-logos img, .ni-logo img { display:block; width:auto; filter:brightness(0); transition:filter .8s var(--ease); }
+  body.sombre .pt-logos img, body.sombre .ni-logo img { filter:brightness(0) invert(1); }
+  body.sombre .pt-marque { opacity:.62; }
   .pt-logos .lg-mot, .pt-logos .lg-ic { height:clamp(22px,1.9vw,27px); }
   .pt-clients { align-items:center; border-bottom:1px solid var(--ligne); }
   .pt-clients .ruban-lib { margin:0; padding:0 24px 0 0; font:500 14px/1.35 var(--sans); color:var(--fg2); }
@@ -149,8 +151,8 @@
   .ruban-it::after { content:""; align-self:center; width:6px; height:6px; margin-left:44px; border-radius:50%; background:var(--vermillon); }
 
   /* ---------- 3 · Méthode : frise qui défile à l'horizontale ---------- */
-  .methode { overflow:hidden; }
-  .methode-epingle { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:120px 0 70px; }
+  .methode { overflow:hidden; padding-top:0; padding-bottom:clamp(40px,4vw,64px); }
+  .methode-epingle { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:120px 0 40px; }
   .piste { display:flex; align-items:stretch; padding-left:var(--g); will-change:transform; }
   .intro { flex:0 0 min(560px,42vw); padding-right:clamp(40px,6vw,110px); display:flex; flex-direction:column; justify-content:space-between; }
   .intro p { margin:28px 0 0; font-size:19px; color:var(--fg2); max-width:22em; }
@@ -221,10 +223,6 @@
   .qfq .c.vous-fait { width:14px; height:14px; background:var(--vermillon); }
   .qfq .c.nous-fait { width:14px; height:14px; background:var(--fg); }
   .qfq:hover .tache:not(:hover) { opacity:.38; }
-  .qfq-total { padding-top:28px; }
-  .qfq-total .t { font:500 14px/1 var(--sans); color:var(--fg3); }
-  .qfq-total strong { justify-self:center; font:600 clamp(40px,4.4vw,68px)/.9 var(--sans); letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
-  .qfq-total strong.moi { color:var(--vermillon); }
   .phrase { grid-column:1 / span 11; margin:clamp(100px,11vw,170px) 0 0; font:500 clamp(30px,3.9vw,62px)/1.08 var(--sans); letter-spacing:-.04em; }
   .phrase .w { opacity:.16; }
 
@@ -275,11 +273,10 @@
     .ac-chiffres b { font-size:clamp(36px,11vw,56px); } .ac-chiffres li > span { font-size:14px; }
     .pt-grille { grid-template-columns:1fr 1fr; }
     .pt-intro { grid-column:1 / -1; min-height:0; padding:24px 0; border-bottom:1px solid var(--ligne); }
-    .pt-logos li { min-height:118px; padding:22px 16px; }
+    .pt-logos li { min-height:84px; padding:20px 16px; }
     .pt-logos li:nth-child(odd) { border-left:0; padding-left:0; }
     .pt-logos li:nth-child(n+3) { border-top:1px solid var(--ligne); }
     .pt-marque { font-size:20px; gap:8px; } .pt-logos .lg-mot, .pt-logos .lg-ic { height:20px; }
-    .pt-logos small { font-size:12px; }
     .pt-clients { grid-template-columns:1fr; }
     .pt-clients .ruban-lib { padding:22px 0 0; }
     .pt-clients .ruban-fen { grid-column:1; margin:0 calc(-1 * var(--g)); -webkit-mask-image:none; mask-image:none; }
@@ -290,7 +287,8 @@
     header nav { display:none; } header .wrap { height:70px; } .h-droite { gap:16px; }
     .hero { padding-top:128px; }
     .hero h1 { font-size:clamp(42px,11.6vw,90px); }
-    .hero .sur, .hero .droite { grid-column:1 / -1; }
+    .hero .droite { grid-column:1 / -1; }
+    .sur-titre { font-size:14px; }
     .promesse { font-size:18px; } .promesse .pc { display:none; } .promesse .mob { display:inline; }
     .actions { gap:22px; margin-top:28px; }
     .methode-epingle { min-height:0; padding:0; }
@@ -333,15 +331,15 @@
 <!-- 1 · Héros -->
 <section class="hero" id="haut" data-theme="clair">
   <div class="wrap">
+    <p class="sur-titre apparait">Partenaire Affiliate Consulting · Agence d'affiliation clé en main</p>
     <h1 class="dec h-long">Les plus grands logiciels. <span class="ligne">Vendus à votre audience.</span> <span class="acc">Vous encaissez.</span></h1>
     <div class="grille hero-bas">
       <div class="hl"></div>
-      <p class="sur apparait">Partenaire Affiliate Consulting · Agence d'affiliation clé en main</p>
       <div class="droite apparait">
-        <p class="promesse">Votre audience reçoit une formation offerte et s'abonne au logiciel. À&nbsp;chaque abonnement, <strong>vous touchez une commission</strong>.</p>
+        <p class="promesse">Votre audience reçoit une formation offerte et s'abonne au logiciel partenaire. On s'occupe de tout, <strong>vous touchez une commission sur chaque abonnement</strong>.</p>
         <div class="actions">
           <a class="btn" href="../../reserver.html"><span class="roule"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span><i></i></a>
-          <p class="preuve-h"><b>+600K$</b>générés en 3 mois pour nos clients</p>
+          <p class="preuve-h"><b>+450K$</b>générés pour nos clients depuis septembre</p>
         </div>
       </div>
     </div>
@@ -416,7 +414,7 @@
       </article>
       <article class="pas">
         <div class="pas-haut"></div>
-        <span class="quand">Prêt en <span class="x" data-config="delai">[X] jours</span></span>
+        <span class="quand">Prêt en <span data-config="delai">7 jours</span></span>
         <h3>On choisit le logiciel et on monte tout</h3>
         <p>La formation, le tunnel de vente et l'espace membre. Vous validez, on construit.</p>
       </article>
@@ -441,11 +439,11 @@
 <section class="sec" id="preuve" data-theme="clair">
   <div class="wrap">
     <div class="grille">
-      <div class="compteur" aria-label="Plus de 600 000 dollars"><span>+</span><span id="compteur">600</span><span>K$</span></div>
-      <div class="compteur-texte apparait"><p><b>Générés pour nos clients en 3 mois.</b>Des ventes réelles, encaissées par des créateurs qui n'ont rien avancé.</p></div>
+      <div class="compteur" aria-label="Plus de 450 000 dollars"><span>+</span><span id="compteur">450</span><span>K$</span></div>
+      <div class="compteur-texte apparait"><p><b>Générés pour nos clients depuis septembre.</b>Des ventes réelles, encaissées par des créateurs qui n'ont rien avancé.</p></div>
     </div>
     <ul class="faits">
-      <li><div class="hl"></div><b><span class="nb" data-nb="7">7</span></b><span>créateurs et infopreneurs nous ont confié leur audience</span></li>
+      <li><div class="hl"></div><b><span class="nb" data-nb="7">7</span> jours</b><span>entre notre premier appel et le lancement de votre offre</span></li>
       <li><div class="hl"></div><b><span class="nb" data-nb="0">0</span>$</b><span>avancé par nos clients pour lancer leur offre</span></li>
       <li><div class="hl"></div><b><span class="nb" data-nb="100">100</span>%</b><span>de notre rémunération dépend de vos ventes</span></li>
     </ul>
@@ -467,11 +465,12 @@
       <div class="qfq-ligne qfq-tete" role="row"><span class="t" role="columnheader">Qui fait quoi</span><span class="moi" role="columnheader">Vous</span><span role="columnheader">Loseless</span></div>
       <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>Votre audience</b><em>vous l'avez déjà</em></div><i class="c vous-fait" role="cell" aria-label="Vous"></i><i class="c" role="cell"></i></div>
       <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>Quelques stories ou un live</b><em>pour lancer l'offre</em></div><i class="c vous-fait" role="cell" aria-label="Vous"></i><i class="c" role="cell"></i></div>
+      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>Le choix du logiciel</b><em>celui qui colle à votre audience</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
       <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>L'offre</b><em>une formation adaptée à votre niche</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
       <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>Le tunnel de vente</b><em>de la story au paiement</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
       <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>L'espace membre</b><em>pour vos clients</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
+      <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>La stratégie de lancement</b><em>webinaires, challenges, lives</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
       <div class="qfq-ligne tache" role="row"><div class="hl"></div><div class="t" role="cell"><b>L'équipe de vente</b><em>rappels, CRM et suivi des ventes chaque semaine</em></div><i class="c" role="cell"></i><i class="c nous-fait" role="cell" aria-label="Loseless"></i></div>
-      <div class="qfq-ligne qfq-total" role="row"><div class="hl"></div><span class="t" role="cell">Au total</span><strong class="moi" role="cell"><span class="nb-q" data-nb="2">2</span></strong><strong role="cell"><span class="nb-q" data-nb="4">4</span></strong></div>
     </div>
     <p class="phrase" id="phrase">Zéro avance. Zéro frais fixe. On prend un pourcentage sur ce qu'on vous fait gagner, rien d'autre.</p>
   </div>
@@ -512,14 +511,14 @@
     </div>
     <div class="faq">
       <details><div class="hl"></div><summary>Vous vendez quoi à mon audience ?<i></i></summary><div class="rep"><p>Une formation offerte, adaptée à votre niche, et l'abonnement à un logiciel partenaire&nbsp;: Base44, Shopify, Xero ou Revolut. Vous touchez une commission sur chaque abonnement.</p></div></details>
-      <details><div class="hl"></div><summary>Pourquoi passer par vous plutôt qu'en direct ?<i></i></summary><div class="rep"><p>Un lien d'affiliation seul ne vend pas. Nous, on construit l'offre, le tunnel et l'espace membre, et notre équipe appelle chaque prospect. Vous n'avez rien à faire, et vous touchez vos commissions.</p></div></details>
+      <details><div class="hl"></div><summary>Pourquoi passer par vous plutôt qu'en direct ?<i></i></summary><div class="rep"><p>Deux raisons. Avec Affiliate Consulting, vous avez accès à des taux négociés directement avec les marques, meilleurs qu'en direct. Et un lien d'affiliation seul ne vend pas&nbsp;: on construit l'offre, le tunnel et l'espace membre, et notre équipe appelle chaque prospect. Vous n'avez rien à faire, vous touchez vos commissions.</p></div></details>
       <details><div class="hl"></div><summary>Je dois avancer de l'argent ?<i></i></summary><div class="rep"><p>Non, vous n'avancez rien. On est payés uniquement sur ce qu'on vous fait gagner.</p></div></details>
       <details><div class="hl"></div><summary>Combien vous prenez ?<i></i></summary><div class="rep"><p>Un pourcentage sur ce qu'on vous fait gagner, fixé à l'appel selon votre audience.</p></div></details>
       <details><div class="hl"></div><summary>Concrètement, qu'est-ce que je dois faire ?<i></i></summary><div class="rep"><p>Quelques stories ou un live auprès de votre audience. On gère tout le reste : l'offre, le tunnel, l'espace membre, la vente et le suivi des chiffres.</p></div></details>
-      <details><div class="hl"></div><summary>En combien de temps c'est lancé ?<i></i></summary><div class="rep"><p><span class="x" data-config="delai">[X] jours</span> après notre premier appel.</p></div></details>
+      <details><div class="hl"></div><summary>En combien de temps c'est lancé ?<i></i></summary><div class="rep"><p><span data-config="delai">7 jours</span> après notre premier appel.</p></div></details>
       <details><div class="hl"></div><summary>Mon audience est petite, ça marche quand même ?<i></i></summary><div class="rep"><p>Le nombre d'abonnés compte moins que votre business : on demande au minimum 10K$ de chiffre d'affaires et 100 leads par mois. On regarde vos chiffres ensemble pendant l'appel, et si ça ne peut pas marcher, on vous le dit franchement.</p></div></details>
       <details><div class="hl"></div><summary>Ça peut abîmer mon image ?<i></i></summary><div class="rep"><p>Non. L'offre est adaptée à votre niche et à votre image, et vous validez tout avant le lancement. Notre équipe parle à votre audience comme vous le feriez, sans forcer.</p></div></details>
-      <details><div class="hl"></div><summary>Comment et quand je suis payé ?<i></i></summary><div class="rep"><p>Les ventes sont versées directement sur votre compte par la plateforme partenaire, chaque semaine. Vous nous reversez ensuite notre part, sur facture.</p></div></details>
+      <details><div class="hl"></div><summary>Comment et quand je suis payé ?<i></i></summary><div class="rep"><p>Vos commissions sont versées chaque semaine par Affiliate Consulting, directement sur votre compte. Vous nous reversez ensuite notre part, sur facture.</p></div></details>
     </div>
   </div>
 </section>
@@ -538,7 +537,7 @@
 <!-- 8 · Dernier appel -->
 <section class="sec final" data-theme="clair">
   <div class="wrap grille">
-    <h2 class="dec">On monétise votre communauté. <span class="acc">Zéro avance, zéro frais fixe.</span></h2>
+    <h2 class="dec">On installe l'offre. <span class="nw">Vous encaissez.</span> <span class="acc">Zéro avance, zéro frais fixe.</span></h2>
     <div class="final-bas">
       <div class="hl"></div>
       <p class="apparait">Un appel de 30 minutes pour voir ce que votre communauté peut vous rapporter.</p>
@@ -567,7 +566,7 @@ var CONFIG = {
     { nom: 'Anthony Omenya', photo: '' },
     { nom: 'ScaleX', photo: '' }
   ],
-  delai: '[X] jours',
+  delai: '7 jours',
   // Partenaires : logo = chemin d'un SVG (affiché en niveaux de gris) ; vide = nom écrit
   partenaires: [ // logos récupérés sur affiliateconsulting.com, affichés en niveaux de gris
     { nom: 'Base44', logo: '../../assets/partenaires/base44.svg', marque: true, niches: 'IA · Business · Agences', phrase: 'Créer des sites et des applications avec l\'IA.' },
@@ -602,7 +601,7 @@ var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Emplacements remplis depuis CONFIG
 (function () {
   function marque(p) { if (!p.logo) return p.nom; return p.marque ? '<img class="lg-mot" src="' + p.logo + '" alt="' + p.nom + '">' : '<img class="lg-ic" src="' + p.logo + '" alt=""><span>' + p.nom + '</span>'; }
-  document.getElementById('ptLogos').innerHTML = CONFIG.partenaires.map(function (p) { return '<li><span class="pt-marque">' + marque(p) + '</span><small>' + (p.niches || '').split(' · ').map(function (n) { return '<span class="nw">' + n + '</span>'; }).join(' · ') + '</small></li>'; }).join('');
+  document.getElementById('ptLogos').innerHTML = CONFIG.partenaires.map(function (p) { return '<li><span class="pt-marque">' + marque(p) + '</span></li>'; }).join('');
   document.getElementById('niGrille').innerHTML = CONFIG.partenaires.map(function (p) {
     return '<article class="ni apparait"><div class="ni-logo">' + marque(p) + '</div><p class="ni-niches' + (p.niches ? '' : ' vide') + '">' + (p.niches || 'Niches à préciser') + '</p><p class="' + (p.phrase ? '' : 'vide') + '">' + (p.phrase || 'Phrase à venir.') + '</p></article>';
   }).join('');
@@ -691,10 +690,6 @@ if (!calme) {
       gsap.from(r.querySelector('.t'), { y: 26, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: st });
       gsap.from(r.querySelectorAll('.c'), { scale: 0, duration: .7, ease: 'back.out(2.2)', delay: .25, scrollTrigger: st });
     });
-    gsap.utils.toArray('.nb-q').forEach(function (e) {
-      var o = { v: 0 }, fin = +e.dataset.nb; e.textContent = '0';
-      gsap.to(o, { v: fin, duration: 1.2, ease: 'power2.out', scrollTrigger: { trigger: '.qfq-total', start: 'top 90%', once: true }, onUpdate: function () { e.textContent = Math.round(o.v); } });
-    });
     gsap.utils.toArray('.pq-col li').forEach(function (li) {
       var kids = Array.prototype.filter.call(li.children, function (k) { return !k.classList.contains('hl'); });
       gsap.from(kids, { y: 26, opacity: 0, duration: 1, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: li, start: 'top 90%', once: true } });
@@ -702,7 +697,7 @@ if (!calme) {
 
     // Compteur
     var n = { v: 0 };
-    gsap.to(n, { v: 600, duration: 2.4, ease: 'expo.out', scrollTrigger: { trigger: '.compteur', start: 'top 80%', once: true },
+    gsap.to(n, { v: 450, duration: 2.4, ease: 'expo.out', scrollTrigger: { trigger: '.compteur', start: 'top 80%', once: true },
       onUpdate: function () { document.getElementById('compteur').textContent = Math.round(n.v); } });
     gsap.from('.compteur', { yPercent: 18, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.compteur', start: 'top 85%', once: true } });
 
