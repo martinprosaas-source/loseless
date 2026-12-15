@@ -560,7 +560,6 @@ var CONFIG = {
     { nom: 'Gaspard Grosjean', photo: '' },
     { nom: 'Anthony Sirius', photo: '' },
     { nom: 'Mexed', photo: '' },
-    { nom: 'Marcus Lawrence', photo: '' },
     { nom: 'Oran', photo: '' },
     { nom: 'Anthony Omenya', photo: '' },
     { nom: 'ScaleX', photo: '' }
@@ -668,7 +667,7 @@ if (!calme) {
     var piste = document.getElementById('ruban'), x = 0, vit = 0;
     gsap.ticker.add(function () {
       var tiers = piste.scrollWidth / 3; vit += ((lenis.velocity || 0) * .35 - vit) * .08;
-      x -= .6 + Math.abs(vit); if (-x >= tiers) x += tiers; piste.style.transform = 'translate3d(' + x + 'px,0,0)';
+      x -= (1.1 + Math.abs(vit)) * gsap.ticker.deltaRatio(60); if (-x >= tiers) x += tiers; piste.style.transform = 'translate3d(' + x + 'px,0,0)';
     });
   })();
 
