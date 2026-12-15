@@ -103,11 +103,10 @@
   .pt-ac:hover span { transform:translateY(3px); color:var(--vermillon); }
   .pt-logos li { justify-content:center; position:relative; border-left:1px solid var(--ligne); transition:background-color .5s var(--ease); }
   .pt-logos li:hover { background:var(--cadre); }
-  .pt-marque { display:flex; align-items:center; gap:10px; font:600 clamp(20px,1.75vw,26px)/1 var(--sans); letter-spacing:-.04em; opacity:.5; transition:opacity .45s var(--ease); }
-  .pt-logos li:hover .pt-marque { opacity:1; }
-  .pt-logos img, .ni-logo img { display:block; width:auto; filter:brightness(0); transition:filter .8s var(--ease); }
-  body.sombre .pt-logos img, body.sombre .ni-logo img { filter:brightness(0) invert(1); }
-  body.sombre .pt-marque { opacity:.62; }
+  .pt-marque { display:flex; align-items:center; gap:10px; font:600 clamp(20px,1.75vw,26px)/1 var(--sans); letter-spacing:-.04em; }
+  .pt-logos img, .ni-logo img { display:block; width:auto; }
+  .lg-sombre { display:none !important; }
+  body.sombre .lg-sombre { display:block !important; } body.sombre .lg-clair { display:none !important; }
   .pt-logos .lg-mot, .pt-logos .lg-ic { height:clamp(22px,1.9vw,27px); }
   .pt-clients { align-items:center; border-bottom:1px solid var(--ligne); }
   .pt-clients .ruban-lib { margin:0; padding:0 24px 0 0; font:500 14px/1.35 var(--sans); color:var(--fg2); }
@@ -138,7 +137,7 @@
   .ni-grille { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--col); margin-top:clamp(48px,5.5vw,88px); }
   .ni { position:relative; display:flex; flex-direction:column; min-height:clamp(260px,22vw,330px); padding:clamp(24px,2.2vw,34px); border-radius:6px; background:var(--cadre); transition:translate .5s var(--ease); }
   .ni:hover { translate:0 -6px; }
-  .ni-logo { font:600 clamp(26px,2.4vw,36px)/1 var(--sans); letter-spacing:-.04em; filter:grayscale(1); }
+  .ni-logo { font:600 clamp(26px,2.4vw,36px)/1 var(--sans); letter-spacing:-.04em; }
   .ni .ni-niches { margin:auto 0 0; padding-top:40px; font:500 13px/1.4 var(--sans); letter-spacing:.02em; color:var(--fg3); }
   .ni p { margin:10px 0 0; font-size:clamp(17px,1.3vw,19px); line-height:1.4; }
   .ni .vide { color:var(--fg3); }
@@ -569,10 +568,10 @@ var CONFIG = {
   delai: '7 days',
   // Partenaires : logo = chemin d'un SVG (affiché en niveaux de gris) ; vide = nom écrit
   partenaires: [ // logos récupérés sur affiliateconsulting.com, affichés en niveaux de gris
-    { nom: 'Base44', logo: '../../assets/partenaires/base44.svg', marque: true, niches: 'AI · Business · Agencies', phrase: 'Build websites and apps with AI.' },
-    { nom: 'Shopify', logo: '../../assets/partenaires/shopify.svg', niches: 'E-commerce', phrase: 'Launch and run an online store.' },
-    { nom: 'Xero', logo: '../../assets/partenaires/xero.svg', niches: 'Entrepreneurs · Freelancers', phrase: 'Handle your books and invoices, the easy way.' },
-    { nom: 'Revolut', logo: '../../assets/partenaires/revolut.svg', niches: 'Entrepreneurs · E-commerce', phrase: 'A business account to get paid and pay anywhere.' } // à valider par Martin
+    { nom: 'Base44', logo: '../../assets/partenaires/base44.svg', logoSombre: '../../assets/partenaires/base44-clair.svg', marque: true, niches: 'AI · Business · Agencies', phrase: 'Build websites and apps with AI.' },
+    { nom: 'Shopify', logo: '../../assets/partenaires/shopify-couleur.svg', niches: 'E-commerce', phrase: 'Launch and run an online store.' },
+    { nom: 'Xero', logo: '../../assets/partenaires/xero-couleur.svg', niches: 'Entrepreneurs · Freelancers', phrase: 'Handle your books and invoices, the easy way.' },
+    { nom: 'Revolut', logo: '../../assets/partenaires/revolut.svg', logoSombre: '../../assets/partenaires/revolut-clair.svg', niches: 'Entrepreneurs · E-commerce', phrase: 'A business account to get paid and pay anywhere.' } // à valider par Martin
   ], // délai de lancement, ex. '14 jours'
   // Citations clients (avec leur accord). Laisser texte vide = emplacement visible.
   citations: [
@@ -602,7 +601,14 @@ try { if (location.search) sessionStorage.setItem('lsl_src', location.search.sli
 
 // Emplacements remplis depuis CONFIG
 (function () {
-  function marque(p) { if (!p.logo) return p.nom; return p.marque ? '<img class="lg-mot" src="' + p.logo + '" alt="' + p.nom + '">' : '<img class="lg-ic" src="' + p.logo + '" alt=""><span>' + p.nom + '</span>'; }
+  // Logos dans leurs couleurs d'origine ; logoSombre = version claire affichée quand le fond passe en noir
+  function marque(p) {
+    if (!p.logo) return p.nom;
+    var cl = p.marque ? 'lg-mot' : 'lg-ic', alt = p.marque ? p.nom : '';
+    var img = '<img class="' + cl + (p.logoSombre ? ' lg-clair' : '') + '" src="' + p.logo + '" alt="' + alt + '">';
+    if (p.logoSombre) img += '<img class="' + cl + ' lg-sombre" src="' + p.logoSombre + '" alt="' + alt + '">';
+    return p.marque ? img : img + '<span>' + p.nom + '</span>';
+  }
   document.getElementById('ptLogos').innerHTML = CONFIG.partenaires.map(function (p) { return '<li><span class="pt-marque">' + marque(p) + '</span></li>'; }).join('');
   document.getElementById('niGrille').innerHTML = CONFIG.partenaires.map(function (p) {
     return '<article class="ni apparait"><div class="ni-logo">' + marque(p) + '</div><p class="ni-niches' + (p.niches ? '' : ' vide') + '">' + (p.niches || 'Niches TBD') + '</p><p class="' + (p.phrase ? '' : 'vide') + '">' + (p.phrase || 'Description coming soon.') + '</p></article>';
