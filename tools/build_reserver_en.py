@@ -83,8 +83,8 @@ PAIRS = [
     ('<span>Continuer</span><span aria-hidden="true">Continuer</span>', '<span>Continue</span><span aria-hidden="true">Continue</span>'),
     ('<p>On vous écrit ensuite sur WhatsApp.</p>', '<p>We’ll then message you on WhatsApp.</p>'),
     ('L\'envoi n\'a pas marché. Vérifiez votre connexion et réessayez.', 'That didn’t go through. Check your connection and try again.'),
-    ('<p class="confid">En continuant, vous acceptez qu\'on vous contacte sur WhatsApp au sujet de votre demande. Vos réponses servent uniquement à préparer l\'échange.</p>',
-     '<p class="confid">By continuing, you agree that we may contact you on WhatsApp about your request. Your answers are only used to prepare our conversation.</p>'),
+    ('<p class="confid">En continuant, vous acceptez qu\'on vous contacte sur WhatsApp au sujet de votre demande. Vos réponses servent uniquement à préparer l\'échange (<a href="confidentialite.html">confidentialité</a>).</p>',
+     '<p class="confid">By continuing, you agree that we may contact you on WhatsApp about your request. Your answers are only used to prepare our conversation (<a href="confidentialite-en.html">privacy</a>).</p>'),
     ('<p class="lead">Le formulaire a besoin de JavaScript. Vous pouvez aussi <a href="https://cal.com/lossless/30min">choisir un créneau sur Cal.com</a>.</p>',
      '<p class="lead">This form needs JavaScript. You can also <a href="https://cal.com/lossless/30min">pick a time on Cal.com</a>.</p>'),
 

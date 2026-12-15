@@ -35,7 +35,7 @@
   .btn::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--vermillon); transform:translateY(101%); border-radius:inherit; transition:transform .6s var(--ease); }
   .btn:hover::before, .btn:focus-visible::before { transform:none; }
   .btn:hover, .btn:focus-visible { color:#fff; }
-  .roule { position:relative; display:block; overflow:hidden; white-space:nowrap; height:1.1em; line-height:1.1; }
+  .roule { position:relative; display:block; overflow:hidden; white-space:nowrap; height:1.3em; line-height:1.3; }
   .roule span { display:block; transition:transform .6s var(--ease); }
   .roule span + span { position:absolute; inset:100% 0 auto; }
   .roule .long { display:inline; }
@@ -102,6 +102,7 @@
   .envoi > .hl { position:absolute; left:0; right:0; top:0; }
   .envoi p { margin:0; font:500 14px/1.4 var(--sans); color:var(--fg3); }
   .confid { margin:18px 0 0; font:400 13px/1.45 var(--sans); color:var(--fg3); }
+  .confid a { color:var(--fg2); text-decoration:underline; text-underline-offset:2px; }
 
   .piege { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   .btn[disabled] { opacity:.6; cursor:wait; }
@@ -257,7 +258,7 @@
           <p>We’ll then message you on WhatsApp.</p>
         </div>
         <p class="err" id="envoi-err" role="alert" hidden>That didn’t go through. Check your connection and try again.</p>
-        <p class="confid">By continuing, you agree that we may contact you on WhatsApp about your request. Your answers are only used to prepare our conversation.</p>
+        <p class="confid">By continuing, you agree that we may contact you on WhatsApp about your request. Your answers are only used to prepare our conversation (<a href="confidentialite-en.html">privacy</a>).</p>
       </form>
       <noscript><p class="lead">This form needs JavaScript. You can also <a href="https://cal.com/lossless/30min">pick a time on Cal.com</a>.</p></noscript>
     </div>

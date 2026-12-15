@@ -19,3 +19,5 @@
   @media (max-width:1264px) { .hwf-rule { margin-left:var(--hwf-g); margin-right:var(--hwf-g); } }
   .hwf-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   @media (max-width:720px) { .hwf { height:calc(440px + 15vw); } .hwf-top { grid-template-columns:1fr 1fr; row-gap:18px; } .hwf-brand { grid-column:1/-1; } .hwf-rule span { display:none; } }
+/* Pied avec une 3e colonne (Légal) : plus de hauteur sur mobile pour que les liens ne passent pas sur le logo */
+@media (max-width:720px) { .hwf:has(nav.hwf-col ~ nav.hwf-col ~ nav.hwf-col) { height:calc(560px + 15vw); } }
