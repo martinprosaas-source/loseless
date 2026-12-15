@@ -324,7 +324,7 @@
 <header><div class="wrap">
   <a href="#haut" aria-label="Loseless, home"><img class="encre" src="../../assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="140" height="23"><img class="papier" src="../../assets/logo/loseless-logo-horizontal-papier.svg" alt="" width="140" height="23"></a>
   <nav aria-label="Main navigation"><a href="#partenaire">Partner</a><a href="#methode">How it works</a><a href="#modele">The model</a><a href="#preuve">Proof</a><a href="#faq">FAQ</a></nav>
-  <div class="h-droite"><a class="h-langue" href="agence.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a><a class="h-appel" href="reserver-en.html"><span class="roule"><span>Book a call</span><span aria-hidden="true">Book a call</span></span></a></div>
+  <div class="h-droite"><a class="h-langue" href="agence.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a><a class="h-appel" href="reserver-en.html"><span class="roule"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span></a></div>
 </div></header>
 
 <main>
@@ -338,7 +338,7 @@
       <div class="droite apparait">
         <p class="promesse">Your audience gets a free course and subscribes to the partner software. We handle everything, and <strong>you earn a commission on every subscription</strong>.</p>
         <div class="actions">
-          <a class="btn" href="reserver-en.html"><span class="roule"><span>Book a call</span><span aria-hidden="true">Book a call</span></span><i></i></a>
+          <a class="btn" href="reserver-en.html"><span class="roule"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span><i></i></a>
           <p class="preuve-h"><b>$450K+</b>generated for our clients since September</p>
         </div>
       </div>
@@ -506,8 +506,8 @@
   <div class="wrap grille">
     <div class="faq-gauche">
       <h2 class="dec">Your questions.</h2>
-      <p>Another question? We’ll answer it on the call.</p>
-      <a class="btn" href="reserver-en.html"><span class="roule"><span>Book a call</span><span aria-hidden="true">Book a call</span></span><i></i></a>
+      <p>Another question? We’ll answer it on WhatsApp.</p>
+      <a class="btn" href="reserver-en.html"><span class="roule"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span><i></i></a>
     </div>
     <div class="faq">
       <details><div class="hl"></div><summary>What do you sell to my audience?<i></i></summary><div class="rep"><p>A free course tailored to your niche, plus a subscription to partner software: Base44, Shopify, Xero or Revolut. You earn a commission on every subscription.</p></div></details>
@@ -541,7 +541,7 @@
     <div class="final-bas">
       <div class="hl"></div>
       <p class="apparait">A 30-minute call to see what your community could earn you.</p>
-      <a class="btn apparait" href="reserver-en.html"><span class="roule"><span>Book a call</span><span aria-hidden="true">Book a call</span></span><i></i></a>
+      <a class="btn apparait" href="reserver-en.html"><span class="roule"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span><i></i></a>
     </div>
   </div>
 </section>
@@ -590,6 +590,8 @@ var CONFIG = {
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Source de la visite (liens utm_…), reprise par le formulaire « Être contacté »
+try { if (location.search) sessionStorage.setItem('lsl_src', location.search.slice(1)); if (sessionStorage.getItem('lsl_ref') === null) sessionStorage.setItem('lsl_ref', document.referrer); } catch (e) {}
 
 // Ruban : contenu
 (function () {

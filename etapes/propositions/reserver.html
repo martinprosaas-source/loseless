@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loseless · Réserver un appel</title>
-<meta name="description" content="Réservez un appel de 30 minutes avec Loseless. On regarde vos chiffres ensemble et on vous dit franchement si ça peut marcher.">
+<title>Loseless · Être contacté</title>
+<meta name="description" content="Laissez vos infos, on vous écrit sur WhatsApp. On regarde vos chiffres ensemble et on vous dit franchement si ça peut marcher.">
 <link rel="icon" href="../../favicon.svg">
 <link rel="alternate" hreflang="fr" href="reserver.html"><link rel="alternate" hreflang="en" href="reserver-en.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,14 +103,22 @@
   .envoi p { margin:0; font:500 14px/1.4 var(--sans); color:var(--fg3); }
   .confid { margin:18px 0 0; font:400 13px/1.45 var(--sans); color:var(--fg3); }
 
-  /* Étape 2 : agenda */
-  .agenda-haut { align-items:end; row-gap:24px; }
-  .agenda-haut .titre { grid-column:1 / span 7; }
-  .agenda-haut .cote { grid-column:9 / span 4; }
-  .agenda-haut .lead { margin:0; }
+  .piege { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .btn[disabled] { opacity:.6; cursor:wait; }
+  /* Étape 2 : confirmation */
+  .ok { grid-column:1 / span 8; }
+  .ok .lead b { color:var(--fg); font:500 1em/1 var(--sans); letter-spacing:-.01em; }
+  .ok-plage { margin:12px 0 0; font:500 14px/1.4 var(--sans); color:var(--fg3); }
+  .ok .modif { margin-top:30px; }
+  .secours-cal { position:relative; grid-column:1 / -1; display:flex; align-items:baseline; justify-content:space-between; gap:14px 30px; flex-wrap:wrap; margin-top:clamp(70px,8vw,120px); padding-top:26px; }
+  .secours-cal > .hl { position:absolute; left:0; right:0; top:0; }
+  .secours-cal p { margin:0; font:500 16px/1.4 var(--sans); color:var(--fg2); }
+  .secours-cal .modif { margin-top:0; }
+  #bloc-cal { margin-top:clamp(28px,3vw,44px); }
+  /* Agenda (secours) */
   .modif { display:inline-flex; gap:8px; margin-top:18px; padding:0 0 3px; border:0; border-bottom:1px solid var(--ligne); background:none; color:var(--fg); font:500 15px/1 var(--sans); cursor:pointer; transition:border-color .4s var(--ease); }
   .modif:hover { border-color:var(--fg); }
-  .cal { margin-top:clamp(40px,4.5vw,64px); min-height:640px; border-radius:6px; background:#fff; overflow:hidden; }
+  .cal { min-height:640px; border-radius:6px; background:#fff; overflow:hidden; }
   .cal .charge { margin:0; padding:40px 32px; font:500 15px/1.4 var(--sans); color:var(--fg3); }
   .secours { margin:18px 0 0; font:400 14px/1.45 var(--sans); color:var(--fg3); }
   .secours a { color:var(--fg); border-bottom:1px solid var(--ligne); }
@@ -129,8 +137,8 @@
     .gauche .appel-lib { margin-top:64px; }
     .champs { grid-template-columns:1fr; gap:30px; }
     .sur-titre { font-size:14px; }
-    .agenda-haut .titre, .agenda-haut .cote { grid-column:1 / -1; }
-    .cal { margin:32px calc(-1 * var(--g)) 0; border-radius:0; min-height:560px; }
+    .ok { grid-column:1 / -1; }
+    .cal { margin:0 calc(-1 * var(--g)); border-radius:0; min-height:560px; }
     .h-retour .roule .long { display:none; }
   }
   @media (max-width:420px) { .puce span { height:40px; padding:0 14px; font-size:14px; } }
@@ -148,13 +156,13 @@
 <section class="resa" id="etape-form">
   <div class="wrap grille">
     <div class="gauche">
-      <p class="sur-titre apparait">Étape 1 sur 2 <span>· Votre business</span></p>
+      <p class="sur-titre apparait">Être contacté <span>· 1 minute</span></p>
       <h1 class="dec">Parlez-nous de votre audience.</h1>
-      <p class="lead apparait">Quelques questions avant de choisir votre créneau. On arrive à l'appel en connaissant déjà vos chiffres, et on va droit à l'essentiel.</p>
-      <p class="appel-lib apparait">L'appel, en trois temps</p>
+      <p class="lead apparait">Quelques questions, puis on vous écrit sur WhatsApp. On arrive en connaissant déjà vos chiffres, et on va droit à l'essentiel.</p>
+      <p class="appel-lib apparait">La suite, en trois temps</p>
       <ol class="appel">
-        <li><div class="hl"></div><b>01</b><div><strong>30 minutes, en visio</strong><em>gratuit et sans engagement</em></div></li>
-        <li><div class="hl"></div><b>02</b><div><strong>On regarde vos chiffres ensemble</strong><em>audience, leads, chiffre d'affaires</em></div></li>
+        <li><div class="hl"></div><b>01</b><div><strong>On vous écrit sur WhatsApp</strong><em>dans l'heure, de 9h à 21h</em></div></li>
+        <li><div class="hl"></div><b>02</b><div><strong>On cale un appel de 30 minutes</strong><em>quand ça vous arrange, gratuit et sans engagement</em></div></li>
         <li><div class="hl"></div><b>03</b><div><strong>On vous dit franchement si ça peut marcher</strong><em>et quel logiciel colle à votre audience</em></div></li>
       </ol>
       <p class="preuve apparait"><b>+450K$</b> générés pour nos clients depuis septembre · Partenaire Affiliate Consulting</p>
@@ -234,8 +242,9 @@
             </fieldset>
             <p class="err" hidden></p>
           </div>
-          <p class="note" id="note" hidden><b>On travaille surtout avec des business à 10K$ par mois et 100 leads minimum.</b> Réservez quand même&nbsp;: on regarde vos chiffres et on vous dit franchement si ça peut marcher.</p>
+          <p class="note" id="note" hidden><b>On travaille surtout avec des business à 10K$ par mois et 100 leads minimum.</b> Envoyez quand même&nbsp;: on regarde vos chiffres et on vous dit franchement si ça peut marcher.</p>
 
+          <div class="piege" aria-hidden="true"><label for="f-site">Ne pas remplir</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="ch ch--plein">
             <label for="f-mot">Où en êtes-vous aujourd'hui&nbsp;? <span class="opt">· facultatif</span></label>
             <textarea class="saisie" id="f-mot" name="mot" rows="3" placeholder="Ce que vous vendez, à qui, et ce que vous aimeriez lancer."></textarea>
@@ -244,31 +253,36 @@
 
         <div class="envoi">
           <div class="hl"></div>
-          <button class="btn" type="submit"><span class="roule"><span>Choisir mon créneau</span><span aria-hidden="true">Choisir mon créneau</span></span><i></i></button>
-          <p>Étape suivante&nbsp;: l'agenda.</p>
+          <button class="btn" type="submit" id="envoyer"><span class="roule"><span>Continuer</span><span aria-hidden="true">Continuer</span></span><i></i></button>
+          <p>On vous écrit ensuite sur WhatsApp.</p>
         </div>
-        <p class="confid">Vos réponses servent uniquement à préparer l'appel.</p>
+        <p class="err" id="envoi-err" role="alert" hidden>L'envoi n'a pas marché. Vérifiez votre connexion et réessayez.</p>
+        <p class="confid">En continuant, vous acceptez qu'on vous contacte sur WhatsApp au sujet de votre demande. Vos réponses servent uniquement à préparer l'échange.</p>
       </form>
-      <noscript><p class="lead">Le formulaire a besoin de JavaScript. Vous pouvez aussi <a href="https://cal.com/lossless/30min">réserver directement sur Cal.com</a>.</p></noscript>
+      <noscript><p class="lead">Le formulaire a besoin de JavaScript. Vous pouvez aussi <a href="https://cal.com/lossless/30min">choisir un créneau sur Cal.com</a>.</p></noscript>
     </div>
   </div>
 </section>
 
-<!-- Étape 2 : agenda Cal.com -->
-<section class="resa" id="etape-agenda" hidden>
-  <div class="wrap">
-    <div class="grille agenda-haut">
-      <div class="titre">
-        <p class="sur-titre">Étape 2 sur 2 <span>· Votre créneau</span></p>
-        <h2 id="t-agenda" tabindex="-1">Choisissez votre créneau.</h2>
-      </div>
-      <div class="cote">
-        <p class="lead">On regarde vos chiffres ensemble et on vous dit franchement si ça peut marcher chez vous.</p>
-        <button class="modif" type="button" id="modif"><span aria-hidden="true">←</span> Modifier mes réponses</button>
-      </div>
+<!-- Étape 2 : confirmation (+ agenda en secours) -->
+<section class="resa" id="etape-ok" hidden>
+  <div class="wrap grille">
+    <div class="ok">
+      <p class="sur-titre">Demande reçue</p>
+      <h2 id="t-ok" tabindex="-1">C'est noté<span id="ok-prenom"></span>.</h2>
+      <p class="lead"><span id="ok-delai">On vous écrit sur WhatsApp dans l'heure</span> au <b class="nw" id="ok-num"></b>.</p>
+      <p class="ok-plage">De 9h à 21h, heure de Paris.</p>
+      <button class="modif" type="button" id="modif"><span aria-hidden="true">←</span> Pas le bon numéro&nbsp;? Modifier</button>
     </div>
+    <div class="secours-cal">
+      <div class="hl"></div>
+      <p>Vous préférez choisir un créneau tout de suite&nbsp;?</p>
+      <button class="modif" type="button" id="voir-cal">Voir l'agenda <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+  <div class="wrap" id="bloc-cal" hidden>
     <div class="cal" id="cal"><p class="charge">Chargement de l'agenda…</p></div>
-    <p class="secours">L'agenda ne s'affiche pas&nbsp;? <a href="https://cal.com/lossless/30min" target="_blank" rel="noopener">Réserver directement sur Cal.com</a></p>
+    <p class="secours">L'agenda ne s'affiche pas&nbsp;? <a href="https://cal.com/lossless/30min" target="_blank" rel="noopener">Ouvrir Cal.com</a></p>
   </div>
 </section>
 </main>
@@ -278,8 +292,20 @@
 <script src="../../vendor/gsap.min.js"></script>
 <script src="../../vendor/SplitText.min.js"></script>
 <script>
-// Lien Cal.com de l'événement (compte « lossless »). Événement anglais à créer : voir la page anglaise.
+// ============ RÉGLAGES ============
+// Adresse de l'application Web Google Apps Script (voir tools/formulaire-google-sheet.gs).
+// Vide = rien n'est enregistré (la page affiche quand même la confirmation, pour les tests).
+var ENVOI_URL = '';
+// Agenda de secours (compte Cal.com « lossless »)
 var CAL_LIEN = 'lossless/30min';
+var LANGUE = 'fr';
+// Message de confirmation selon l'heure de Paris : on répond de 9h à 21h
+var DELAI = {
+  journee: 'On vous écrit sur WhatsApp dans l\'heure',
+  soir: 'On vous écrit sur WhatsApp demain matin, dès 9h,',
+  nuit: 'On vous écrit sur WhatsApp ce matin, dès 9h,'
+};
+// ==================================
 var TXT = {
   requis: 'Ce champ est requis.',
   choisir: 'Choisissez une réponse.',
@@ -290,7 +316,7 @@ var TXT = {
 
 var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var form = document.getElementById('form');
-var etape1 = document.getElementById('etape-form'), etape2 = document.getElementById('etape-agenda');
+var etape1 = document.getElementById('etape-form'), etape2 = document.getElementById('etape-ok');
 
 // ---------- Validation ----------
 function boite(ch) { return ch.querySelector('.err'); }
@@ -317,7 +343,7 @@ champs.forEach(function (ch) {
   if (t) t.addEventListener('blur', function () { if (t.value.trim()) erreur(ch, verifier(ch)); });
 });
 
-// Petite note si le business est sous nos critères (on laisse réserver quand même)
+// Petite note si le business est sous nos critères (on laisse envoyer quand même)
 var note = document.getElementById('note');
 form.addEventListener('change', function () {
   var sous = !!form.querySelector('input[data-sous]:checked');
@@ -343,9 +369,49 @@ form.addEventListener('submit', function (e) {
     if (cible) cible.focus({ preventScroll: true });
     return;
   }
-  var d = new FormData(form);
-  versAgenda({ name: d.get('nom').trim(), email: d.get('email').trim(), notes: notes(d) });
+  envoyer(new FormData(form));
 });
+
+// Source de la visite (liens publicitaires utm_…), gardée depuis la page d'accueil
+function source() {
+  var s = location.search.slice(1), r = document.referrer;
+  try { s = s || sessionStorage.getItem('lsl_src') || ''; var x = sessionStorage.getItem('lsl_ref'); if (x !== null) r = x; } catch (e) {}
+  return { source: s, referent: r || 'direct' };
+}
+function heureParis() { return +new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: 'numeric', hourCycle: 'h23' }).format(new Date()); }
+
+var preCal = null, envoiEnCours = false;
+function envoyer(d) {
+  if (envoiEnCours) return;
+  var ind = d.get('indicatif') === 'autre' ? '' : d.get('indicatif') + ' ';
+  // Avec un indicatif, le 0 de tête saute (06… → +33 6…) pour que le lien WhatsApp marche
+  var local = d.get('tel').trim(); if (ind) local = local.replace(/^0+/, '');
+  var numero = (ind + local).trim();
+  var donnees = Object.assign({
+    nom: d.get('nom').trim(), email: d.get('email').trim(), whatsapp: numero, compte: d.get('compte').trim(),
+    niche: d.get('niche'), audience: d.get('audience'), ca: d.get('ca'), leads: d.get('leads'),
+    sous: !!form.querySelector('input[data-sous]:checked'), mot: (d.get('mot') || '').trim(),
+    langue: LANGUE, piege: d.get('site') || ''
+  }, source());
+  preCal = { name: donnees.nom, email: donnees.email, notes: notes(d) };
+
+  var bouton = document.getElementById('envoyer'), errEnvoi = document.getElementById('envoi-err');
+  errEnvoi.hidden = true;
+  function fini() {
+    envoiEnCours = false; bouton.disabled = false;
+    var h = heureParis();
+    document.getElementById('ok-delai').textContent = h >= 9 && h < 20 ? DELAI.journee : (h >= 20 ? DELAI.soir : DELAI.nuit);
+    document.getElementById('ok-num').textContent = numero;
+    document.getElementById('ok-prenom').textContent = ', ' + donnees.nom.split(/\s+/)[0];
+    montrer(etape1, etape2, document.getElementById('t-ok'));
+  }
+  if (!ENVOI_URL) { console.warn('ENVOI_URL vide : la demande n\'est enregistrée nulle part.'); return fini(); }
+  envoiEnCours = true; bouton.disabled = true;
+  // text/plain : pas de requête préalable CORS, Google Apps Script l'accepte tel quel
+  fetch(ENVOI_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(donnees) })
+    .then(fini)
+    .catch(function () { envoiEnCours = false; bouton.disabled = false; errEnvoi.hidden = false; });
+}
 
 // ---------- Étape 2 : agenda Cal.com pré-rempli ----------
 var calPret = false;
@@ -368,13 +434,17 @@ function montrer(cache, montre, focus) {
     cache.hidden = true; montre.hidden = false; window.scrollTo(0, 0);
     if (focus) focus.focus({ preventScroll: true });
     if (calme) return;
-    gsap.from(montre.querySelectorAll('.sur-titre, h1, h2, .lead, .modif, .cal, .gauche, .droite'), { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06 });
+    gsap.from(montre.querySelectorAll('.sur-titre, h1, h2, .lead, .ok-plage, .ok .modif, .secours-cal, .gauche, .droite'), { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06 });
   }
   if (calme) return bascule();
   gsap.to(cache, { opacity: 0, y: -20, duration: .45, ease: 'power2.in', onComplete: function () { bascule(); gsap.set(cache, { clearProps: 'all' }); } });
 }
-function versAgenda(pre) { lancerCal(pre); montrer(etape1, etape2, document.getElementById('t-agenda')); }
-document.getElementById('modif').addEventListener('click', function () { montrer(etape2, etape1, document.getElementById('f-nom')); });
+document.getElementById('modif').addEventListener('click', function () { montrer(etape2, etape1, document.getElementById('f-tel')); });
+document.getElementById('voir-cal').addEventListener('click', function () {
+  var bloc = document.getElementById('bloc-cal');
+  if (bloc.hidden) { bloc.hidden = false; lancerCal(preCal || {}); }
+  window.scrollTo({ top: bloc.getBoundingClientRect().top + scrollY - 100, behavior: calme ? 'auto' : 'smooth' });
+});
 
 // En-tête : filet sous l'en-tête dès qu'on défile
 (function () {

@@ -30,8 +30,8 @@ PAIRS = [
     ('<a class="h-langue" href="agence-en.html" hreflang="en" lang="en" aria-label="English version">EN</a>',
      '<a class="h-langue" href="agence.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>'),
     ('href="reserver.html"', 'href="reserver-en.html"'),
-    ('<span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span>',
-     '<span>Book a call</span><span aria-hidden="true">Book a call</span>'),
+    ('<span>Être contacté</span><span aria-hidden="true">Être contacté</span>',
+     '<span>Get in touch</span><span aria-hidden="true">Get in touch</span>'),
 
     # --- 1 · héros
     ('<h1 class="dec h-long">Les plus grands logiciels. <span class="ligne">Vendus à votre audience.</span> <span class="acc">Vous encaissez.</span></h1>',
@@ -153,7 +153,7 @@ PAIRS = [
 
     # --- 7 · FAQ
     ('<h2 class="dec">Vos questions.</h2>', '<h2 class="dec">Your questions.</h2>'),
-    ('<p>Une autre question ? On y répond pendant l\'appel.</p>', '<p>Another question? We’ll answer it on the call.</p>'),
+    ('<p>Une autre question ? On y répond sur WhatsApp.</p>', '<p>Another question? We’ll answer it on WhatsApp.</p>'),
     ('<summary>Vous vendez quoi à mon audience ?<i></i></summary><div class="rep"><p>Une formation offerte, adaptée à votre niche, et l\'abonnement à un logiciel partenaire&nbsp;: Base44, Shopify, Xero ou Revolut. Vous touchez une commission sur chaque abonnement.</p>',
      '<summary>What do you sell to my audience?<i></i></summary><div class="rep"><p>A free course tailored to your niche, plus a subscription to partner software: Base44, Shopify, Xero or Revolut. You earn a commission on every subscription.</p>'),
     ('<summary>Pourquoi passer par vous plutôt qu\'en direct ?<i></i></summary><div class="rep"><p>Deux raisons. Avec Affiliate Consulting, vous avez accès à des taux négociés directement avec les marques, meilleurs qu\'en direct. Et un lien d\'affiliation seul ne vend pas&nbsp;: on construit l\'offre, le tunnel et l\'espace membre, et notre équipe appelle chaque prospect. Vous n\'avez rien à faire, vous touchez vos commissions.</p>',
