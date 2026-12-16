@@ -306,7 +306,7 @@
 // ============ RÉGLAGES ============
 // Adresse de l'application Web Google Apps Script (voir tools/formulaire-google-sheet.gs).
 // Vide = rien n'est enregistré (la page affiche quand même la confirmation, pour les tests).
-var ENVOI_URL = '';
+var ENVOI_URL = 'https://script.google.com/macros/s/AKfycby26r1I9bCmTxDRrGbh2iGOkF7oHFMTz0wX63X8ZxogJaXNiNypixhD4W5jxsyeaS4J/exec';
 // Agenda de secours (compte Cal.com « lossless »)
 var CAL_LIEN = 'lossless/30min';
 var LANGUE = 'en';
@@ -318,6 +318,7 @@ var DELAI = {
 };
 // ==================================
 var TXT = {
+  envoi: 'Sending…',
   requis: 'This field is required.',
   choisir: 'Please pick an answer.',
   email: 'This email doesn’t look right.',
@@ -389,7 +390,8 @@ function source() {
   try { s = s || sessionStorage.getItem('lsl_src') || ''; var x = sessionStorage.getItem('lsl_ref'); if (x !== null) r = x; } catch (e) {}
   return { source: s, referent: r || 'direct' };
 }
-function heureParis() { return +new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: 'numeric', hourCycle: 'h23' }).format(new Date()); }
+// parseInt : le format français rend « 21 h », pas « 21 »
+function heureParis() { return parseInt(new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: 'numeric', hourCycle: 'h23' }).format(new Date()), 10); }
 
 var preCal = null, envoiEnCours = false;
 function envoyer(d) {
@@ -407,9 +409,11 @@ function envoyer(d) {
   preCal = { name: donnees.nom, email: donnees.email, notes: notes(d) };
 
   var bouton = document.getElementById('envoyer'), errEnvoi = document.getElementById('envoi-err');
+  var mots = bouton.querySelectorAll('.roule span'), repos = mots[0].textContent;
+  function attente(oui) { envoiEnCours = bouton.disabled = oui; mots.forEach(function (m) { m.textContent = oui ? TXT.envoi : repos; }); }
   errEnvoi.hidden = true;
   function fini() {
-    envoiEnCours = false; bouton.disabled = false;
+    attente(false);
     var h = heureParis();
     document.getElementById('ok-delai').textContent = h >= 9 && h < 20 ? DELAI.journee : (h >= 20 ? DELAI.soir : DELAI.nuit);
     document.getElementById('ok-num').textContent = numero;
@@ -417,11 +421,13 @@ function envoyer(d) {
     montrer(etape1, etape2, document.getElementById('t-ok'));
   }
   if (!ENVOI_URL) { console.warn('ENVOI_URL vide : la demande n\'est enregistrée nulle part.'); return fini(); }
-  envoiEnCours = true; bouton.disabled = true;
+  attente(true);
   // text/plain : pas de requête préalable CORS, Google Apps Script l'accepte tel quel
-  fetch(ENVOI_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(donnees) })
-    .then(fini)
-    .catch(function () { envoiEnCours = false; bouton.disabled = false; errEnvoi.hidden = false; });
+  // La confirmation ne s'affiche que si le script répond « ok » (ligne enregistrée dans le Sheet)
+  fetch(ENVOI_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(donnees) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) { if (r.etat !== 'ok') throw new Error(r.etat); fini(); })
+    .catch(function () { attente(false); errEnvoi.hidden = false; });
 }
 
 // ---------- Étape 2 : agenda Cal.com pré-rempli ----------

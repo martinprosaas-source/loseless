@@ -109,6 +109,7 @@ PAIRS = [
   soir: 'We’ll message you on WhatsApp shortly',
   nuit: 'We’ll message you on WhatsApp shortly'"""),
     ("textContent = ', ' + donnees.nom", "textContent = ', ' + donnees.nom"),
+    ("envoi: 'Envoi…'", "envoi: 'Sending…'"),
     ("requis: 'Ce champ est requis.'", "requis: 'This field is required.'"),
     ("choisir: 'Choisissez une réponse.'", "choisir: 'Please pick an answer.'"),
     ("email: 'Cet email ne semble pas valide.'", "email: 'This email doesn’t look right.'"),
