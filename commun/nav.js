@@ -23,7 +23,7 @@
     return '<li><a href="' + a.getAttribute('href') + '" style="--i:' + i + '"><small>0' + (i + 1) + '</small>' + a.textContent + '<span class="fl">↓</span></a></li>';
   }).join('') + '<li><a href="' + lienAppel + '" style="--i:' + liens.length + '"><small>0' + (liens.length + 1) + '</small>' + texteAppel + '<span class="fl">→</span></a></li>';
   var menu = document.createElement('div');
-  menu.className = 'menu-plein'; menu.id = 'menu-plein'; menu.setAttribute('aria-hidden', 'true');
+  menu.className = 'menu-plein'; menu.id = 'menu-plein'; menu.setAttribute('aria-hidden', 'true'); menu.setAttribute('data-lenis-prevent', '');
   menu.innerHTML = '<ol>' + items + '</ol><div class="menu-bas"><div><span>' + T.ecrire + '</span><a href="mailto:contact@loseless.agency">contact@loseless.agency</a></div>' +
     '<div><span>' + T.langue + '</span><a href="' + langue.getAttribute('href') + '">' + T.autre + '</a></div></div>';
   document.body.appendChild(menu);
