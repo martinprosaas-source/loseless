@@ -100,6 +100,9 @@ var PIED_HTML = document.documentElement.lang === 'en' ? PIED_EN : PIED_FR;
   root.addEventListener('pointerdown', function (e) { if (reduit || e.target.closest('a,button')) return; var p = local(e); onde = { x: p[0], y: p[1], t: performance.now() }; reveil(); });
   new ResizeObserver(function () { mise(); reveil(); }).observe(root);
   new IntersectionObserver(function (en) { visible = en[0] ? en[0].isIntersecting : true; if (visible) reveil(); }).observe(root);
+  // Quand le pied est à l'écran, le fond de la page prend sa couleur : la zone sous la barre de Safari
+  // (et le rebond en bas de page) continue le pied au lieu de faire une bande claire.
+  new IntersectionObserver(function (en) { document.documentElement.style.backgroundColor = en[0] && en[0].isIntersecting ? FOND : ''; }, { rootMargin: '0px 0px 0px 0px' }).observe(root);
   logo.onload = function () { pret = true; mise(); reveil(); };
   document.getElementById('hautDePage').addEventListener('click', function () { if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.6 }); else scrollTo({ top: 0, behavior: 'smooth' }); });
 })();
