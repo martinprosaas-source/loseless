@@ -80,6 +80,13 @@ def lien(m):
     return PAGES[fichier][1] if fichier in PAGES else m.group(0)
 
 
+def sans_notes(s):
+    """Retire les notes internes (restent dans les sources, jamais dans le site publié)."""
+    s = re.sub(r'[ \t]*<!-- \[À COMPLÉTER\].*?-->\n?', '', s, flags=re.S)
+    s = re.sub(r'[ \t]*// à valider par Martin', '', s)
+    return s.replace('// ============ À COMPLÉTER : vrais éléments ============', '// ============ RÉGLAGES ============')
+
+
 def chemins(s):
     s = s.replace('../../', '/')
     s = re.sub(r'(?<![\w/.-])((?:agence|reserver|mentions-legales|confidentialite)(?:-en)?\.html)', lien, s)
@@ -161,7 +168,7 @@ def main():
         s = remplacer_une_fois(r'<link rel="icon"[^>]*>\n', '', s, src)
         s = remplacer_une_fois(r'<link rel="alternate" hreflang[^\n]*\n', '', s, src)
         s = remplacer_une_fois(r'<title>.*?</title>\n<meta name="description"[^>]*>', entete(src, s), s, src, re.S)
-        s = chemins(s).replace('<!doctype html>', '<!doctype html>\n' + bandeau(src), 1)
+        s = chemins(sans_notes(s)).replace('<!doctype html>', '<!doctype html>\n' + bandeau(src), 1)
         sorties[out] = s
 
     src404, out404 = PAGE_404
