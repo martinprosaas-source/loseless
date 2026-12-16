@@ -1,174 +1,484 @@
 <!doctype html>
+<!-- Généré par tools/publier.py depuis etapes/propositions/reserver-en.html : ne pas modifier ce fichier, modifier la source puis relancer. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Book a call — Loseless</title>
-<meta name="description" content="Book a 30-minute discovery call with loseless: we go through your numbers together and calculate your potential.">
-<meta name="theme-color" content="#121212">
-<meta property="og:title" content="Book a call — Loseless">
-<meta property="og:description" content="We calculate your potential, using your real numbers.">
-<link rel="alternate" hreflang="fr" href="../reserver.html">
-<link rel="alternate" hreflang="en" href="reserver.html">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202610211600">
-<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get in touch · Loseless</title>
+<meta name="description" content="Leave your details and we’ll message you on WhatsApp. We go over your numbers together and tell you straight whether it can work.">
+<link rel="canonical" href="https://www.loseless.agency/en/reserver">
+<link rel="alternate" hreflang="fr" href="https://www.loseless.agency/reserver"><link rel="alternate" hreflang="en" href="https://www.loseless.agency/en/reserver"><link rel="alternate" hreflang="x-default" href="https://www.loseless.agency/reserver">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F4F2EE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Loseless">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:url" content="https://www.loseless.agency/en/reserver">
+<meta property="og:title" content="Get in touch · Loseless"><meta property="og:description" content="Leave your details and we’ll message you on WhatsApp. We go over your numbers together and tell you straight whether it can work.">
+<meta property="og:image" content="https://www.loseless.agency/assets/partage/loseless-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Loseless: the software everyone uses, sold to your audience. You get paid.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Get in touch · Loseless"><meta name="twitter:description" content="Leave your details and we’ll message you on WhatsApp. We go over your numbers together and tell you straight whether it can work."><meta name="twitter:image" content="https://www.loseless.agency/assets/partage/loseless-en.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..500;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/commun/pied.css">
+<style>
+  :root {
+    --papier:#F4F2EE; --nuit:#0D0B0A; --encre:#141312; --vermillon:#D2401C;
+    --sans:"Schibsted Grotesk",system-ui,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+    --g:clamp(20px,3.4vw,48px); --col:20px; --ease:cubic-bezier(.16,1,.3,1);
+    --fg:#141312; --fg2:rgba(20,19,18,.62); --fg3:rgba(20,19,18,.42); --ligne:rgba(20,19,18,.14); --cadre:#E7E3DC;
+  }
+  * { box-sizing:border-box; }
+  html { overflow-x:clip; }
+  body { margin:0; background:var(--papier); color:var(--fg); font:400 17px/1.55 var(--serif); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  a { color:inherit; text-decoration:none; }
+  ::selection { background:var(--vermillon); color:#fff; }
+  [hidden] { display:none !important; }
+  .wrap { max-width:1440px; margin:0 auto; padding:0 var(--g); }
+  .grille { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--col); }
+  h1, h2 { margin:0; font-family:var(--sans); font-weight:600; letter-spacing:-.045em; line-height:.95; }
+  .hl { height:1px; background:var(--ligne); transform-origin:left; }
+  .nw { white-space:nowrap; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* Bouton : le texte roule au survol */
+  .btn { position:relative; display:inline-flex; align-items:center; gap:14px; height:56px; padding:0 26px 0 28px; border:0; border-radius:999px; background:var(--encre); color:var(--papier); font:500 16px/1 var(--sans); letter-spacing:-.01em; overflow:hidden; isolation:isolate; cursor:pointer; }
+  .btn::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--vermillon); transform:translateY(101%); border-radius:inherit; transition:transform .6s var(--ease); }
+  .btn:hover::before, .btn:focus-visible::before { transform:none; }
+  .btn:hover, .btn:focus-visible { color:#fff; }
+  .roule { position:relative; display:block; overflow:hidden; white-space:nowrap; height:1.3em; line-height:1.3; }
+  .roule span { display:block; transition:transform .6s var(--ease); }
+  .roule span + span { position:absolute; inset:100% 0 auto; }
+  .roule .long { display:inline; }
+  .btn:hover .roule span, a:hover > .roule span { transform:translateY(-100%); }
+  .btn i { width:8px; height:8px; border-radius:50%; background:var(--vermillon); transition:background .3s; }
+  .btn:hover i { background:#fff; }
+
+  /* En-tête */
+  header { position:fixed; inset:0 0 auto; z-index:60; background:var(--papier); transition:box-shadow .5s var(--ease); }
+  header.fond { box-shadow:0 1px 0 var(--ligne); }
+  header .wrap { height:84px; display:flex; align-items:center; justify-content:space-between; }
+  header img { height:23px; display:block; }
+  .h-droite { display:flex; align-items:center; gap:26px; }
+  .h-langue { font:500 13px/1 var(--sans); letter-spacing:.04em; padding:7px 9px; border:1px solid var(--ligne); border-radius:999px; opacity:.75; transition:opacity .3s var(--ease), border-color .3s var(--ease); }
+  .h-langue:hover { opacity:1; border-color:var(--fg); }
+  .h-retour { font:500 15px/1 var(--sans); opacity:.9; display:inline-flex; gap:8px; align-items:center; }
+
+  /* Mise en page */
+  .resa { padding:clamp(140px,15vh,190px) 0 clamp(90px,10vw,150px); }
+  .gauche { grid-column:1 / span 5; position:sticky; top:130px; align-self:start; }
+  .droite { grid-column:7 / span 6; }
+  .sur-titre { position:relative; margin:0 0 clamp(26px,2.6vw,38px); padding-left:20px; font:500 15px/1.4 var(--sans); color:var(--fg); }
+  .sur-titre::before { content:""; position:absolute; left:0; top:.45em; width:8px; height:8px; border-radius:50%; background:var(--vermillon); }
+  .sur-titre span { color:var(--fg3); }
+  h1, h2 { font-size:clamp(46px,5.6vw,88px); } h2:focus { outline:none; }
+  .lead { margin:clamp(24px,2.4vw,34px) 0 0; font-size:clamp(18px,1.45vw,21px); line-height:1.5; color:var(--fg2); max-width:26em; }
+  .appel { margin:0; padding:0; list-style:none; }
+  .appel-lib { margin:clamp(44px,4.5vw,64px) 0 14px; font:500 14px/1.3 var(--sans); color:var(--fg3); }
+  .appel li { position:relative; display:grid; grid-template-columns:34px 1fr; padding:18px 0; }
+  .appel li > .hl { position:absolute; left:0; right:0; top:0; }
+  .appel li > b { font:500 14px/1.6 var(--sans); color:var(--vermillon); font-variant-numeric:tabular-nums; }
+  .appel strong { display:block; font:500 19px/1.3 var(--sans); letter-spacing:-.02em; }
+  .appel em { display:block; margin-top:3px; font:italic 400 16px/1.4 var(--serif); color:var(--fg3); }
+  .preuve { margin:clamp(30px,3vw,44px) 0 0; font:500 15px/1.4 var(--sans); color:var(--fg2); }
+  .preuve b { color:var(--fg); font-weight:600; letter-spacing:-.02em; }
+
+  /* Formulaire */
+  .champs { display:grid; grid-template-columns:1fr 1fr; gap:34px var(--col); }
+  .ch { position:relative; min-width:0; }
+  .ch--plein { grid-column:1 / -1; }
+  .ch label, .ch legend { display:block; padding:0; margin:0 0 10px; font:500 14px/1.3 var(--sans); color:var(--fg2); }
+  .ch .opt { color:var(--fg3); font-weight:400; }
+  .ch fieldset { margin:0; padding:0; border:0; min-width:0; }
+  .saisie { display:block; width:100%; padding:6px 0 12px; border:0; border-bottom:1px solid var(--ligne); border-radius:0; background:transparent; color:var(--fg); font:500 20px/1.3 var(--sans); letter-spacing:-.02em; outline:none; transition:border-color .35s var(--ease); -webkit-appearance:none; appearance:none; }
+  .saisie::placeholder { color:var(--fg3); font-weight:400; }
+  .saisie:focus { border-color:var(--fg); }
+  textarea.saisie { resize:vertical; min-height:96px; font:400 18px/1.45 var(--serif); letter-spacing:0; }
+  .tel { display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:end; }
+  .tel select { width:auto; padding-right:22px; cursor:pointer; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23141312' stroke-width='1.4'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") right 2px top 45% no-repeat; }
+  .aide { margin:8px 0 0; font:400 13px/1.4 var(--sans); color:var(--fg3); }
+  .puces { display:flex; flex-wrap:wrap; gap:8px; }
+  .puce { position:relative; }
+  .puce input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .puce span { display:inline-flex; align-items:center; height:42px; padding:0 17px; border:1px solid var(--ligne); border-radius:999px; font:500 15px/1 var(--sans); letter-spacing:-.01em; white-space:nowrap; transition:background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
+  .puce:hover span { border-color:var(--fg); }
+  .puce input:checked + span { background:var(--encre); border-color:var(--encre); color:var(--papier); }
+  .puce input:focus-visible + span { outline:2px solid var(--vermillon); outline-offset:2px; }
+  .err { margin:8px 0 0; font:500 13px/1.4 var(--sans); color:var(--vermillon); }
+  .ch.faux .saisie { border-color:var(--vermillon); }
+  .ch.faux .puce span { border-color:rgba(210,64,28,.45); }
+  .note { grid-column:1 / -1; margin:-10px 0 0; padding:16px 18px; border-radius:6px; background:var(--cadre); font:400 16px/1.5 var(--serif); color:var(--fg2); }
+  .note b { font:500 15px/1.4 var(--sans); color:var(--fg); }
+  .envoi { position:relative; display:flex; align-items:center; gap:28px; flex-wrap:wrap; margin-top:46px; padding-top:30px; }
+  .envoi > .hl { position:absolute; left:0; right:0; top:0; }
+  .envoi p { margin:0; font:500 14px/1.4 var(--sans); color:var(--fg3); }
+  .confid { margin:18px 0 0; font:400 13px/1.45 var(--sans); color:var(--fg3); }
+  .confid a { color:var(--fg2); text-decoration:underline; text-underline-offset:2px; }
+
+  .piege { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .btn[disabled] { opacity:.6; cursor:wait; }
+  /* Étape 2 : confirmation */
+  .ok { grid-column:1 / span 8; }
+  .ok .lead b { color:var(--fg); font:500 1em/1 var(--sans); letter-spacing:-.01em; }
+  .ok-plage { margin:12px 0 0; font:500 14px/1.4 var(--sans); color:var(--fg3); }
+  .ok .modif { margin-top:30px; }
+  .secours-cal { position:relative; grid-column:1 / -1; display:flex; align-items:baseline; justify-content:space-between; gap:14px 30px; flex-wrap:wrap; margin-top:clamp(70px,8vw,120px); padding-top:26px; }
+  .secours-cal > .hl { position:absolute; left:0; right:0; top:0; }
+  .secours-cal p { margin:0; font:500 16px/1.4 var(--sans); color:var(--fg2); }
+  .secours-cal .modif { margin-top:0; }
+  #bloc-cal { margin-top:clamp(28px,3vw,44px); }
+  /* Agenda (secours) */
+  .modif { display:inline-flex; gap:8px; margin-top:18px; padding:0 0 3px; border:0; border-bottom:1px solid var(--ligne); background:none; color:var(--fg); font:500 15px/1 var(--sans); cursor:pointer; transition:border-color .4s var(--ease); }
+  .modif:hover { border-color:var(--fg); }
+  .cal { min-height:640px; border-radius:6px; background:#fff; overflow:hidden; }
+  .cal .charge { margin:0; padding:40px 32px; font:500 15px/1.4 var(--sans); color:var(--fg3); }
+  .secours { margin:18px 0 0; font:400 14px/1.45 var(--sans); color:var(--fg3); }
+  .secours a { color:var(--fg); border-bottom:1px solid var(--ligne); }
+
+  .pied-zone .hwf { --hwf-fond:#0D0B0A; }
+
+  /* Mobile */
+  @media (max-width:900px) {
+    header .wrap { height:70px; } .h-droite { gap:16px; }
+    .resa { padding-top:118px; }
+    /* Mobile : titre, puis le formulaire, puis le déroulé de l'appel */
+    .gauche { display:contents; }
+    .gauche > *, .droite { grid-column:1 / -1; }
+    .droite { order:1; margin-top:44px; }
+    .gauche .appel-lib, .gauche .appel, .gauche .preuve { order:2; }
+    .gauche .appel-lib { margin-top:64px; }
+    .champs { grid-template-columns:1fr; gap:30px; }
+    .sur-titre { font-size:14px; }
+    .ok { grid-column:1 / -1; }
+    .cal { margin:0 calc(-1 * var(--g)); border-radius:0; min-height:560px; }
+    .h-retour .roule .long { display:none; }
+  }
+  @media (max-width:420px) { .puce span { height:40px; padding:0 14px; font-size:14px; } }
+</style>
 </head>
-<body class="page-book">
-<!-- Logotype officiel (assets/logo/loseless-logo-horizontal-encre.svg), couleur héritée -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="lossless-wordmark" viewBox="982.7 0 3309.7 724"><path fill="currentColor" d="M982.7 724L982.7 0L1136.7 0L1136.7 724ZM1424.84 736Q1344.84 736 1289.34 706.5Q1233.84 677 1204.34 615.5Q1174.84 554 1174.84 460Q1174.84 366 1204.34 305Q1233.84 244 1289.34 214.5Q1344.84 185 1424.84 185Q1504.84 185 1560.84 214.5Q1616.84 244 1646.34 305Q1675.84 366 1675.84 460Q1675.84 554 1646.34 615.5Q1616.84 677 1560.84 706.5Q1504.84 736 1424.84 736ZM1424.84 619Q1457.84 619 1478.34 605Q1498.84 591 1508.34 562Q1517.84 533 1517.84 488L1517.84 433Q1517.84 388 1508.34 358.5Q1498.84 329 1478.34 315Q1457.84 301 1424.84 301Q1392.84 301 1371.84 315Q1350.84 329 1341.84 358.5Q1332.84 388 1332.84 433L1332.84 488Q1332.84 533 1341.84 562Q1350.84 591 1371.84 605Q1392.84 619 1424.84 619ZM1913.78 736Q1862.78 736 1821.78 725Q1780.78 714 1751.28 693Q1721.78 672 1705.78 642Q1689.78 612 1689.78 573Q1689.78 569 1690.28 564.5Q1690.78 560 1691.78 555L1835.78 555Q1835.78 559 1835.78 562.5Q1835.78 566 1835.78 569Q1835.78 589 1846.28 602.5Q1856.78 616 1874.78 623Q1892.78 630 1915.78 630Q1932.78 630 1950.28 625.5Q1967.78 621 1979.28 610.5Q1990.78 600 1990.78 582Q1990.78 560 1974.28 548Q1957.78 536 1930.78 528Q1903.78 520 1871.78 512Q1841.78 504 1811.78 493Q1781.78 482 1756.28 464.5Q1730.78 447 1715.28 419.5Q1699.78 392 1699.78 350Q1699.78 305 1717.28 273.5Q1734.78 242 1765.28 222.5Q1795.78 203 1835.28 194Q1874.78 185 1919.78 185Q1962.78 185 1999.78 193.5Q2036.78 202 2066.28 220Q2095.78 238 2112.28 265.5Q2128.78 293 2128.78 330Q2128.78 335 2128.28 341.5Q2127.78 348 2127.78 353L1984.78 353L1984.78 341Q1984.78 324 1975.78 313Q1966.78 302 1951.28 296Q1935.78 290 1915.78 290Q1902.78 290 1891.28 293Q1879.78 296 1869.78 301Q1859.78 306 1854.28 314Q1848.78 322 1848.78 334Q1848.78 350 1860.78 361Q1872.78 372 1895.28 378.5Q1917.78 385 1942.78 393Q1974.78 400 2009.78 409.5Q2044.78 419 2075.28 435Q2105.78 451 2124.28 480Q2142.78 509 2142.78 558Q2142.78 606 2124.78 640.5Q2106.78 675 2075.78 696Q2044.78 717 2003.28 726.5Q1961.78 736 1913.78 736ZM2408.22 736Q2327.22 736 2271.22 707Q2215.22 678 2186.22 617Q2157.22 556 2157.22 460Q2157.22 365 2186.22 304Q2215.22 243 2271.22 214Q2327.22 185 2406.22 185Q2485.22 185 2538.22 212Q2591.22 239 2617.72 298.5Q2644.22 358 2644.22 456L2644.22 490L2315.22 490Q2315.22 535 2324.22 565Q2333.22 595 2353.22 610Q2373.22 625 2408.22 625Q2429.22 625 2444.72 619.5Q2460.22 614 2470.72 602.5Q2481.22 591 2487.22 574.5Q2493.22 558 2492.22 536L2644.22 536Q2643.22 585 2628.22 622.5Q2613.22 660 2583.22 685.5Q2553.22 711 2509.22 723.5Q2465.22 736 2408.22 736ZM2316.22 406L2486.22 406Q2486.22 377 2481.72 356Q2477.22 335 2467.22 321.5Q2457.22 308 2442.22 301.5Q2427.22 295 2407.22 295Q2377.22 295 2357.72 307.5Q2338.22 320 2328.22 344.5Q2318.22 369 2316.22 406ZM2680.08 724L2680.08 0L2834.08 0L2834.08 724ZM3123.22 736Q3042.22 736 2986.22 707Q2930.22 678 2901.22 617Q2872.22 556 2872.22 460Q2872.22 365 2901.22 304Q2930.22 243 2986.22 214Q3042.22 185 3121.22 185Q3200.22 185 3253.22 212Q3306.22 239 3332.72 298.5Q3359.22 358 3359.22 456L3359.22 490L3030.22 490Q3030.22 535 3039.22 565Q3048.22 595 3068.22 610Q3088.22 625 3123.22 625Q3144.22 625 3159.72 619.5Q3175.22 614 3185.72 602.5Q3196.22 591 3202.22 574.5Q3208.22 558 3207.22 536L3359.22 536Q3358.22 585 3343.22 622.5Q3328.22 660 3298.22 685.5Q3268.22 711 3224.22 723.5Q3180.22 736 3123.22 736ZM3031.22 406L3201.22 406Q3201.22 377 3196.72 356Q3192.22 335 3182.22 321.5Q3172.22 308 3157.22 301.5Q3142.22 295 3122.22 295Q3092.22 295 3072.72 307.5Q3053.22 320 3043.22 344.5Q3033.22 369 3031.22 406ZM3598.31 736Q3547.31 736 3506.31 725Q3465.31 714 3435.81 693Q3406.31 672 3390.31 642Q3374.31 612 3374.31 573Q3374.31 569 3374.81 564.5Q3375.31 560 3376.31 555L3520.31 555Q3520.31 559 3520.31 562.5Q3520.31 566 3520.31 569Q3520.31 589 3530.81 602.5Q3541.31 616 3559.31 623Q3577.31 630 3600.31 630Q3617.31 630 3634.81 625.5Q3652.31 621 3663.81 610.5Q3675.31 600 3675.31 582Q3675.31 560 3658.81 548Q3642.31 536 3615.31 528Q3588.31 520 3556.31 512Q3526.31 504 3496.31 493Q3466.31 482 3440.81 464.5Q3415.31 447 3399.81 419.5Q3384.31 392 3384.31 350Q3384.31 305 3401.81 273.5Q3419.31 242 3449.81 222.5Q3480.31 203 3519.81 194Q3559.31 185 3604.31 185Q3647.31 185 3684.31 193.5Q3721.31 202 3750.81 220Q3780.31 238 3796.81 265.5Q3813.31 293 3813.31 330Q3813.31 335 3812.81 341.5Q3812.31 348 3812.31 353L3669.31 353L3669.31 341Q3669.31 324 3660.31 313Q3651.31 302 3635.81 296Q3620.31 290 3600.31 290Q3587.31 290 3575.81 293Q3564.31 296 3554.31 301Q3544.31 306 3538.81 314Q3533.31 322 3533.31 334Q3533.31 350 3545.31 361Q3557.31 372 3579.81 378.5Q3602.31 385 3627.31 393Q3659.31 400 3694.31 409.5Q3729.31 419 3759.81 435Q3790.31 451 3808.81 480Q3827.31 509 3827.31 558Q3827.31 606 3809.31 640.5Q3791.31 675 3760.31 696Q3729.31 717 3687.81 726.5Q3646.31 736 3598.31 736ZM4063.46 736Q4012.46 736 3971.46 725Q3930.46 714 3900.96 693Q3871.46 672 3855.46 642Q3839.46 612 3839.46 573Q3839.46 569 3839.96 564.5Q3840.46 560 3841.46 555L3985.46 555Q3985.46 559 3985.46 562.5Q3985.46 566 3985.46 569Q3985.46 589 3995.96 602.5Q4006.46 616 4024.46 623Q4042.46 630 4065.46 630Q4082.46 630 4099.96 625.5Q4117.46 621 4128.96 610.5Q4140.46 600 4140.46 582Q4140.46 560 4123.96 548Q4107.46 536 4080.46 528Q4053.46 520 4021.46 512Q3991.46 504 3961.46 493Q3931.46 482 3905.96 464.5Q3880.46 447 3864.96 419.5Q3849.46 392 3849.46 350Q3849.46 305 3866.96 273.5Q3884.46 242 3914.96 222.5Q3945.46 203 3984.96 194Q4024.46 185 4069.46 185Q4112.46 185 4149.46 193.5Q4186.46 202 4215.96 220Q4245.46 238 4261.96 265.5Q4278.46 293 4278.46 330Q4278.46 335 4277.96 341.5Q4277.46 348 4277.46 353L4134.46 353L4134.46 341Q4134.46 324 4125.46 313Q4116.46 302 4100.96 296Q4085.46 290 4065.46 290Q4052.46 290 4040.96 293Q4029.46 296 4019.46 301Q4009.46 306 4003.96 314Q3998.46 322 3998.46 334Q3998.46 350 4010.46 361Q4022.46 372 4044.96 378.5Q4067.46 385 4092.46 393Q4124.46 400 4159.46 409.5Q4194.46 419 4224.96 435Q4255.46 451 4273.96 480Q4292.46 509 4292.46 558Q4292.46 606 4274.46 640.5Q4256.46 675 4225.46 696Q4194.46 717 4152.96 726.5Q4111.46 736 4063.46 736Z"/></symbol>
-</svg>
+<body>
 
+<header><div class="wrap">
+  <a href="/en" aria-label="Loseless, home"><img src="/assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="140" height="23"></a>
+  <div class="h-droite"><a class="h-langue" href="/reserver" hreflang="fr" lang="fr" aria-label="Version française">FR</a><a class="h-retour" href="/en"><span aria-hidden="true">←</span> <span class="roule"><span>Back<span class="long"> to site</span></span><span aria-hidden="true">Back<span class="long"> to site</span></span></span></a></div>
+</div></header>
 
-<a class="skip" href="#contenu">Skip to content</a>
-
-<header class="site-header is-dark">
-  <div class="site-header__inner">
-    <a class="logo" href="index.html" aria-label="Loseless, back to home">
-      <svg class="mark" viewBox="4 4 92 92" aria-hidden="true">
-        <defs>
-          <mask id="gap-header" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
-            <rect x="-10" y="-10" width="120" height="120" fill="#fff"/>
-            <circle cx="76.87" cy="23.13" r="16" fill="#000"/>
-          </mask>
-        </defs>
-        <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="16" mask="url(#gap-header)"/>
-        <circle cx="76.87" cy="23.13" r="13" fill="#D2401C"/>
-      </svg>
-      <svg class="logo__word" viewBox="0 0 3309.7 724" aria-hidden="true" focusable="false"><use href="#lossless-wordmark"/></svg>
-    </a>
-    <nav class="nav" aria-label="Main navigation">
-      <a class="link" href="index.html#boucle">How it works</a>
-      <a class="link" href="index.html#simulateur">Simulator</a>
-      <a class="link" href="index.html#modele">The model</a>
-      <a class="link" href="index.html#faq">FAQ</a>
-    </nav>
-    <nav class="lang" aria-label="Language">
-      <span class="lang__thumb" aria-hidden="true"></span>
-      <a class="lang__opt" href="../reserver.html" hreflang="fr" lang="fr"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a>
-      <a class="lang__opt" href="reserver.html" hreflang="en" lang="en" aria-current="page"><span class="sr-only">English</span><span aria-hidden="true">EN</span></a>
-    </nav>
-    <a class="btn btn--primary btn--sm" href="#apply" data-magnetic><span class="btn__label"><span class="lbl-long">Book a call</span><span class="lbl-short">Book</span></span></a>
-  </div>
-</header>
-
-<main id="contenu" class="book">
-<!-- formulaire:debut -->
-  <section class="apply" id="apply" aria-labelledby="t-apply">
-    <div class="wrap apply__wrap">
-      <p class="eyebrow" data-fade>01 — Your business</p>
-      <h1 class="apply__title" id="t-apply" data-split>Tell us about your business.</h1>
-      <p class="apply__lead" data-fade>A few questions before you pick a time. We’ll come to the call already knowing your numbers, and get straight to the point.</p>
-      <form class="apply__form" id="apply-form" novalidate data-fade>
-       <div class="apply__grid">
-        <div class="afield">
-          <label class="afield__label" for="f-name">Full name</label>
-          <input class="afield__input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-          <p class="afield__error" id="f-name-err" hidden></p>
-        </div>
-        <div class="afield">
-          <label class="afield__label" for="f-email">Email</label>
-          <input class="afield__input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-          <p class="afield__error" id="f-email-err" hidden></p>
-        </div>
-        <div class="afield">
-          <label class="afield__label" for="f-phone">WhatsApp number</label>
-          <p class="afield__hint" id="f-phone-hint">This is how we’ll reach you.</p>
-          <div class="afield__phone">
-            <select class="afield__input afield__select" id="f-dial" name="dial" aria-label="Country code" autocomplete="tel-country-code"><option value="+1" selected>+1 US / Canada</option><option value="+44">+44 United Kingdom</option><option value="+33">+33 France</option><option value="+32">+32 Belgium</option><option value="+41">+41 Switzerland</option><option value="+352">+352 Luxembourg</option><option value="+212">+212 Morocco</option><option value="+213">+213 Algeria</option><option value="+216">+216 Tunisia</option><option value="+221">+221 Senegal</option><option value="+225">+225 Côte d’Ivoire</option><option value="+34">+34 Spain</option><option value="+971">+971 UAE</option><option value="+52">+52 Mexico</option><option value="other">Other country</option></select>
-            <input class="afield__input" id="f-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Phone number" required aria-describedby="f-phone-hint f-phone-err">
-          </div>
-          <p class="afield__error" id="f-phone-err" hidden></p>
-        </div>
-        <div class="afield">
-          <label class="afield__label" for="f-handle">Instagram or website</label>
-          <input class="afield__input" id="f-handle" name="handle" type="text" placeholder="@yourbrand" aria-describedby="f-handle-err">
-          <p class="afield__error" id="f-handle-err" hidden></p>
-        </div>
-        <div class="afield">
-          <label class="afield__label" for="f-audience">Audience size</label>
-          <select class="afield__input afield__select" id="f-audience" name="audience" required aria-describedby="f-audience-err"><option value="" disabled selected>Select a range</option><option>Under 5,000</option><option>5,000 to 20,000</option><option>20,000 to 100,000</option><option>100,000 to 500,000</option><option>Over 500,000</option></select>
-          <p class="afield__error" id="f-audience-err" hidden></p>
-        </div>
-        <div class="afield">
-          <label class="afield__label" for="f-price">Price of your program</label>
-          <select class="afield__input afield__select" id="f-price" name="price" required aria-describedby="f-price-err"><option value="" disabled selected>Select a range</option><option>Under €1,000</option><option>€1,000 to €3,000</option><option>€3,000 to €6,000</option><option>€6,000 to €10,000</option><option>Over €10,000</option></select>
-          <p class="afield__error" id="f-price-err" hidden></p>
-        </div>
-        <div class="afield">
-          <label class="afield__label" for="f-leads">Qualified leads per month</label>
-          <select class="afield__input afield__select" id="f-leads" name="leads" required aria-describedby="f-leads-err"><option value="" disabled selected>Select a range</option><option>Under 20</option><option>20 to 50</option><option>50 to 150</option><option>150 to 500</option><option>Over 500</option></select>
-          <p class="afield__error" id="f-leads-err" hidden></p>
-        </div>
-        <div class="afield">
-          <label class="afield__label" for="f-revenue">Monthly revenue</label>
-          <select class="afield__input afield__select" id="f-revenue" name="revenue" required aria-describedby="f-revenue-err"><option value="" disabled selected>Select a range</option><option>Under €10,000</option><option>€10,000 to €30,000</option><option>€30,000 to €100,000</option><option>€100,000 to €300,000</option><option>Over €300,000</option></select>
-          <p class="afield__error" id="f-revenue-err" hidden></p>
-        </div>
-        <div class="afield afield--full">
-          <label class="afield__label" for="f-story">Where are you at today? <span class="afield__opt">Optional</span></label>
-          <textarea class="afield__input afield__textarea" id="f-story" name="story" rows="3" placeholder="Your offer, your sales process, what’s holding you back."></textarea>
-        </div>
-       </div>
-       <div class="apply__actions">
-         <button class="btn btn--primary btn--lg" type="submit" data-magnetic><span class="btn__label">Book my call</span></button>
-         <p class="apply__next">Next step: pick your time slot.</p>
-       </div>
-      </form>
-      <noscript><p class="apply__lead">This form needs JavaScript. You can also <a class="link link--strong" href="https://cal.com/lossless/30min">book directly on Cal.com</a>.</p></noscript>
+<main>
+<!-- Étape 1 : formulaire -->
+<section class="resa" id="etape-form">
+  <div class="wrap grille">
+    <div class="gauche">
+      <p class="sur-titre apparait">Get in touch <span>· 1 minute</span></p>
+      <h1 class="dec">Tell us about your audience.</h1>
+      <p class="lead apparait">A few questions, then we message you on WhatsApp. We come in already knowing your numbers, and get straight to the point.</p>
+      <p class="appel-lib apparait">What happens next</p>
+      <ol class="appel">
+        <li><div class="hl"></div><b>01</b><div><strong>We message you on WhatsApp</strong><em>usually within a few hours</em></div></li>
+        <li><div class="hl"></div><b>02</b><div><strong>We set up a 30-minute call</strong><em>whenever suits you, free and no strings attached</em></div></li>
+        <li><div class="hl"></div><b>03</b><div><strong>We tell you straight whether it can work</strong><em>and which software fits your audience</em></div></li>
+      </ol>
+      <p class="preuve apparait"><b>$450K+</b> generated for our clients since September · Affiliate Consulting partner</p>
     </div>
-  </section>
-  <!-- formulaire:fin -->
 
-  <div class="wrap book__wrap" id="step-agenda" hidden>
-    <header class="book__intro">
-      <p class="eyebrow">02 — Your time slot</p>
-      <h2 class="book__title" id="t-agenda" tabindex="-1">Let’s calculate your potential.</h2>
-      <p class="book__lead">Pick a time slot. We’ll go through your numbers together and tell you honestly whether loseless can work for you.</p>
-    </header>
+    <div class="droite">
+      <form id="form" class="apparait" novalidate>
+        <div class="champs">
+          <div class="ch">
+            <label for="f-nom">Full name</label>
+            <input class="saisie" id="f-nom" name="nom" type="text" autocomplete="name" required aria-describedby="f-nom-err">
+            <p class="err" id="f-nom-err" hidden></p>
+          </div>
+          <div class="ch">
+            <label for="f-email">Email</label>
+            <input class="saisie" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="err" id="f-email-err" hidden></p>
+          </div>
+          <div class="ch">
+            <label for="f-tel">WhatsApp number</label>
+            <div class="tel">
+              <select class="saisie" id="f-ind" name="indicatif" aria-label="Country code" autocomplete="tel-country-code"><option value="+1" selected>+1</option><option value="+44">+44</option><option value="+33">+33</option><option value="+32">+32</option><option value="+41">+41</option><option value="+352">+352</option><option value="+34">+34</option><option value="+39">+39</option><option value="+49">+49</option><option value="+212">+212</option><option value="+213">+213</option><option value="+216">+216</option><option value="+221">+221</option><option value="+225">+225</option><option value="+971">+971</option><option value="+52">+52</option><option value="autre">Other</option></select>
+              <input class="saisie" id="f-tel" name="tel" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="555 123 4567" required aria-describedby="f-tel-aide f-tel-err">
+            </div>
+            <p class="aide" id="f-tel-aide">That’s where we’ll reach you.</p>
+            <p class="err" id="f-tel-err" hidden></p>
+          </div>
+          <div class="ch">
+            <label for="f-compte">Instagram or website</label>
+            <input class="saisie" id="f-compte" name="compte" type="text" placeholder="@yourbrand" autocapitalize="off" required aria-describedby="f-compte-err">
+            <p class="err" id="f-compte-err" hidden></p>
+          </div>
 
-    <section class="book__agenda" id="agenda" aria-label="Booking calendar">
-      <div class="book__cal" id="cal-agenda">
-        <p class="book__loading">Loading the calendar…</p>
-      </div>
-      <p class="book__fallback">Calendar not showing? <a class="link link--strong" href="https://cal.com/lossless/30min" target="_blank" rel="noopener">Book directly on Cal.com<span class="sr-only"> (opens in a new tab)</span></a></p>
-    </section>
+          <div class="ch ch--plein" data-groupe="niche">
+            <fieldset><legend>Your niche</legend>
+              <div class="puces">
+                <label class="puce"><input type="radio" name="niche" value="E-commerce" required><span>E-commerce</span></label>
+                <label class="puce"><input type="radio" name="niche" value="IA et business"><span>AI and business</span></label>
+                <label class="puce"><input type="radio" name="niche" value="SaaS et tech"><span>SaaS and tech</span></label>
+                <label class="puce"><input type="radio" name="niche" value="Finance et entrepreneuriat"><span>Finance and entrepreneurship</span></label>
+                <label class="puce"><input type="radio" name="niche" value="Autre"><span>Other</span></label>
+              </div>
+            </fieldset>
+            <p class="err" hidden></p>
+          </div>
+          <div class="ch ch--plein" data-groupe="audience">
+            <fieldset><legend>Audience size <span class="opt">· across all platforms</span></legend>
+              <div class="puces">
+                <label class="puce"><input type="radio" name="audience" value="Moins de 10K" required><span>Under 10K</span></label>
+                <label class="puce"><input type="radio" name="audience" value="10K à 50K"><span>10K to 50K</span></label>
+                <label class="puce"><input type="radio" name="audience" value="50K à 200K"><span>50K to 200K</span></label>
+                <label class="puce"><input type="radio" name="audience" value="200K à 1M"><span>200K to 1M</span></label>
+                <label class="puce"><input type="radio" name="audience" value="Plus de 1M"><span>Over 1M</span></label>
+              </div>
+            </fieldset>
+            <p class="err" hidden></p>
+          </div>
+          <div class="ch ch--plein" data-groupe="ca">
+            <fieldset><legend>Monthly revenue</legend>
+              <div class="puces">
+                <label class="puce"><input type="radio" name="ca" value="Moins de 10K$" data-sous required><span>Under $10K</span></label>
+                <label class="puce"><input type="radio" name="ca" value="10K à 30K$"><span>$10K to $30K</span></label>
+                <label class="puce"><input type="radio" name="ca" value="30K à 100K$"><span>$30K to $100K</span></label>
+                <label class="puce"><input type="radio" name="ca" value="Plus de 100K$"><span>Over $100K</span></label>
+              </div>
+            </fieldset>
+            <p class="err" hidden></p>
+          </div>
+          <div class="ch ch--plein" data-groupe="leads">
+            <fieldset><legend>Leads per month</legend>
+              <div class="puces">
+                <label class="puce"><input type="radio" name="leads" value="Moins de 100" data-sous required><span>Under 100</span></label>
+                <label class="puce"><input type="radio" name="leads" value="100 à 300"><span>100 to 300</span></label>
+                <label class="puce"><input type="radio" name="leads" value="300 à 1 000"><span>300 to 1,000</span></label>
+                <label class="puce"><input type="radio" name="leads" value="Plus de 1 000"><span>Over 1,000</span></label>
+              </div>
+            </fieldset>
+            <p class="err" hidden></p>
+          </div>
+          <p class="note" id="note" hidden><b>We mostly work with businesses doing at least $10K a month and 100 leads.</b> Send it anyway: we’ll look at your numbers and tell you straight whether it can work.</p>
+
+          <div class="piege" aria-hidden="true"><label for="f-site">Leave empty</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="ch ch--plein">
+            <label for="f-mot">Where are you at today? <span class="opt">· optional</span></label>
+            <textarea class="saisie" id="f-mot" name="mot" rows="3" placeholder="What you sell, who to, and what you’d like to launch."></textarea>
+          </div>
+        </div>
+
+        <div class="envoi">
+          <div class="hl"></div>
+          <button class="btn" type="submit" id="envoyer"><span class="roule"><span>Continue</span><span aria-hidden="true">Continue</span></span><i></i></button>
+          <p>We’ll then message you on WhatsApp.</p>
+        </div>
+        <p class="err" id="envoi-err" role="alert" hidden>That didn’t go through. Check your connection and try again.</p>
+        <p class="confid">By continuing, you agree that we may contact you on WhatsApp about your request. Your answers are only used to prepare our conversation (<a href="/en/privacy">privacy</a>).</p>
+      </form>
+      <noscript><p class="lead">This form needs JavaScript. You can also <a href="https://cal.com/lossless/30min">pick a time on Cal.com</a>.</p></noscript>
+    </div>
   </div>
+</section>
+
+<!-- Étape 2 : confirmation (+ agenda en secours) -->
+<section class="resa" id="etape-ok" hidden>
+  <div class="wrap grille">
+    <div class="ok">
+      <p class="sur-titre">Request received</p>
+      <h2 id="t-ok" tabindex="-1">Got it<span id="ok-prenom"></span>.</h2>
+      <p class="lead"><span id="ok-delai">We’ll message you on WhatsApp shortly</span> at <b class="nw" id="ok-num"></b>.</p>
+      <button class="modif" type="button" id="modif"><span aria-hidden="true">←</span> Wrong number? Edit</button>
+    </div>
+    <div class="secours-cal">
+      <div class="hl"></div>
+      <p>Rather pick a time right now?</p>
+      <button class="modif" type="button" id="voir-cal">See the calendar <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+  <div class="wrap" id="bloc-cal" hidden>
+    <div class="cal" id="cal"><p class="charge">Loading the calendar…</p></div>
+    <p class="secours">Calendar not showing? <a href="https://cal.com/lossless/30min" target="_blank" rel="noopener">Open Cal.com</a></p>
+  </div>
+</section>
 </main>
 
-<div class="page-footer">
-    <footer class="footer">
-      <div class="wrap footer__inner">
-        <a class="logo logo--footer" href="index.html" aria-label="Loseless, back to home">
-          <svg class="mark" viewBox="4 4 92 92" aria-hidden="true">
-            <defs>
-              <mask id="gap-footer" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
-                <rect x="-10" y="-10" width="120" height="120" fill="#fff"/>
-                <circle cx="76.87" cy="23.13" r="16" fill="#000"/>
-              </mask>
-            </defs>
-            <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="16" mask="url(#gap-footer)"/>
-            <circle cx="76.87" cy="23.13" r="13" fill="#D2401C"/>
-          </svg>
-          <svg class="logo__word" viewBox="0 0 3309.7 724" aria-hidden="true" focusable="false"><use href="#lossless-wordmark"/></svg>
-        </a>
-        <nav class="footer__links" aria-label="Legal links">
-          <!-- [À COMPLÉTER] : page mentions légales + adresse de contact -->
-          <a class="link" href="#">Legal notice</a>
-          <a class="link" href="#">Contact</a>
-        </nav>
-        <p class="footer__copy">© 2026 Loseless</p>
-      </div>
-    </footer>
-</div>
+<div class="pied-zone"><footer class="hwf" id="pied" data-fond="#0D0B0A" data-mobile="symbole"></footer></div>
 
-<script src="../vendor/gsap.min.js" defer></script>
-<script src="../vendor/SplitText.min.js" defer></script>
-<script src="../vendor/CustomEase.min.js" defer></script>
-<script src="../reserver.js?v=202610211600" defer></script>
+<script src="/vendor/gsap.min.js"></script>
+<script src="/vendor/SplitText.min.js"></script>
+<script>
+// ============ RÉGLAGES ============
+// Adresse de l'application Web Google Apps Script (voir tools/formulaire-google-sheet.gs).
+// Vide = rien n'est enregistré (la page affiche quand même la confirmation, pour les tests).
+var ENVOI_URL = '';
+// Agenda de secours (compte Cal.com « lossless »)
+var CAL_LIEN = 'lossless/30min';
+var LANGUE = 'en';
+// Message de confirmation selon l'heure de Paris : on répond de 9h à 21h
+var DELAI = {
+  journee: 'We’ll message you on WhatsApp shortly',
+  soir: 'We’ll message you on WhatsApp shortly',
+  nuit: 'We’ll message you on WhatsApp shortly'
+};
+// ==================================
+var TXT = {
+  requis: 'This field is required.',
+  choisir: 'Please pick an answer.',
+  email: 'This email doesn’t look right.',
+  tel: 'This number doesn’t look right.',
+  notes: { tel: 'WhatsApp', compte: 'Instagram / site', niche: 'Niche', audience: 'Audience', ca: 'CA mensuel', leads: 'Leads / mois', mot: 'Où il en est' }
+};
+
+var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var form = document.getElementById('form');
+var etape1 = document.getElementById('etape-form'), etape2 = document.getElementById('etape-ok');
+
+// ---------- Validation ----------
+function boite(ch) { return ch.querySelector('.err'); }
+function erreur(ch, msg) {
+  ch.classList.toggle('faux', !!msg);
+  var b = boite(ch); b.textContent = msg || ''; b.hidden = !msg;
+  ch.querySelectorAll('input,select,textarea').forEach(function (e) { e.setAttribute('aria-invalid', msg ? 'true' : 'false'); });
+}
+function verifier(ch) {
+  if (ch.dataset.groupe) return form.querySelector('input[name="' + ch.dataset.groupe + '"]:checked') ? '' : TXT.choisir;
+  var el = ch.querySelector('input[required]'); if (!el) return '';
+  var v = el.value.trim();
+  if (!v) return TXT.requis;
+  if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return TXT.email;
+  if (el.type === 'tel' && v.replace(/\D/g, '').length < 6) return TXT.tel;
+  return '';
+}
+var champs = [].filter.call(form.querySelectorAll('.ch'), function (ch) { return ch.dataset.groupe || ch.querySelector('input[required]'); });
+var essaye = false;
+champs.forEach(function (ch) {
+  function vivant() { if (essaye || ch.classList.contains('faux')) erreur(ch, verifier(ch)); }
+  ch.addEventListener('input', vivant); ch.addEventListener('change', vivant);
+  var t = ch.querySelector('.saisie[required]');
+  if (t) t.addEventListener('blur', function () { if (t.value.trim()) erreur(ch, verifier(ch)); });
+});
+
+// Petite note si le business est sous nos critères (on laisse envoyer quand même)
+var note = document.getElementById('note');
+form.addEventListener('change', function () {
+  var sous = !!form.querySelector('input[data-sous]:checked');
+  if (sous === !note.hidden) return;
+  note.hidden = !sous;
+  if (sous && !calme) gsap.from(note, { y: 12, opacity: 0, duration: .7, ease: 'expo.out' });
+});
+
+function notes(d) {
+  var ind = d.get('indicatif') === 'autre' ? '' : d.get('indicatif') + ' ';
+  var l = [[TXT.notes.tel, (ind + d.get('tel')).trim()], [TXT.notes.compte, d.get('compte')], [TXT.notes.niche, d.get('niche')], [TXT.notes.audience, d.get('audience')],
+    [TXT.notes.ca, d.get('ca')], [TXT.notes.leads, d.get('leads')], [TXT.notes.mot, (d.get('mot') || '').trim()]];
+  return l.filter(function (x) { return x[1]; }).map(function (x) { return x[0] + ' : ' + x[1]; }).join('\n');
+}
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault(); essaye = true;
+  var premier = null;
+  champs.forEach(function (ch) { var m = verifier(ch); erreur(ch, m); if (m && !premier) premier = ch; });
+  if (premier) {
+    var cible = premier.querySelector('input,select');
+    window.scrollTo({ top: premier.getBoundingClientRect().top + scrollY - 140, behavior: calme ? 'auto' : 'smooth' });
+    if (cible) cible.focus({ preventScroll: true });
+    return;
+  }
+  envoyer(new FormData(form));
+});
+
+// Source de la visite (liens publicitaires utm_…), gardée depuis la page d'accueil
+function source() {
+  var s = location.search.slice(1), r = document.referrer;
+  try { s = s || sessionStorage.getItem('lsl_src') || ''; var x = sessionStorage.getItem('lsl_ref'); if (x !== null) r = x; } catch (e) {}
+  return { source: s, referent: r || 'direct' };
+}
+function heureParis() { return +new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: 'numeric', hourCycle: 'h23' }).format(new Date()); }
+
+var preCal = null, envoiEnCours = false;
+function envoyer(d) {
+  if (envoiEnCours) return;
+  var ind = d.get('indicatif') === 'autre' ? '' : d.get('indicatif') + ' ';
+  // Avec un indicatif, le 0 de tête saute (06… → +33 6…) pour que le lien WhatsApp marche
+  var local = d.get('tel').trim(); if (ind) local = local.replace(/^0+/, '');
+  var numero = (ind + local).trim();
+  var donnees = Object.assign({
+    nom: d.get('nom').trim(), email: d.get('email').trim(), whatsapp: numero, compte: d.get('compte').trim(),
+    niche: d.get('niche'), audience: d.get('audience'), ca: d.get('ca'), leads: d.get('leads'),
+    sous: !!form.querySelector('input[data-sous]:checked'), mot: (d.get('mot') || '').trim(),
+    langue: LANGUE, piege: d.get('site') || ''
+  }, source());
+  preCal = { name: donnees.nom, email: donnees.email, notes: notes(d) };
+
+  var bouton = document.getElementById('envoyer'), errEnvoi = document.getElementById('envoi-err');
+  errEnvoi.hidden = true;
+  function fini() {
+    envoiEnCours = false; bouton.disabled = false;
+    var h = heureParis();
+    document.getElementById('ok-delai').textContent = h >= 9 && h < 20 ? DELAI.journee : (h >= 20 ? DELAI.soir : DELAI.nuit);
+    document.getElementById('ok-num').textContent = numero;
+    document.getElementById('ok-prenom').textContent = ', ' + donnees.nom.split(/\s+/)[0];
+    montrer(etape1, etape2, document.getElementById('t-ok'));
+  }
+  if (!ENVOI_URL) { console.warn('ENVOI_URL vide : la demande n\'est enregistrée nulle part.'); return fini(); }
+  envoiEnCours = true; bouton.disabled = true;
+  // text/plain : pas de requête préalable CORS, Google Apps Script l'accepte tel quel
+  fetch(ENVOI_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(donnees) })
+    .then(fini)
+    .catch(function () { envoiEnCours = false; bouton.disabled = false; errEnvoi.hidden = false; });
+}
+
+// ---------- Étape 2 : agenda Cal.com pré-rempli ----------
+var calPret = false;
+function lancerCal(pre) {
+  if (!calPret) {
+    calPret = true;
+    (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    Cal('init', '30min', { origin: 'https://app.cal.com' });
+    Cal.ns['30min']('ui', { theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': '#141312' }, dark: { 'cal-brand': '#141312' } }, hideEventTypeDetails: false, layout: 'month_view' });
+    Cal.ns['30min']('on', { action: 'linkReady', callback: function () { var c = document.querySelector('.cal .charge'); if (c) c.remove(); } });
+  } else {
+    document.getElementById('cal').innerHTML = '';
+  }
+  Cal.ns['30min']('inline', { elementOrSelector: '#cal', calLink: CAL_LIEN,
+    config: Object.assign({ layout: 'month_view', useSlotsViewOnSmallScreen: 'true', theme: 'light' }, pre) });
+}
+
+function montrer(cache, montre, focus) {
+  function bascule() {
+    cache.hidden = true; montre.hidden = false; window.scrollTo(0, 0);
+    if (focus) focus.focus({ preventScroll: true });
+    if (calme) return;
+    gsap.from(montre.querySelectorAll('.sur-titre, h1, h2, .lead, .ok-plage, .ok .modif, .secours-cal, .gauche, .droite'), { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06 });
+  }
+  if (calme) return bascule();
+  gsap.to(cache, { opacity: 0, y: -20, duration: .45, ease: 'power2.in', onComplete: function () { bascule(); gsap.set(cache, { clearProps: 'all' }); } });
+}
+document.getElementById('modif').addEventListener('click', function () { montrer(etape2, etape1, document.getElementById('f-tel')); });
+document.getElementById('voir-cal').addEventListener('click', function () {
+  var bloc = document.getElementById('bloc-cal');
+  if (bloc.hidden) { bloc.hidden = false; lancerCal(preCal || {}); }
+  window.scrollTo({ top: bloc.getBoundingClientRect().top + scrollY - 100, behavior: calme ? 'auto' : 'smooth' });
+});
+
+// En-tête : filet sous l'en-tête dès qu'on défile
+(function () {
+  var h = document.querySelector('header');
+  function maj() { h.classList.toggle('fond', scrollY > 20); }
+  addEventListener('scroll', maj, { passive: true }); maj();
+})();
+
+// ---------- Apparition ----------
+if (!calme) {
+  gsap.registerPlugin(SplitText);
+  document.fonts.ready.then(function () {
+    document.querySelectorAll('.dec').forEach(function (el) {
+      SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: function (self) {
+        return gsap.from(self.lines, { yPercent: 105, duration: 1.3, ease: 'expo.out', stagger: .09, delay: .1 });
+      } });
+    });
+    gsap.from('.apparait', { y: 28, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .07, delay: .45 });
+    gsap.from('#etape-form .hl', { scaleX: 0, duration: 1.4, ease: 'expo.inOut', stagger: .08, delay: .4 });
+    gsap.from('.appel li > b, .appel li > div:not(.hl)', { y: 18, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06, delay: .6 });
+  });
+}
+</script>
+<script src="/commun/pied.js"></script>
 </body>
 </html>

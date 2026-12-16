@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.loseless.agency/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.loseless.agency/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loseless.agency/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loseless.agency/"/>
+  </url>
+  <url>
+    <loc>https://www.loseless.agency/en</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.loseless.agency/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loseless.agency/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loseless.agency/"/>
+  </url>
+  <url>
+    <loc>https://www.loseless.agency/reserver</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.loseless.agency/reserver"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loseless.agency/en/reserver"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loseless.agency/reserver"/>
+  </url>
+  <url>
+    <loc>https://www.loseless.agency/en/reserver</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.loseless.agency/reserver"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loseless.agency/en/reserver"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loseless.agency/reserver"/>
+  </url>
+  <url>
+    <loc>https://www.loseless.agency/mentions-legales</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.loseless.agency/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loseless.agency/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loseless.agency/mentions-legales"/>
+  </url>
+  <url>
+    <loc>https://www.loseless.agency/en/legal-notice</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.loseless.agency/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loseless.agency/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loseless.agency/mentions-legales"/>
+  </url>
+  <url>
+    <loc>https://www.loseless.agency/confidentialite</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.loseless.agency/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loseless.agency/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loseless.agency/confidentialite"/>
+  </url>
+  <url>
+    <loc>https://www.loseless.agency/en/privacy</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.loseless.agency/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loseless.agency/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loseless.agency/confidentialite"/>
+  </url>
+</urlset>

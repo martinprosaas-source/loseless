@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Image d'aperçu (1200×630) affichée quand on partage le lien du site.
+     Rendu : node tools/partage/rendre.cjs (serveur local du site lancé sur le port 8250).
+     Paramètres : ?lang=fr|en & ?theme=clair|nuit -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<style>
+  html, body { margin:0; }
+  body { width:1200px; height:630px; overflow:hidden; font-family:"Schibsted Grotesk",system-ui,sans-serif;
+    --fond:#F4F2EE; --texte:#141312; --doux:#6F6A64; --ligne:rgba(20,19,18,.16); --vermillon:#D2401C;
+    background:var(--fond); color:var(--texte); -webkit-font-smoothing:antialiased; }
+  body.nuit { --fond:#0D0B0A; --texte:#F4F2EE; --doux:#A39C93; --ligne:rgba(244,242,238,.18); --vermillon:#E2512B; }
+  .carte { position:relative; box-sizing:border-box; width:1200px; height:630px; padding:56px 64px 52px; display:flex; flex-direction:column; }
+  .haut { display:flex; justify-content:space-between; align-items:center; }
+  .haut img { height:40px; display:block; }
+  .haut span { font-size:20px; font-weight:500; color:var(--doux); letter-spacing:-.01em; }
+  h1 { margin:auto 0 0; font-weight:600; font-size:94px; line-height:.92; letter-spacing:-.052em; }
+  h1 span { display:block; }
+  h1 .acc { color:var(--vermillon); }
+  .bas { margin-top:44px; padding-top:24px; border-top:1.5px solid var(--ligne); display:flex; justify-content:space-between; align-items:center; }
+  .sur { position:relative; padding-left:20px; font-size:21px; font-weight:500; letter-spacing:-.01em; }
+  .sur::before { content:""; position:absolute; left:0; top:50%; width:9px; height:9px; margin-top:-4.5px; border-radius:50%; background:var(--vermillon); }
+  .logos { display:flex; gap:30px; align-items:center; }
+  .logos img { height:27px; display:block; }
+  .nuit .lg-clair, body:not(.nuit) .lg-sombre { display:none; }
+  body.en h1 { font-size:78px; } h1 span { white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="carte">
+  <div class="haut">
+    <img class="lg-clair" src="/assets/logo/loseless-logo-horizontal-encre.svg" alt="">
+    <img class="lg-sombre" src="/assets/logo/loseless-logo-horizontal-papier.svg" alt="">
+    <span>loseless.agency</span>
+  </div>
+  <h1 id="titre"></h1>
+  <div class="bas">
+    <div class="sur" id="sur"></div>
+    <div class="logos">
+      <img class="lg-clair" src="/assets/partenaires/base44.svg" alt=""><img class="lg-sombre" src="/assets/partenaires/base44-clair.svg" alt="">
+      <img src="/assets/partenaires/shopify-couleur.svg" alt="">
+      <img src="/assets/partenaires/xero-couleur.svg" alt="">
+      <img class="lg-clair" src="/assets/partenaires/revolut.svg" alt=""><img class="lg-sombre" src="/assets/partenaires/revolut-clair.svg" alt="">
+    </div>
+  </div>
+</div>
+<script>
+  var q = new URLSearchParams(location.search), en = q.get('lang') === 'en';
+  if (q.get('theme') === 'nuit') document.body.classList.add('nuit');
+  if (en) document.body.classList.add('en');
+  document.getElementById('titre').innerHTML = en
+    ? '<span>The software everyone uses.</span><span>Sold to your audience.</span><span class="acc">You get paid.</span>'
+    : '<span>Les plus grands logiciels.</span><span>Vendus à votre audience.</span><span class="acc">Vous encaissez.</span>';
+  document.getElementById('sur').textContent = en
+    ? 'Affiliate Consulting partner · Done-for-you affiliate agency'
+    : 'Partenaire Affiliate Consulting · Agence d\'affiliation clé en main';
+</script>
+</body>
+</html>

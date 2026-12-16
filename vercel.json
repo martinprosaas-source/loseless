@@ -1,7 +1,57 @@
 {
+  "cleanUrls": true,
   "rewrites": [
-    { "source": "/app", "destination": "https://loseless-outil-interne.vercel.app/app" },
-    { "source": "/app/", "destination": "https://loseless-outil-interne.vercel.app/app/" },
-    { "source": "/app/:path+", "destination": "https://loseless-outil-interne.vercel.app/app/:path+" }
+    {
+      "source": "/app",
+      "destination": "https://loseless-outil-interne.vercel.app/app"
+    },
+    {
+      "source": "/app/",
+      "destination": "https://loseless-outil-interne.vercel.app/app/"
+    },
+    {
+      "source": "/app/:path+",
+      "destination": "https://loseless-outil-interne.vercel.app/app/:path+"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/contact",
+      "destination": "/reserver",
+      "permanent": false
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/en/reserver",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/(assets|vendor)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    }
   ]
 }

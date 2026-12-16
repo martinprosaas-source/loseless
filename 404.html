@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Généré par tools/publier.py depuis etapes/propositions/introuvable.html : ne pas modifier ce fichier, modifier la source puis relancer. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loseless · Page introuvable</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..500;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/commun/legal.css">
+<style>
+  .perdu { min-height:100svh; display:flex; align-items:center; padding:120px 0 80px; }
+  .perdu .wrap { width:100%; }
+  .perdu h1 { font-size:clamp(56px,9vw,148px); line-height:.9; letter-spacing:-.052em; }
+  .perdu h1 .acc { display:block; color:var(--vermillon); }
+  .perdu p { margin:28px 0 0; max-width:26em; color:var(--fg2); }
+  .perdu .liens { margin-top:38px; display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center; font:500 16px/1 var(--sans); }
+  .perdu .btn { background:var(--encre); color:var(--papier); padding:16px 26px; border-radius:999px; text-decoration:none; }
+  .perdu .liens a:not(.btn) { text-decoration:none; border-bottom:1px solid var(--ligne); padding-bottom:3px; }
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a href="/" class="accueil" aria-label="Loseless, accueil"><img src="/assets/logo/loseless-logo-horizontal-encre.svg" alt="Loseless" width="140" height="23"></a>
+</div></header>
+
+<main class="perdu">
+  <div class="wrap">
+    <p class="sur-titre" id="t-sur">Erreur 404</p>
+    <h1 id="t-titre">Cette page n'existe pas. <span class="acc">Le reste, si.</span></h1>
+    <p id="t-texte">Le lien est peut-être ancien ou mal copié. Tout ce qu'il faut savoir sur Loseless est sur la page d'accueil.</p>
+    <div class="liens"><a class="btn" href="/" id="t-accueil">Retour à l'accueil</a><a href="/reserver" id="t-contact">Être contacté</a></div>
+  </div>
+</main>
+
+<script>
+// Une seule page 404 pour tout le site : en anglais si l'adresse demandée commence par /en
+if (/^\/en(\/|$)/.test(location.pathname)) {
+  document.documentElement.lang = 'en';
+  document.title = 'Loseless · Page not found';
+  var T = { 't-sur': 'Error 404', 't-titre': 'This page doesn\'t exist. <span class="acc">Everything else does.</span>',
+    't-texte': 'The link may be old or mistyped. Everything you need to know about Loseless is on the home page.',
+    't-accueil': 'Back to home', 't-contact': 'Get in touch' };
+  for (var id in T) document.getElementById(id).innerHTML = T[id];
+  document.getElementById('t-accueil').href = document.querySelector('.accueil').href = '/en';
+  document.getElementById('t-contact').href = '/en/reserver';
+}
+</script>
+</body>
+</html>

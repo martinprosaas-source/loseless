@@ -1,0 +1,20 @@
+# Liste blanche : Vercel ne sert QUE ce qui est autorisé ci-dessous.
+# Tout le reste (etapes/, tools/, social/, brouillons, scripts) reste privé.
+# Les pages sont générées par : python3 tools/publier.py
+/*
+!/index.html
+!/404.html
+!/reserver.html
+!/mentions-legales.html
+!/confidentialite.html
+!/en
+!/commun
+!/vendor
+!/assets
+/assets/video
+!/favicon.svg
+!/favicon-48.png
+!/apple-touch-icon.png
+!/robots.txt
+!/sitemap.xml
+!/vercel.json
