@@ -173,7 +173,7 @@
       <p class="lead apparait">A few questions, then we message you on WhatsApp. We come in already knowing your numbers, and get straight to the point.</p>
       <p class="appel-lib apparait">What happens next</p>
       <ol class="appel">
-        <li><div class="hl"></div><b>01</b><div><strong>We message you on WhatsApp</strong><em>usually within a few hours</em></div></li>
+        <li><div class="hl"></div><b>01</b><div><strong>We message you on WhatsApp</strong><em>usually within a few hours, 7 days a week</em></div></li>
         <li><div class="hl"></div><b>02</b><div><strong>We set up a 30-minute call</strong><em>whenever suits you, free and no strings attached</em></div></li>
         <li><div class="hl"></div><b>03</b><div><strong>We tell you straight whether it can work</strong><em>and which software fits your audience</em></div></li>
       </ol>
@@ -310,7 +310,8 @@ var ENVOI_URL = 'https://script.google.com/macros/s/AKfycby26r1I9bCmTxDRrGbh2iGO
 // Agenda de secours (compte Cal.com « lossless »)
 var CAL_LIEN = 'lossless/30min';
 var LANGUE = 'en';
-// Message de confirmation selon l'heure de Paris : on répond de 9h à 21h
+// Message de confirmation selon l'heure de Paris : on répond 7 jours sur 7, de 8h à minuit
+// (à partir de 23h on annonce le lendemain : « dans l'heure » dépasserait minuit)
 var DELAI = {
   journee: 'We’ll message you on WhatsApp shortly',
   soir: 'We’ll message you on WhatsApp shortly',
@@ -415,7 +416,7 @@ function envoyer(d) {
   function fini() {
     attente(false);
     var h = heureParis();
-    document.getElementById('ok-delai').textContent = h >= 9 && h < 20 ? DELAI.journee : (h >= 20 ? DELAI.soir : DELAI.nuit);
+    document.getElementById('ok-delai').textContent = h >= 8 && h < 23 ? DELAI.journee : (h >= 23 ? DELAI.soir : DELAI.nuit);
     document.getElementById('ok-num').textContent = numero;
     document.getElementById('ok-prenom').textContent = ', ' + donnees.nom.split(/\s+/)[0];
     montrer(etape1, etape2, document.getElementById('t-ok'));

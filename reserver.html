@@ -173,7 +173,7 @@
       <p class="lead apparait">Quelques questions, puis on vous écrit sur WhatsApp. On arrive en connaissant déjà vos chiffres, et on va droit à l'essentiel.</p>
       <p class="appel-lib apparait">La suite, en trois temps</p>
       <ol class="appel">
-        <li><div class="hl"></div><b>01</b><div><strong>On vous écrit sur WhatsApp</strong><em>dans l'heure, de 9h à 21h</em></div></li>
+        <li><div class="hl"></div><b>01</b><div><strong>On vous écrit sur WhatsApp</strong><em>dans l'heure, 7 jours sur 7, de 8h à minuit</em></div></li>
         <li><div class="hl"></div><b>02</b><div><strong>On cale un appel de 30 minutes</strong><em>quand ça vous arrange, gratuit et sans engagement</em></div></li>
         <li><div class="hl"></div><b>03</b><div><strong>On vous dit franchement si ça peut marcher</strong><em>et quel logiciel colle à votre audience</em></div></li>
       </ol>
@@ -283,7 +283,7 @@
       <p class="sur-titre">Demande reçue</p>
       <h2 id="t-ok" tabindex="-1">C'est noté<span id="ok-prenom"></span>.</h2>
       <p class="lead"><span id="ok-delai">On vous écrit sur WhatsApp dans l'heure</span> au <b class="nw" id="ok-num"></b>.</p>
-      <p class="ok-plage">De 9h à 21h, heure de Paris.</p>
+      <p class="ok-plage">7 jours sur 7, de 8h à minuit, heure de Paris.</p>
       <button class="modif" type="button" id="modif"><span aria-hidden="true">←</span> Pas le bon numéro&nbsp;? Modifier</button>
     </div>
     <div class="secours-cal">
@@ -311,11 +311,12 @@ var ENVOI_URL = 'https://script.google.com/macros/s/AKfycby26r1I9bCmTxDRrGbh2iGO
 // Agenda de secours (compte Cal.com « lossless »)
 var CAL_LIEN = 'lossless/30min';
 var LANGUE = 'fr';
-// Message de confirmation selon l'heure de Paris : on répond de 9h à 21h
+// Message de confirmation selon l'heure de Paris : on répond 7 jours sur 7, de 8h à minuit
+// (à partir de 23h on annonce le lendemain : « dans l'heure » dépasserait minuit)
 var DELAI = {
   journee: 'On vous écrit sur WhatsApp dans l\'heure',
-  soir: 'On vous écrit sur WhatsApp demain matin, dès 9h,',
-  nuit: 'On vous écrit sur WhatsApp ce matin, dès 9h,'
+  soir: 'On vous écrit sur WhatsApp demain matin, dès 8h,',
+  nuit: 'On vous écrit sur WhatsApp ce matin, dès 8h,'
 };
 // ==================================
 var TXT = {
@@ -416,7 +417,7 @@ function envoyer(d) {
   function fini() {
     attente(false);
     var h = heureParis();
-    document.getElementById('ok-delai').textContent = h >= 9 && h < 20 ? DELAI.journee : (h >= 20 ? DELAI.soir : DELAI.nuit);
+    document.getElementById('ok-delai').textContent = h >= 8 && h < 23 ? DELAI.journee : (h >= 23 ? DELAI.soir : DELAI.nuit);
     document.getElementById('ok-num').textContent = numero;
     document.getElementById('ok-prenom').textContent = ', ' + donnees.nom.split(/\s+/)[0];
     montrer(etape1, etape2, document.getElementById('t-ok'));
