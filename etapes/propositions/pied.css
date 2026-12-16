@@ -18,7 +18,9 @@
   .hwf-rule span { opacity:.45; }
   @media (max-width:1264px) { .hwf-rule { margin-left:var(--hwf-g); margin-right:var(--hwf-g); } }
   .hwf-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-  @media (max-width:720px) { .hwf { height:calc(440px + 15vw + env(safe-area-inset-bottom, 0px)); } .hwf-top { grid-template-columns:1fr 1fr; row-gap:18px; } .hwf-brand { grid-column:1/-1; } .hwf-rule span { display:none; } }
+  @media (max-width:720px) { .hwf { height:calc(440px + 42vw); } .hwf-top { grid-template-columns:1fr 1fr; row-gap:18px; } .hwf-brand { grid-column:1/-1; } .hwf-rule span { display:none; } }
 /* Pied avec une 3e colonne (Légal) : plus de hauteur sur mobile pour que les liens ne passent pas sur le logo */
-@media (max-width:720px) { .hwf:has(nav.hwf-col ~ nav.hwf-col ~ nav.hwf-col) { height:calc(560px + 15vw + env(safe-area-inset-bottom, 0px)); } }
-/* Sur iPhone, le logo descend jusqu'en bas de l'écran, sous la barre de Safari (viewport-fit=cover dans les pages) */
+@media (max-width:720px) { .hwf:has(nav.hwf-col ~ nav.hwf-col ~ nav.hwf-col) { height:calc(560px + 42vw); } }
+/* Sur mobile, le symbole est entier (pas coupé par le bas de page) : la zone que Safari colore sous sa barre prolonge le noir sans ligne de coupe */
+.hwf-bas { position:fixed; left:0; right:0; bottom:0; height:6px; background:var(--hwf-fond,#0D0B0A); pointer-events:none; z-index:2; display:none; }
+.hwf-bas.on { display:block; }

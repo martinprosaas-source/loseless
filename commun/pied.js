@@ -39,7 +39,8 @@ var PIED_HTML = document.documentElement.lang === 'en' ? PIED_EN : PIED_FR;
     var m = document.createElement('canvas'); m.width = w; m.height = h;
     var mc = m.getContext('2d', { willReadFrequently: true });
     if (w < 720 && root.dataset.mobile === 'symbole' && symb.complete && symb.naturalWidth) {
-      var sz = Math.min(w * .8, h * .62); mc.drawImage(symb, (w - sz) / 2, h - sz * .78, sz, sz);
+      // Symbole entier, posé au-dessus du bas : aucune coupe nette en bas de page (barre de Safari sur iPhone)
+      var sz = Math.min(w * .8, h * .5); mc.drawImage(symb, (w - sz) / 2, h - sz - w * .09, sz, sz);
     } else {
       var lw = w * .96, lh = lw * 724 / 4293;
       mc.drawImage(logo, (w - lw) / 2, h + lh * CROP - lh, lw, lh);
@@ -100,9 +101,10 @@ var PIED_HTML = document.documentElement.lang === 'en' ? PIED_EN : PIED_FR;
   root.addEventListener('pointerdown', function (e) { if (reduit || e.target.closest('a,button')) return; var p = local(e); onde = { x: p[0], y: p[1], t: performance.now() }; reveil(); });
   new ResizeObserver(function () { mise(); reveil(); }).observe(root);
   new IntersectionObserver(function (en) { visible = en[0] ? en[0].isIntersecting : true; if (visible) reveil(); }).observe(root);
-  // Quand le pied est à l'écran, le fond de la page prend sa couleur : la zone sous la barre de Safari
-  // (et le rebond en bas de page) continue le pied au lieu de faire une bande claire.
-  new IntersectionObserver(function (en) { document.documentElement.style.backgroundColor = en[0] && en[0].isIntersecting ? FOND : ''; }, { rootMargin: '0px 0px 0px 0px' }).observe(root);
+  // Quand le pied est à l'écran, le fond de la page et une fine bande fixe en bas d'écran prennent sa couleur :
+  // Safari sur iPhone colore la zone sous sa barre avec ces couleurs, au lieu d'une bande claire.
+  var bas = document.createElement('div'); bas.className = 'hwf-bas'; bas.setAttribute('aria-hidden', 'true'); document.body.appendChild(bas);
+  new IntersectionObserver(function (en) { var vu = !!(en[0] && en[0].isIntersecting); document.documentElement.style.backgroundColor = vu ? FOND : ''; bas.classList.toggle('on', vu); }).observe(root);
   logo.onload = function () { pret = true; mise(); reveil(); };
   document.getElementById('hautDePage').addEventListener('click', function () { if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.6 }); else scrollTo({ top: 0, behavior: 'smooth' }); });
 })();
