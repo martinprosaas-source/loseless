@@ -315,6 +315,17 @@
     .pas-haut { position:absolute; left:5px; top:6px; bottom:-54px; width:1px; height:auto; margin:0; }
     .pas:last-child .pas-haut { bottom:0; }
     .pas-haut::before { left:-5px; top:0; }
+    /* Frise animée (classe posée par le script, sinon tout reste visible) */
+    .frise-mob .pas-haut .fil { position:absolute; left:0; top:0; width:1px; height:100%; background:var(--fg); transform-origin:top; transform:scaleY(0); }
+    .frise-mob .pas-haut::before { z-index:1; scale:.55; opacity:.5; transition:scale .5s cubic-bezier(.34,1.8,.5,1), opacity .3s; }
+    .frise-mob .pas-haut::after { content:""; position:absolute; left:-5px; top:0; width:11px; height:11px; border-radius:50%; box-shadow:0 0 0 1.5px var(--fg); opacity:0; pointer-events:none; }
+    .frise-mob .pas--vous .pas-haut::after { box-shadow:0 0 0 1.5px var(--vermillon); }
+    .frise-mob .pas .quand, .frise-mob .pas h3, .frise-mob .pas p { opacity:.16; translate:0 22px; transition:opacity .6s var(--ease), translate .9s var(--ease); }
+    .frise-mob .pas h3 { transition-delay:.06s; } .frise-mob .pas p { transition-delay:.12s; }
+    .frise-mob .pas.allume .pas-haut::before { scale:1; opacity:1; }
+    .frise-mob .pas.allume .pas-haut::after { animation:onde-pas .9s var(--ease) both; }
+    .frise-mob .pas.allume .quand, .frise-mob .pas.allume h3, .frise-mob .pas.allume p { opacity:1; translate:0 0; }
+    @keyframes onde-pas { from { opacity:.9; scale:1; } to { opacity:0; scale:3.2; } }
     .avance { display:none; }
     .compteur, .compteur-texte { grid-column:1 / -1; } .compteur-texte { margin-top:28px; }
     .faits { grid-template-columns:1fr; gap:36px; }
@@ -677,12 +688,12 @@ if (!calme) {
   gsap.ticker.lagSmoothing(0);
   document.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function (e) { var t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { duration: 1.6 }); } }); });
 
-  // Ruban : vitesse qui suit le défilement
+  // Ruban : vitesse constante, sans lien avec le défilement
   (function () {
-    var piste = document.getElementById('ruban'), x = 0, vit = 0;
+    var piste = document.getElementById('ruban'), x = 0;
     gsap.ticker.add(function () {
-      var tiers = piste.scrollWidth / 3; vit += ((lenis.velocity || 0) * .35 - vit) * .08;
-      x -= (1.1 + Math.abs(vit)) * gsap.ticker.deltaRatio(60); if (-x >= tiers) x += tiers; piste.style.transform = 'translate3d(' + x + 'px,0,0)';
+      var tiers = piste.scrollWidth / 3;
+      x -= 1.1 * gsap.ticker.deltaRatio(60); if (-x >= tiers) x += tiers; piste.style.transform = 'translate3d(' + x + 'px,0,0)';
     });
   })();
 
@@ -763,10 +774,17 @@ if (!calme) {
           scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 95%', toggleActions: 'play none none reverse' } });
       });
     });
-    gsap.matchMedia().add('(max-width: 900px)', function () {
+    // Méthode sur mobile : le fil se remplit au défilement et chaque étape s'allume quand il l'atteint
+    gsap.matchMedia().add('(max-width: 900px) and (prefers-reduced-motion: no-preference)', function () {
+      var sec = document.querySelector('.methode'); sec.classList.add('frise-mob');
+      var fils = [], st = [];
       gsap.utils.toArray('.pas').forEach(function (p) {
-        gsap.from(p.children, { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: p, start: 'top 85%', once: true } });
+        var haut = p.querySelector('.pas-haut'), fil = document.createElement('b'); fil.className = 'fil'; haut.appendChild(fil); fils.push(fil);
+        st.push(ScrollTrigger.create({ trigger: p, start: 'top 62%', end: 'max', onToggle: function (s) { p.classList.toggle('allume', s.isActive); } }));
+        if (p.nextElementSibling && p.nextElementSibling.classList.contains('pas'))
+          gsap.fromTo(fil, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 62%', endTrigger: p.nextElementSibling, end: 'top 62%', scrub: true } });
       });
+      return function () { sec.classList.remove('frise-mob'); fils.forEach(function (f) { f.remove(); }); document.querySelectorAll('.pas.allume').forEach(function (p) { p.classList.remove('allume'); }); };
     });
 
     ScrollTrigger.refresh();
